@@ -223,6 +223,32 @@
           </div>
           <div id="chatVoice" hidden>
             <label class="row"
+              >GPT-Live 1.2 · Preview<input
+                id="liveVideo"
+                type="checkbox"
+                aria-describedby="liveHint"
+            /></label>
+            <p id="liveHint">
+              Start voice to stream your microphone and entire main screen to
+              OpenAI until Stop, even when muted. ChatGPT handles actions.
+              Requires separate API billing.
+            </p>
+            <div id="liveOptions" hidden>
+              <label for="liveKey"
+                >OpenAI API key · shared with OpenAI Realtime</label
+              >
+              <input
+                id="liveKey"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <p>
+                AI-generated voice. Use Stop or Esc to end sharing. Approve
+                actions on screen.
+              </p>
+            </div>
+            <label class="row"
               >Use local Whisper for voice<input
                 type="checkbox"
                 id="localVoice"
@@ -665,6 +691,7 @@
     <script src="reply.js"></script>
     <script src="speaker.js"></script>
     <script src="model-mode.js"></script>
+    <script src="live-video.js"></script>
     <script src="bar.js"></script>
     <script src="activity.js"></script>
     <script src="gateway-url.js"></script>

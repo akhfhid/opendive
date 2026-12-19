@@ -1594,7 +1594,8 @@ app
     nextPhase("voice, permissions and shutdown");
     // Test launch and teardown with a synthetic microphone and no external provider.
     ipcMain.removeHandler("voice");
-    let rate = 24000;
+    let rate = 24000,
+      testLive = false;
     let voiceCalls = 0;
     ipcMain.handle("voice", async () => {
       voiceCalls++;
@@ -1603,7 +1604,11 @@ app
         const dest=source.createMediaStreamDestination()
         navigator.mediaDevices.getUserMedia=async()=>dest.stream
       })()`);
-      return { capture: false, rate };
+      return {
+        capture: false,
+        rate,
+        liveSession: testLive ? "fixture" : undefined,
+      };
     });
     // Persist the opt-in, then reload the actual renderer to test cold initialization.
     await run(
@@ -1657,6 +1662,50 @@ app
     await run('$("stop").click()');
     await check("!voice && !stream && !context");
     console.log("Automatic listening with synthetic audio and Stop passed");
+    // Complete an actual local WebRTC handshake without using desktop pixels,
+    // the physical microphone, an API key, or any remote inference.
+    testLive = true;
+    ipcMain.removeHandler("liveOffer");
+    ipcMain.handle("liveOffer", async (_, id, sdp) => {
+      assert.equal(id, "fixture");
+      assert.match(sdp, /m=video /);
+      return run(`(async()=>{
+        const remote=window.qaPeer=new RTCPeerConnection();
+        remote.ondatachannel=({channel})=>{
+          channel.onopen=()=>channel.send(JSON.stringify({type:"session.started"}));
+        };
+        await remote.setRemoteDescription({type:"offer",sdp:${JSON.stringify(sdp)}});
+        await remote.setLocalDescription(await remote.createAnswer());
+        if(remote.iceGatheringState!=="complete") await new Promise(resolve=>{
+          remote.onicegatheringstatechange=()=>{if(remote.iceGatheringState==="complete")resolve()};
+        });
+        return remote.localDescription.sdp;
+      })()`);
+    });
+    await run(`{
+      prefs.liveVideo=true;
+      window.originalDisplay=navigator.mediaDevices.getDisplayMedia;
+      navigator.mediaDevices.getDisplayMedia=async()=>{
+        const canvas=window.qaCanvas=document.createElement("canvas");
+        window.qaDraw=setInterval(()=>canvas.getContext("2d").fillRect(0,0,50,50),100);
+        window.qaDisplay=canvas.captureStream(10);
+        return qaDisplay;
+      };
+      void 0;
+    }`);
+    await run("beginVoice()");
+    await check(
+      'voice && audioReady && broadcastPeer && $("sharingMode").textContent==="Live screen"',
+    );
+    await run('$("stop").click()');
+    await check(
+      '!voice && !broadcastPeer && !stream && qaDisplay.getTracks().every(t=>t.readyState==="ended")',
+    );
+    await run(
+      "clearInterval(qaDraw);qaPeer.close();prefs.liveVideo=false;navigator.mediaDevices.getDisplayMedia=originalDisplay;void 0",
+    );
+    testLive = false;
+    console.log("GPT-Live loopback and capture teardown passed");
     // Simulate a worklet rejecting after Stop and a successful restart.
     await run(`{
       const original = AudioWorklet.prototype.addModule;

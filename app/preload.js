@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld("dive", {
         "audio",
         "silenceReader",
         "command",
+        "liveTask",
         "revise",
         "continueTask",
         "warm",
@@ -27,6 +28,7 @@ contextBridge.exposeInMainWorld("dive", {
       [
         "replyLink",
         "voice",
+        "liveOffer",
         "save",
         "settings",
         "activity",

@@ -144,7 +144,9 @@ function refresh() {
     $("sharingMode").textContent = "Window tools";
   } else if (voice) {
     const live =
-      prefs?.liveModels?.[prefs.provider] || prefs?.provider === "minicpm";
+      prefs?.liveVideo ||
+      prefs?.liveModels?.[prefs.provider] ||
+      prefs?.provider === "minicpm";
     $("sharingMode").textContent = live ? tr("Live screen") : tr("Snapshots");
   }
   if (voice && prefs) {
@@ -326,7 +328,10 @@ function releaseDisplay() {
   frameCanvas.width = 0;
   opening = null;
 }
+let broadcastPeer;
 function reset() {
+  broadcastPeer?.close();
+  broadcastPeer = null;
   clearTimeout(audioTimer);
   audioReady = false;
   playback.stop();
@@ -401,12 +406,12 @@ async function startVoice(automatic) {
     if (!voice || v !== version) return;
     if (e.data?.byteLength !== rate / 25) return audioFailed();
     lastBlock = performance.now();
-    if (!audioReady) {
+    if (!audioReady && !session.liveSession) {
       audioReady = true;
       refresh();
     }
     // Keep synthesized replies out of a non-Live microphone turn.
-    if (!playback.reading) dive.send("audio", e.data);
+    if (!playback.reading && !session.liveSession) dive.send("audio", e.data);
     paint = !paint;
     if (!paint || !meter || document.hidden) return;
     meter.getByteFrequencyData(bins);
@@ -419,6 +424,37 @@ async function startVoice(automatic) {
   };
   await context.resume();
   if (v === version && session.capture) await capture();
+  const id = session.liveSession;
+  if (!id || v !== version) return;
+  if (!session.capture) await capture();
+  if (v !== version) return;
+  const peer = liveVideo({
+    offer: (sdp) => dive.invoke("liveOffer", id, sdp),
+    caption: (text) => {
+      if (v === version && !busy) preview(text);
+    },
+    run: (task, text) => {
+      if (v === version) dive.send("liveTask", id, task, text);
+    },
+    ready: () => {
+      if (v === version) {
+        audioReady = true;
+        status("");
+        refresh();
+      }
+    },
+    fail: () => {
+      if (v === version) {
+        dive.send("stop");
+        startErrorTimer = setTimeout(
+          () => fail(Error("GPT-Live disconnected. Start voice to reconnect.")),
+          60,
+        );
+      }
+    },
+  });
+  broadcastPeer = { ...peer, id };
+  await peer.start(track, display.getVideoTracks()[0]);
 }
 function micBands(bins, size, rate) {
   let start = Math.max(1, Math.round((75 * size) / rate));
@@ -683,6 +719,10 @@ dive.on("ui", async (name, data) => {
       refresh();
       taskStrip();
       if (!data) resizeBar();
+      break;
+    case "liveResult":
+      if (broadcastPeer && broadcastPeer.id === data.session)
+        broadcastPeer.reply(data.id, data.text);
       break;
     case "reset":
       reset();

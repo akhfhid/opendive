@@ -6,6 +6,12 @@ Choose **Gemini Live** for a changing screen, **ChatGPT via Codex** to use an el
 
 Changing voice providers changes how speech is processed. In standard mode [Cua Driver](../desktop-control/) still performs the clicks, scrolling and typing.
 
+## How do I use GPT-Live 1.2 with ChatGPT?
+
+Under **Connection → ChatGPT**, enable **GPT-Live 1.2** and enter an OpenAI API key. Live requires separate API billing. This preview shares the key slot with OpenAI Realtime. Start voice manually to stream your microphone and full main screen to OpenAI over [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live). Muting keeps video on. Stop or Esc ends sharing. Background windows and portal capture are unavailable in this mode.
+
+The AI voice can answer questions about the screen. [Delegated requests](https://developers.openai.com/api/docs/guides/live-delegation) send transcribed instructions to your ChatGPT desktop agent. It can take its own screenshots. Confirm reviews on screen. Wait for the current task to finish before starting another.
+
 ## How do I choose a model?
 
 Open **Settings → Connection**. Long catalogs start with six suggestions, including your saved model when available. Choose **All compatible** for the rest. OpenDive checks declared capabilities such as vision, tools and audio where the provider supplies them. A custom endpoint still needs a compatible model. Try “Point to the search box” in a test window before enabling input.
