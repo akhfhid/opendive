@@ -10,6 +10,80 @@ const { confirmTarget, restricted } = require("../app/workspace");
 const { Recovery } = require("../app/tasks");
 const { actions, definitions } = require("../app/driver-tools");
 const { modelTool, windowTool } = require("../app/cua-actions");
+async function checkDraft(driver, win, target) {
+  // Compare the driver's postconditions with independent state in our own
+  // window. No model, global input, account or real draft is involved.
+  const html = `<title>Draft fixture</title><input aria-label="Reference" value="Before">
+    <button onclick="window.saves++;document.querySelector('p').textContent='Saved 84'">Save draft</button>
+    <p>Unsaved</p><script>window.saves=0</script>`;
+  const catalog = definitions(await driver.connect(), false, true);
+  const state = () =>
+    win.webContents.executeJavaScript(
+      "[document.querySelector('input').value, window.saves, document.querySelector('p').textContent]",
+    );
+  for (const fail of [false, true]) {
+    await win.loadURL("data:text/html," + encodeURIComponent(html));
+    win.showInactive();
+    const [step] = actions(catalog, "run_steps", {
+      ...target,
+      steps: [
+        {
+          tool: "set_value",
+          args: { role: "Edit", name: "Reference", value: "After" },
+          wait_for: { name: "Reference", timeout_ms: 3000 },
+          expect: [{ name: "Reference", value: "After" }],
+        },
+      ],
+    });
+    const review = async (text) => {
+      const args = JSON.parse(text.slice(text.indexOf("\n") + 1));
+      assert.equal(args.pid, target.pid);
+      assert.equal(args.window_id, target.window_id);
+      assert.equal(args.delivery_mode, "background");
+    };
+    const dispatch = (input, onBatch) =>
+      modelTool(
+        driver,
+        input,
+        AbortSignal.timeout(12000),
+        review,
+        onBatch,
+        false,
+      );
+    const edited = await dispatch(step, (ok) => assert.equal(ok, true));
+    assert.match(edited, /Unsaved/);
+    assert.deepEqual(await state(), ["After", 0, "Unsaved"]);
+    const [save] = actions(catalog, "run_steps", {
+      ...target,
+      steps: [
+        {
+          tool: "click",
+          args: { role: "Button", name: "Save draft" },
+          expect: [
+            {
+              name: fail ? "Missing confirmation" : "Saved 84",
+              timeout_ms: 1200,
+            },
+          ],
+        },
+      ],
+    });
+    const recovery = new Recovery();
+    const output = await dispatch(save, (ok, report) => {
+      assert.equal(ok, !fail);
+      if (fail) {
+        assert(report.failedExpectation);
+        recovery.partial(save, report);
+      }
+    });
+    if (fail)
+      assert.throws(() => recovery.assertFresh(save), { code: "ALREADY_SENT" });
+    assert.match(output, /Saved 84/);
+    assert.deepEqual(await state(), ["After", 1, "Saved 84"]);
+    console.log("Draft saved once, postcondition", fail ? "failed" : "passed");
+  }
+}
+
 async function run() {
   assert.equal(process.platform, "win32");
   app.setAccessibilitySupportEnabled(true);
@@ -31,6 +105,7 @@ async function run() {
       window_id: Number(win.getNativeWindowHandle().readBigUInt64LE()),
     };
     const tools = definitions(await driver.connect());
+    if (!foreground) await checkDraft(driver, win, target);
     const fixture = `<title>OpenDive sequence test</title>
 <button onclick="window.first++;this.textContent='Ready'">Prepare</button>
 <button onclick="window.second++;this.textContent='Complete'">Review</button>

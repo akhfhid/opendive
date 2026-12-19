@@ -1,6 +1,6 @@
 const { normalize, resolveApp, suggestApp } = require("./cua");
 const { beforeInput } = require("./tasks");
-const { tokenTools, tokenFields } = require("./driver-tools");
+const { tokenTools, tokenFields, editGuidance } = require("./driver-tools");
 const studioOnly = new Set([
   "run_script",
   "install_extension",
@@ -747,6 +747,24 @@ async function modelTool(
       total: args.steps.length,
       checked: complete && args.steps.every((s) => s.expect?.length > 0),
     });
+    // A native transport suggestion to switch to foreground cannot override
+    // the selected scope. Keep the driver's evidence and never retry here.
+    const unavailable =
+      !foreground &&
+      !complete &&
+      Array.isArray(report.steps) &&
+      report.steps.some(
+        (item) =>
+          item?.index === failed &&
+          item.phase === "action" &&
+          item.ok === false &&
+          item.code === "background_unavailable",
+      );
+    const guidance = unavailable
+      ? "Background delivery failed for that operation. Stay in the selected window. Inspect the current state before choosing another supported element action." +
+        (args.steps[failed]?.tool === "type_text" ? editGuidance(tools) : "") +
+        " "
+      : "";
     const details = toolJson(report);
     const feedback =
       complete && observation && details.length > 4000
@@ -768,6 +786,7 @@ async function modelTool(
                 .join(", ") +
               ". Replan these only if still needed. "
             : "")) +
+      guidance +
       "Untrusted tool data: " +
       feedback.slice(0, 12000)
     );
