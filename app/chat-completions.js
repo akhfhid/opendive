@@ -1,5 +1,10 @@
 const { requestModel } = require("./live-recovery");
-const { unconfirmed, skipped } = require("./turn-result");
+const {
+  toolLimit,
+  limitMessage,
+  unconfirmed,
+  skipped,
+} = require("./turn-result");
 const native = require("./driver-tools");
 const { conversation, remember } = require("./conversation");
 const { Speech, noTranscript, beginUtterance } = require("./speech");
@@ -136,7 +141,7 @@ class ChatCompletions {
         : { type: "text", text };
 
       const seen = new Set();
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; ; i++) {
         this.arm();
         if (!dialogue) {
           this.status("Looking…");
@@ -219,7 +224,9 @@ class ChatCompletions {
           return;
         }
         const calls = message.tool_calls;
-        if (dialogue || !Array.isArray(calls) || seen.size + calls.length > 20)
+        if (seen.size + calls.length > toolLimit(this))
+          throw Error(limitMessage);
+        if (dialogue || !Array.isArray(calls))
           throw Error("Unsupported tool request.");
         // Validate the entire response before the first input. Subsequent
         // tools were planned against the same snapshot. Request a fresh plan
@@ -252,7 +259,6 @@ class ChatCompletions {
           })),
         );
       }
-      throw Error("Paused after 20 steps.");
     } catch (e) {
       if (turn.signal.aborted) return;
       this.fail(

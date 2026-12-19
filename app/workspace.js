@@ -100,7 +100,7 @@ function instructions(target, reviewMode) {
     reviewGuidance(reviewMode)
   );
 }
-function nextStep(steps, remaining) {
+function nextStep(steps, remaining, nativeDesktop = false) {
   const discarded = remaining?.length
     ? "Not executed in the previous plan: " +
       remaining.join(", ") +
@@ -111,6 +111,18 @@ function nextStep(steps, remaining) {
   const caution = steps.some((s) =>
     ["Dispatching", "Unconfirmed"].includes(s.state),
   );
+  // Give every adapter the same recovery context. No matching on the
+  // request, response language, window titles or application names.
+  const unstable = ["Replanning", "Duplicate skipped", "Unconfirmed"];
+  const recovery =
+    unstable.includes(last.state) &&
+    steps.slice(-5).filter((s) => unstable.includes(s.state)).length >= 2
+      ? "Repeated uncertainty. Change approach before further input. " +
+        (nativeDesktop
+          ? "Use list_windows and get_window_state on the intended window when available. Prefer a fresh element token to another coordinate guess. "
+          : "Inspect the current view for a stable, unambiguous target. ") +
+        "If the required control or destination still cannot be identified, explain the blocker and ask for the missing choice. Never guess. "
+      : "";
   const evidence = steps
     .slice(-5)
     .map(
@@ -125,6 +137,7 @@ function nextStep(steps, remaining) {
     .join(", ");
   return (
     discarded +
+    recovery +
     (last.state === "Waited"
       ? "Waiting does not finish a task. If the next control is ready, continue now. "
       : "") +
@@ -139,6 +152,8 @@ function nextStep(steps, remaining) {
   );
 }
 function diagnostic(task) {
+  if (task.status === "Stopped · Action limit")
+    return "The tool budget was exhausted. Check the last effect before requesting any remaining work.";
   if (task.remaining?.length && task.status === "Check result")
     return "Part of the previous plan was skipped. Check the current screen before continuing.";
   const last = task.steps.at(-1);

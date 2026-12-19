@@ -42,7 +42,9 @@ function google(key, model, preferences, voiceName) {
               name: tool.name,
               description: tool.description,
               parametersJsonSchema: tool.parameters,
-              behavior: "NON_BLOCKING",
+              // A desktop call depends on the state produced by its predecessor.
+              // Both supported Google models use the default thinking mode.
+              behavior: "BLOCKING",
             })),
           },
         ],
@@ -73,11 +75,9 @@ function google(key, model, preferences, voiceName) {
       },
     ],
     results: (calls, data, finished = false) => {
-      if (finished) for (const call of calls) call.scheduling = "SILENT";
-      else {
-        for (const call of calls) call.scheduling = "WHEN_IDLE";
+      // Scheduling is only valid for asynchronous function responses.
+      if (!finished)
         calls.at(-1).parts = [{ inlineData: { mimeType: "image/jpeg", data } }];
-      }
       return [{ toolResponse: { functionResponses: calls } }];
     },
     read(e) {

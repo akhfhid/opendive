@@ -224,7 +224,7 @@ async function buttonInput(cua, step, item, signal) {
   if (matches?.length !== 1) return;
   const button = matches[0];
   if (button.enabled === false)
-    throw beforeInput("Paused · The target changed. Ask again.");
+    throw beforeInput("Paused · The target changed. Ask again.", "disabled");
   if (
     button.enabled !== true ||
     !button.actions?.includes("invoke") ||

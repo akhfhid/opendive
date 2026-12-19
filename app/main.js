@@ -1545,7 +1545,10 @@ async function dispatchBatch(steps, localOnly, resolveStep) {
       },
       notify() {
         status("Checking the new window…");
-        if (batch.entry) batch.entry.state = "Replanning";
+        if (batch.entry) {
+          batch.entry.state = "Replanning";
+          batch.entry.reason = error.reason;
+        }
       },
     });
   } finally {
@@ -1669,7 +1672,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
     steps.some(usesPointer) &&
     movedDuringAction(mode, origin, last)
   )
-    throw beforeInput("Paused · Pointer moved");
+    throw beforeInput("Paused · Pointer moved", "pointer");
   let trackPointer = true,
     addressed = false;
   const check = async (reviewed = false) => {
@@ -1704,7 +1707,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
     );
     if (reason && !(addressed && reason === focusBusy))
       throw reason === "Paused · Pointer moved"
-        ? beforeInput(reason)
+        ? beforeInput(reason, "pointer")
         : new InputPause(reason);
     return current;
   };
@@ -1792,7 +1795,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
         signal,
       ))
     )
-      throw beforeInput("The active window changed.");
+      throw beforeInput("The active window changed.", "window");
     signal.throwIfAborted();
     const focus = driver.active?.();
     if (
@@ -1802,7 +1805,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
       !localOnly &&
       !["wait", "box", "line", "label"].includes(a)
     )
-      throw beforeInput("Waiting for a foreground window.");
+      throw beforeInput("Waiting for a foreground window.", "focus");
     const changed = () => focus && driver.active() !== focus;
     const checkFocus = async (reviewed = false) => {
       // A click in the approval panel can activate OpenDive on macOS. Only
@@ -1824,7 +1827,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
         (!(await sameForeground(() => driver.active(), focus, signal)) ||
           changed())
       )
-        throw beforeInput("The target window changed before input.");
+        throw beforeInput("The target window changed before input.", "window");
     };
 
     if (
@@ -1920,6 +1923,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
         resolveStep ? undefined : steps[index + 1],
       );
       if (guard.confirmedChange) entry.state = "Verified";
+      else if (guard.observedChange) entry.observedChange = true;
       if (feedback) result = [result, feedback].filter(Boolean).join(" ");
     };
     if (["label", "box", "line"].includes(a)) {
@@ -2027,7 +2031,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
       ) {
         batch.inputs.pop();
         entry.state = "Skipped";
-        throw beforeInput(error.message);
+        throw beforeInput(error.message, "delivery");
       }
       throw error;
     } finally {
@@ -2093,6 +2097,7 @@ function connect() {
       voice && !busy && !reviewing() && !journal.active && !guard.resultPending,
     connectionStatus: (text) => status(tr(text)),
     usage: (data) => journal.usage(data),
+    observedBatches: () => journal.active?.observedBatches ?? 0,
     needsScreen: () => guard.resultPending,
     model: modelSettings(config, providerEnv)[mode],
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
@@ -2165,7 +2170,13 @@ function connect() {
       return [
         hint,
         recent,
-        workspace.nextStep(steps, journal.active?.remaining),
+        workspace.nextStep(
+          steps,
+          journal.active?.remaining,
+          !bound &&
+            cua.available &&
+            !["ollama", "studio", "minicpm"].includes(mode),
+        ),
         current,
       ]
         .filter(Boolean)

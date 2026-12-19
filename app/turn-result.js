@@ -60,7 +60,16 @@ function turnOutcome(task, pending, outcome) {
     : outcome || (task?.provider === "local" ? "Finished" : "Reply received");
   return { accepted, status, uncertain, skipped };
 }
+// Reserve room for inspection and replanning. Only observed changes extend
+// a turn. A changing screen still cannot authorize an unlimited loop.
+const limitMessage =
+  "Action limit reached. The task is incomplete. Check the last change before continuing.";
+function toolLimit(client) {
+  return 20 + Math.min(40, client.observedBatches?.() ?? 0);
+}
 module.exports = {
+  limitMessage,
+  toolLimit,
   unconfirmed,
   skipped,
   reminder,

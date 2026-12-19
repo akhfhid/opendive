@@ -90,7 +90,7 @@ Dłuższe żądania zależą od modelu. W przypadku mowy offline użyj wielojęz
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.9.7](https://github.com/elreco/opendive/releases/tag/v1.9.7) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.9.8](https://github.com/elreco/opendive/releases/tag/v1.9.8) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Te zdjęcia ekranu pokazują przykłady danych na macOS. Kontrole zezwoleń różnią się w zależności od systemu operacyjnego. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

@@ -1,4 +1,9 @@
-const { unconfirmed, skipped } = require("./turn-result");
+const {
+  toolLimit,
+  limitMessage,
+  unconfirmed,
+  skipped,
+} = require("./turn-result");
 const native = require("./driver-tools");
 const { spawn } = require("node:child_process");
 const { createHash } = require("node:crypto");
@@ -421,8 +426,8 @@ class Subscription {
       if (id == null || active.seen?.has(id))
         throw Error("Paused · Duplicate or missing tool request.");
       (active.seen ??= new Set()).add(id);
-      if (!native.supports(this.tools, p.tool) || ++active.rounds > 20)
-        throw Error("Paused. Ask to continue.");
+      if (!native.supports(this.tools, p.tool)) throw Error("Unknown tool");
+      if (++active.rounds > toolLimit(this)) throw Error(limitMessage);
       if (active.pending) {
         this.server.send({
           id,

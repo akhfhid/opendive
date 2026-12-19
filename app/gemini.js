@@ -1,4 +1,9 @@
-const { unconfirmed, skipped } = require("./turn-result");
+const {
+  toolLimit,
+  limitMessage,
+  unconfirmed,
+  skipped,
+} = require("./turn-result");
 
 const native = require("./driver-tools");
 const WebSocket = require("ws");
@@ -98,7 +103,9 @@ class ScreenStream {
       revision !== this.revision ||
       (background && this.congested());
     if (stale()) return;
-    let frame = await this.frame(this.continuous);
+    // Only idle video bypasses the foreground guard. A tool result must
+    // pair its image with focus and accessibility, even with the mic on.
+    let frame = await this.frame(background);
     if (stale()) return;
     if (background)
       this.interval =
@@ -120,7 +127,7 @@ class ScreenStream {
       // we already returned above, without holding up the tool response.
       await delay(Math.ceil(wait), null, { signal }).catch(() => {});
       if (stale()) return;
-      frame = await this.frame(this.continuous);
+      frame = await this.frame(background);
       if (stale()) return;
     }
     if (signal.aborted || !frame || this.previous === frame) return;
@@ -331,7 +338,7 @@ class Gemini {
   startVideo() {
     const screen = this.screen;
     screen.continuous = true;
-    screen.update().catch((e) => {
+    screen.update(false, true).catch((e) => {
       if (screen === this.screen) this.fail(e.message);
     });
   }
@@ -510,15 +517,11 @@ class Gemini {
       if (!turn.rounds) this.deadline(turn);
     }
     if (e.pcm?.length && this.speaker && !turn.pending) {
-      if (!turn.pending) {
-        turn.played = true;
-        if (turn.rounds) turn.followup = true;
-      }
+      turn.played = true;
       for (const chunk of e.pcm) this.speaker(chunk);
       this.deadline(turn);
     }
     if (e.delta && !turn.pending) {
-      if (turn.rounds && !turn.pending) turn.followup = true;
       turn.reply += e.delta;
       this.status(turn.reply, true);
       // Audio playback can outlast the transcript by more than a second.
@@ -531,9 +534,9 @@ class Gemini {
     if (e.calls?.length) return this.execute(turn, e.calls);
     if (e.intermediate) turn.toolTurn = false;
     if (e.done) {
-      // Native NON_BLOCKING tools close the originating model turn before
-      // generating a follow-up. The router folds the calls into response.done.
-      if (turn.toolTurn && !e.completed && !turn.followup) {
+      // A boundary for the tool request can arrive before its follow-up.
+      // An explicit terminal status or actual response always wins.
+      if (turn.toolTurn && !e.completed && !turn.reply && !turn.played) {
         turn.toolTurn = false;
         return;
       }
@@ -561,13 +564,9 @@ class Gemini {
     if (turn.pending) {
       for (const { id, name } of calls) {
         if (this.seen.has(id)) continue;
-        if (
-          typeof id !== "string" ||
-          !id ||
-          !native.supports(this.tools, name) ||
-          turn.rounds >= 20
-        )
+        if (typeof id !== "string" || !id || !native.supports(this.tools, name))
           throw Error("Invalid Gemini Live tool call.");
+        if (turn.rounds >= toolLimit(this)) throw Error(limitMessage);
         this.seen.add(id);
         turn.rounds++;
         (turn.deferred ??= []).push({
@@ -580,8 +579,7 @@ class Gemini {
       }
       return;
     }
-    if (turn.rounds + calls.length > 20)
-      throw Error("Paused. Ask to continue.");
+    if (turn.rounds + calls.length > toolLimit(this)) throw Error(limitMessage);
     const ids = new Set();
     const batches = calls.map((c) => {
       if (
@@ -615,7 +613,6 @@ class Gemini {
       turn.played = false;
       turn.rounds += calls.length;
       turn.toolTurn = this.direct;
-      turn.followup = false;
       const results = calls.map(({ id, name }) => ({
         id,
         name,
@@ -663,7 +660,6 @@ class Gemini {
     // after a fresh observation can legitimately use identical arguments.
     turn.pending = ids;
     turn.toolTurn = this.direct;
-    turn.followup = false;
     turn.rounds += calls.length;
     for (const id of ids) this.seen.add(id);
     const results = [];

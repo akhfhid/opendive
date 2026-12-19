@@ -94,10 +94,7 @@ test("Google setup blocks media until handshake and typed input starts no backgr
   assert.equal(new URL(ws.url).hostname, "generativelanguage.googleapis.com");
   const config = ws.sent[0].setup;
   assert.equal(config.model, "models/gemini-4-live");
-  assert.equal(
-    config.tools[0].functionDeclarations[0].behavior,
-    "NON_BLOCKING",
-  );
+  assert.equal(config.tools[0].functionDeclarations[0].behavior, "BLOCKING");
   assert.match(config.systemInstruction.parts[0].text, /test preferences/);
   assert.deepEqual(config.contextWindowCompression, { slidingWindow: {} });
   ws.message({ setupComplete: {} });
@@ -115,6 +112,25 @@ test("Google setup blocks media until handshake and typed input starts no backgr
   });
   assert.deepEqual(answers, ["Blue."]);
 });
+test("live video stays passive while post-tool frames bind to foreground controls", async (t) => {
+  const captures = [];
+  const { bot } = setup(t, "gemini", {
+    frame: async (background) => {
+      captures.push(background);
+      return background ? blue : red;
+    },
+  });
+  const ws = await start(bot);
+  bot.audio(Buffer.alloc(640));
+  await flush();
+  await bot.receive({ spoken: true, transcript: "Check" });
+  await bot.receive({ calls: [call] });
+  assert.deepEqual(captures, [true, false]);
+  const result = ws.sent.at(-1).toolResponse.functionResponses[0];
+  assert.equal(result.parts[0].inlineData.data, red.slice(image.length));
+  assert.equal(result.scheduling, undefined);
+});
+
 test("Gemini pairs controls with the typed turn and final tool image", async (t) => {
   const frames = [blue, red],
     observed = [];
@@ -894,7 +910,7 @@ test("a final scroll transcript corrects direction, then closes the turn without
   assert.deepEqual(answers, ["Done"]);
   assert.equal(
     ws.sent.at(-1).toolResponse.functionResponses[0].scheduling,
-    "SILENT",
+    undefined,
   );
   ws.message({ toolCall: { functionCalls: [{ ...scroll, id: "later" }] } });
   assert.equal(actions.length, 1);
@@ -1439,7 +1455,7 @@ test("a tool that needs a fresh observation blocks sibling calls and keeps the s
   assert.equal(results.length, 2);
   assert.equal(results.at(-1).response.task, "Mark it and check");
   assert.match(results.at(-1).response.output, /Skipped/);
-  assert.equal(results.at(-1).scheduling, "WHEN_IDLE");
+  assert.equal(results.at(-1).scheduling, undefined);
   assert.deepEqual(errors, []);
 });
 

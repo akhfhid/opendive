@@ -1,4 +1,9 @@
-const { unconfirmed, skipped } = require("./turn-result");
+const {
+  toolLimit,
+  limitMessage,
+  unconfirmed,
+  skipped,
+} = require("./turn-result");
 const native = require("./driver-tools");
 const WebSocket = require("ws");
 const { tool } = require("./commands");
@@ -391,7 +396,7 @@ class Live {
           call?.type !== "function_call" ||
           call.status !== "completed" ||
           !call.call_id ||
-          this.rounds >= 20
+          this.rounds >= toolLimit(this)
         )
           return;
         const g = this.generation;
@@ -503,8 +508,7 @@ class Live {
           else unconfirmed(this, this.rounds);
           return;
         }
-        if (++this.rounds > 20)
-          throw Error("Paused after 20 steps. Ask to continue.");
+        if (++this.rounds > toolLimit(this)) throw Error(limitMessage);
         this.executingTurn = g;
         let skip = false;
         for (const call of calls) {

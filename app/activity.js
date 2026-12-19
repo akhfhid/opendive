@@ -133,6 +133,7 @@ function renderActivity({ simulation, entries, scope, windowSupport }) {
           step.action.replaceAll("_", " ") +
           " · " +
           step.state +
+          (step.reason ? " · " + step.reason : "") +
           (step.sequence
             ? " · " +
               (step.sequence.sent ?? "?") +

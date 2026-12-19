@@ -95,3 +95,36 @@ test("ending a model response is not proof of goal completion", () => {
     "Finished",
   );
 });
+
+test("progress extends the shared budget once per batch and only within the current task", () => {
+  const { Journal, stopReason } = require("../app/tasks");
+  const { toolLimit, limitMessage } = require("../app/turn-result");
+  const journal = new Journal();
+  const client = { observedBatches: () => journal.active?.observedBatches };
+  const task = journal.start("api");
+  function record(...entries) {
+    const start = task.steps.length;
+    for (const s of entries) Object.assign(journal.step(s), s);
+    journal.checkpoint(task, start, entries);
+  }
+  record(
+    { action: "click", state: "Sent" },
+    { action: "verify_state", state: "Verified" },
+    { action: "wait", state: "Waited" },
+    { action: "press", state: "Replanning" },
+  );
+  assert.equal(toolLimit(client), 20);
+  record(
+    { action: "click", state: "Sent", observedChange: true },
+    { action: "press", state: "Sent", observedChange: true },
+  );
+  assert.equal(toolLimit(client), 21);
+  record({ action: "run_steps", state: "Verified" });
+  assert.equal(toolLimit(client), 22);
+  for (let n = 0; n < 50; n++) record({ action: "click", state: "Verified" });
+  assert.equal(toolLimit(client), 60);
+  assert.equal(stopReason(limitMessage), "Stopped · Action limit");
+  journal.end(stopReason(limitMessage));
+  journal.start("custom");
+  assert.equal(toolLimit(client), 20);
+});
