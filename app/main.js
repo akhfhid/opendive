@@ -2445,6 +2445,7 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   return {
     capture: !targetWindow && !compositor && !driver.captureScreen,
     rate: client.rate || 24000,
+    transcribed:!!client.speech?.recognize,
   };
 });
 // Warm the native driver for every connection and the local CLI for ChatGPT. No microphone, frames or prompt are sent.
