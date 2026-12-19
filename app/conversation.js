@@ -41,4 +41,14 @@ function conversation(text, history, preferences) {
     { role: "user", content: text },
   ];
 }
-module.exports = { conversation };
+// Keep only completed text pairs in this adapter's session. Screen and
+// microphone payloads and tool arguments stay in the current request.
+function remember(client, text, answer, display = answer) {
+  if (client.done(display, true) === false || client.closed) return;
+  client.history = [
+    ...client.history,
+    { role: "user", content: text || "Previous spoken request" },
+    { role: "assistant", content: answer },
+  ].slice(-8);
+}
+module.exports = { conversation, remember };

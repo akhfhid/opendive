@@ -390,8 +390,15 @@ ipcMain.handle("windows", async (event, id) => {
 });
 ipcMain.handle("activity", (event, op) => {
   if (!fromBar(event)) throw Error("Invalid sender");
-  if (op === "clear")
+  if (op === "clear") {
     journal.entries = journal.entries.filter((task) => task === journal.active);
+    if (!busy && !voice && live) {
+      clearTimeout(idleTimer);
+      live.close();
+      live = null;
+      clearFollowUp();
+    }
+  }
   if (typeof op === "boolean") {
     if (busy || voice || reviewing() || studio.running())
       throw Error("Stop the current task first.");
@@ -1121,10 +1128,10 @@ function listeningTip() {
     ? tr("OpenDive · Sharing screen and microphone")
     : tr("OpenDive · Listening");
 }
+const { uncertainResult, reminder } = require("./turn-result");
 function finish(message, replyProvider, outcome) {
   const skipped = journal.active?.remaining?.length;
-  const last = journal.active?.steps.at(-1);
-  const uncertain = last?.sequence && last.state === "Unconfirmed";
+  const uncertain = uncertainResult(journal.active);
   const verified = !guard.resultPending && !skipped && !uncertain;
   if (guard.awaitingScreen)
     message = tr(
@@ -1138,17 +1145,9 @@ function finish(message, replyProvider, outcome) {
     );
   else if (guard.unverified)
     message = tr("No visible change. Check the result before continuing.");
-  else if (uncertain)
-    message = [
-      message,
-      "Check the last change in the app before retrying. It may have already run.",
-    ]
-      .filter(Boolean)
-      .join("\n");
+  else if (uncertain) message = uncertain;
   else if (skipped && outcome !== "Check result")
-    message = [message, "Part of the plan was skipped. Check the result."]
-      .filter(Boolean)
-      .join("\n");
+    message = "Part of the plan was skipped. Check the result.";
   // Only an explicit correction in the same live Whisper session may
   // consume this context. Never retain audio, target IDs or approvals.
   if (
@@ -1182,6 +1181,7 @@ function finish(message, replyProvider, outcome) {
       live = null;
     }, 90000);
   }
+  return verified && outcome !== "Check result";
 }
 // Only monitor physical input while a model is deciding what to do.
 const cursor = () =>
@@ -1338,19 +1338,38 @@ async function openProgram(name, check) {
   }
   await launch(cua, name, guard.signal, true, browserContext(check));
 }
-let executing;
+let executing, pendingDispatch;
 async function act(steps, localOnly = false) {
   validate(steps);
   return runBatch(steps, localOnly);
 }
 // A workflow resolves names as the desktop changes. Keep ownership of the
 // desktop and the expected pointer for the entire sequence, including waits.
-function runBatch(steps, localOnly, resolveStep) {
-  return guardInput(
-    guard.signal,
+async function runBatch(steps, localOnly, resolveStep) {
+  const signal = guard.signal;
+  if (pendingDispatch) {
+    // A replacement may arrive while the cancelled transport is settling.
+    // Never queue a second mutation or trust the frame it was planned on.
+    if (executing === epoch) throw Error("Paused · Another action is pending.");
+    await pendingDispatch.catch(() => {});
+    signal.throwIfAborted();
+    if (!localOnly && !resolveStep && journal.active?.provider !== "mcp") {
+      guard.requireObservation();
+      return "Previous input just settled. No new input sent. Inspect the current state and continue only unfinished work.";
+    }
+  }
+  signal.throwIfAborted();
+  const work = guardInput(
+    signal,
     () => dispatchBatch(steps, localOnly, resolveStep),
     pauseTask,
   );
+  pendingDispatch = work;
+  try {
+    return await work;
+  } finally {
+    if (pendingDispatch === work) pendingDispatch = undefined;
+  }
 }
 async function waitForUser(signal) {
   const session = live;
@@ -1595,6 +1614,9 @@ async function executeNative(step, batch, signal, target, desktopReview) {
       } else if (report.checked) entry.state = "Verified";
     },
     !target && journal.active?.provider !== "mcp",
+    (verified) => {
+      entry.state = verified ? "Verified" : "Unconfirmed";
+    },
   );
   signal.throwIfAborted();
   if (entry.state === "Dispatching") entry.state = "Sent";
@@ -2087,7 +2109,12 @@ function connect() {
       ["api", "gemini", "routerlive"].includes(mode)
         ? (data) => {
             // Live audio can arrive before finish() corrects an unverified claim.
-            if (!data || (!guard.resultPending && !journal.active?.remaining))
+            if (
+              !data ||
+              (!guard.resultPending &&
+                !journal.active?.remaining &&
+                !uncertainResult(journal.active))
+            )
               ui("speaker", data);
           }
         : undefined,
@@ -2120,9 +2147,11 @@ function connect() {
     workflow: (text) =>
       !bound && isWorkflow(text) ? runWorkflow(text, true) : undefined,
     observe: async (frame, share = true) => {
+      const token = epoch;
       const hint = bound
         ? workspace.instructions(bound)
         : await guard.observe(frame, share && config.shareControls === true);
+      if (token !== epoch) return "";
       const recent =
         voice && share && interruption && Date.now() - interruption.at < 30000
           ? "Previous request interrupted. Only use this to avoid duplicate input, never to resume without instructions. " +
@@ -2131,10 +2160,7 @@ function connect() {
       if (share) interruption = null;
       const steps = journal.active?.steps;
       // Gemini Live already includes the current request in the tool result.
-      const current =
-        steps?.length &&
-        !liveModels[mode] &&
-        require("./turn-result").reminder(goal);
+      const current = steps?.length && !liveModels[mode] && reminder(goal);
       return [
         hint,
         recent,
@@ -2185,14 +2211,21 @@ function connect() {
         watchEscape();
       }
       if (streaming) {
-        if (!guard.resultPending && !journal.active?.remaining)
+        if (
+          !guard.resultPending &&
+          !journal.active?.remaining &&
+          !uncertainResult(journal.active)
+        )
           replies.preview(text);
       } else status(text);
     },
     frame: async (background = false) => {
-      if (bound) return scopedImage();
       const token = epoch;
+      if (pendingDispatch && executing !== token && !background) {
+        await pendingDispatch.catch(() => {});
+      }
       if (token !== epoch || reviewing()) return "";
+      if (bound) return scopedImage();
       const count = reviewCount();
       const frame =
         background === true

@@ -422,3 +422,109 @@ test("bound edits distinguish replacement from typing without implicit fallback"
     assert.match(output, /Never replay/);
   }
 });
+
+test("verify_state distinguishes stable evidence from missing, unknown and conflicting predicates", async () => {
+  const { uncertainResult } = require("../app/turn-result");
+  const success = {
+    status: "satisfied",
+    stable: true,
+    predicates: [{ index: 0, status: "satisfied" }],
+  };
+  for (const [result, pass] of [
+    [success, true],
+    [{}, false],
+    [{ ...success, stable: false }, false],
+    [{ ...success, predicates: [] }, false],
+    [{ ...success, status: "unknown" }, false],
+    [{ ...success, predicates: [{ index: 0, status: "unsatisfied" }] }, false],
+  ]) {
+    const step = {
+      action: "cua",
+      text: JSON.stringify({
+        tool: "verify_state",
+        arguments: {
+          pid: 10,
+          window_id: 20,
+          expect: [
+            {
+              element: {
+                selector: { label_contains: "Finished" },
+                exists: true,
+              },
+            },
+          ],
+        },
+      }),
+    };
+    let verified;
+    const response = await modelTool(
+      {
+        connect: async () => new Map([entry("verify_state")]),
+        call: async () => result,
+      },
+      step,
+      new AbortController().signal,
+      async () => {},
+      undefined,
+      false,
+      (ok) => (verified = ok),
+    );
+    assert.equal(verified, pass);
+    assert.equal(response.includes("not verified"), !pass);
+    assert.equal(
+      !!uncertainResult({
+        steps: [
+          {
+            action: "verify_state",
+            state: verified ? "Verified" : "Unconfirmed",
+          },
+          { action: "get_window_state", state: "Sent" },
+        ],
+      }),
+      !pass,
+    );
+  }
+});
+test("a requested postcondition needs evidence even when all inputs were delivered", async () => {
+  const step = request({
+    app: "Fixture",
+    steps: [{ ...click, expect: [{ name: "Done" }] }],
+  });
+  for (const rows of [
+    [],
+    [{ index: 0, ok: true, expect: [] }],
+    [{ index: 0, ok: true, expect: [{ ok: false }] }],
+    [
+      {
+        index: 0,
+        ok: true,
+        expect: [
+          { ok: true, observed: 'Document value="data:text/html,Done"' },
+        ],
+      },
+    ],
+    [{ index: 0, ok: true, expect: [{ ok: true, observed: "Button Done" }] }],
+  ]) {
+    let report,
+      calls = 0;
+    await modelTool(
+      {
+        connect: async () => tools,
+        call: async () => {
+          calls++;
+          return { executed: 1, ok: true, steps: rows };
+        },
+      },
+      step,
+      new AbortController().signal,
+      async () => {},
+      (_, r) => (report = r),
+    );
+    assert.equal(
+      report.checked,
+      rows[0]?.expect[0]?.observed === "Button Done",
+    );
+    assert.equal(report.limited, true);
+    assert.equal(calls, 1);
+  }
+});

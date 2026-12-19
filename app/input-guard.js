@@ -267,16 +267,16 @@ async function waitForObservation(
   sleep = require("node:timers/promises").setTimeout,
 ) {
   let owner = driver.active?.(),
-    quiet = 0;
+    quiet = 0,
+    missing = 0;
   for (;;) {
     signal.throwIfAborted();
     const current = driver.active?.();
-    if (
-      current !== owner ||
-      (driver.active && !current) ||
-      driver.mouseDown?.() ||
-      driver.typing?.()
-    ) {
+    const held = driver.mouseDown?.() || driver.typing?.();
+    missing = driver.active && !current && !held ? missing + 1 : 0;
+    if (missing >= 30)
+      throw new InputPause("Select the intended window and try again.");
+    if (current !== owner || (driver.active && !current) || held) {
       owner = current;
       quiet = 0;
     } else if (++quiet === 6) return;

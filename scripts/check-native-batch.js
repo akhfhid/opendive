@@ -31,7 +31,7 @@ async function checkDraft(driver, win, target) {
           tool: "set_value",
           args: { role: "Edit", name: "Reference", value: "After" },
           wait_for: { name: "Reference", timeout_ms: 3000 },
-          expect: [{ name: "Reference", value: "After" }],
+          expect: [{ role: "Edit", name: "Reference", value: "After" }],
         },
       ],
     });
@@ -61,6 +61,7 @@ async function checkDraft(driver, win, target) {
           args: { role: "Button", name: "Save draft" },
           expect: [
             {
+              role: "Text",
               name: fail ? "Missing confirmation" : "Saved 84",
               timeout_ms: 1200,
             },
@@ -108,7 +109,7 @@ async function run() {
     if (!foreground) await checkDraft(driver, win, target);
     const fixture = `<title>OpenDive sequence test</title>
 <button onclick="window.first++;this.textContent='Ready'">Prepare</button>
-<button onclick="window.second++;this.textContent='Complete'">Review</button>
+<button onclick="window.second++;setTimeout(()=>this.textContent='Complete',180)">Review</button>
 <script>window.first=window.second=0</script>`;
     if (foreground) {
       await win.loadURL("data:text/html," + encodeURIComponent(fixture));
@@ -170,6 +171,7 @@ async function run() {
             args: { role: "button", name: "Prepare" },
             expect: [
               {
+                role: "Button",
                 name: partial ? "Missing fixture control" : "Ready",
                 timeout_ms: 1200,
               },
@@ -178,8 +180,8 @@ async function run() {
           {
             tool: "click",
             args: { role: "button", name: "Review" },
-            wait_for: { name: "Ready", timeout_ms: 1200 },
-            expect: [{ name: "Complete", timeout_ms: 1200 }],
+            wait_for: { role: "Button", name: "Ready", timeout_ms: 1200 },
+            expect: [{ role: "Button", name: "Complete", timeout_ms: 1200 }],
           },
         ],
       });
@@ -244,6 +246,12 @@ async function run() {
         "[window.first,window.second]",
       );
       assert.deepEqual(counts, partial ? [1, 0] : [1, 1]);
+      assert.equal(
+        await win.webContents.executeJavaScript(
+          "document.querySelectorAll('button')[1].textContent",
+        ),
+        partial ? "Review" : "Complete",
+      );
       console.log(
         "Native sequence",
         partial ? "stopped at failed check" : "finished",
