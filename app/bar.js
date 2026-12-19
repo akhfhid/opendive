@@ -26,7 +26,8 @@ function applyLanguage(settings) {
   preview(spoken);
   refresh();
 }
-let voice = false,
+let transcribed = false,
+  voice = false,
   audioReady = false,
   audioTimer,
   muted = false,
@@ -141,17 +142,37 @@ function refresh() {
   $("activeModel").hidden = voice;
   if (voice && workScope) {
     $("sharingMode").textContent = "Window tools";
-    $("sharing").title = "Background · " + workScope;
   } else if (voice) {
     const live =
       prefs?.liveModels?.[prefs.provider] || prefs?.provider === "minicpm";
     $("sharingMode").textContent = live ? tr("Live screen") : tr("Snapshots");
-    $("sharing").title =
-      (live
-        ? "About one image per second"
-        : "Screen images on requests and actions") +
-      " · " +
-      $("activeModel").textContent;
+  }
+  if (voice && prefs) {
+    const provider = prefs.provider;
+    const mode = modelMode({
+      provider,
+      live: !!prefs.liveModels?.[provider],
+      whisper: transcribed,
+      voice: true,
+      driver: prefs.driverAvailable,
+      replies: prefs.speakReplies,
+      reader: prefs.readers?.[provider],
+      bound: !!workScope,
+      known: ![
+        "custom",
+        "trustedrouter",
+        "openrouter",
+        "deepseek",
+        "vercel",
+      ].includes(provider),
+    });
+    $("sharing").title = [workScope || $("activeModel").textContent, mode].join(
+      " · ",
+    );
+    $("sharing").setAttribute("aria-label", $("sharing").title);
+    $("go").setAttribute("aria-description", $("sharing").title);
+  } else {
+    $("go").removeAttribute("aria-description");
   }
   $("state").textContent = playback.active
     ? playback.pending
@@ -315,6 +336,7 @@ async function startVoice(automatic) {
   const v = version;
   const session = await dive.invoke("voice", automatic);
   if (v !== version || !session) return;
+  transcribed = session.transcribed;
   voice = true;
   refresh();
   const mic = await navigator.mediaDevices.getUserMedia({

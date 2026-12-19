@@ -53,6 +53,38 @@ async function checkDraft(driver, win, target) {
     const edited = await dispatch(step, (ok) => assert.equal(ok, true));
     assert.match(edited, /Unsaved/);
     assert.deepEqual(await state(), ["After", 0, "Unsaved"]);
+    const verify = async (afterSave) => {
+      const [check] = actions(catalog, "verify_state", {
+        ...target,
+        timeout_ms: 500,
+        expect: [
+          {
+            element: { selector: { label_contains: "Saved 84" }, exists: true },
+          },
+        ],
+      });
+      let verified;
+      const feedback = await modelTool(
+        driver,
+        check,
+        AbortSignal.timeout(6000),
+        async () => {},
+        undefined,
+        false,
+        (ok) => {
+          verified = ok;
+        },
+      );
+      // A matching label on untrusted web content can still be unknown.
+      // Even if the driver starts trusting this fixture, never accept it
+      // before Save or contradict the driver's uncertainty.
+      assert.equal(typeof verified, "boolean");
+      if (!afterSave || feedback.includes('"status":"unknown"'))
+        assert.equal(verified, false);
+      assert.equal(feedback.includes("Result not verified"), !verified);
+      assert.equal((await state())[1], Number(afterSave));
+    };
+    await verify(false);
     const [save] = actions(catalog, "run_steps", {
       ...target,
       steps: [
@@ -79,9 +111,47 @@ async function checkDraft(driver, win, target) {
     });
     if (fail)
       assert.throws(() => recovery.assertFresh(save), { code: "ALREADY_SENT" });
+    await verify(true);
     assert.match(output, /Saved 84/);
     assert.deepEqual(await state(), ["After", 1, "Saved 84"]);
     console.log("Draft saved once, postcondition", fail ? "failed" : "passed");
+  }
+}
+
+async function compare(driver, win, fixture, tools, target, binding, steps) {
+  // Alternate order. Exclude fixture loading and initial binding from timings.
+  for (const split of [false, true, true, false, false, true]) {
+    await win.loadURL("data:text/html," + encodeURIComponent(fixture));
+    win.showInactive();
+    await wait(320);
+    const calls = {};
+    const counted = Object.create(driver);
+    counted.call = (tool, ...args) => {
+      calls[tool] = (calls[tool] || 0) + 1;
+      return driver.call(tool, ...args);
+    };
+    const start = performance.now();
+    for (const group of split ? steps.map((step) => [step]) : [steps]) {
+      const [input] = actions(tools, "run_steps", { ...target, steps: group });
+      let verified = false;
+      await modelTool(
+        counted,
+        restricted(input, binding),
+        AbortSignal.timeout(15000),
+        () => confirmTarget(counted, binding, AbortSignal.timeout(3000)),
+        (ok, report) => {
+          verified = ok && report.checked;
+        },
+        false,
+      );
+      assert.equal(verified, true);
+    }
+    const elapsedMs = Math.round(performance.now() - start);
+    const result = await win.webContents.executeJavaScript(
+      "[window.first,window.second,document.querySelectorAll('button')[1].textContent]",
+    );
+    assert.deepEqual(result, [1, 1, "Complete"]);
+    console.log(JSON.stringify({ split, calls, elapsedMs, result }));
   }
 }
 
@@ -257,6 +327,16 @@ async function run() {
         partial ? "stopped at failed check" : "finished",
         counts,
       );
+      if (!foreground && !partial && process.argv.includes("--compare"))
+        await compare(
+          driver,
+          win,
+          fixture,
+          tools,
+          target,
+          binding,
+          JSON.parse(step.text).arguments.steps,
+        );
     }
   } finally {
     await driver.close();

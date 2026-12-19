@@ -74,6 +74,19 @@ function stopReason(message) {
     return "Stopped · Provider";
   return "Stopped";
 }
+// Keep the journal and the input guard in agreement about which native
+// tools only observe. A successful read cannot execute a skipped action.
+const observationTool = (name) =>
+  [
+    "tools",
+    "describe",
+    "list_windows",
+    "list_apps",
+    "get_screen_size",
+    "get_browser_state",
+    "get_window_state",
+    "verify_state",
+  ].includes(name);
 class Journal {
   entries = [];
   active = null;
@@ -130,16 +143,9 @@ class Journal {
     const entries = task.steps.slice(start);
     const completed = entries.some(
       (s) =>
-        s.state === "Verified" ||
-        (s.state === "Sent" &&
-          ![
-            "tools",
-            "describe",
-            "get_window_state",
-            "get_browser_state",
-            "list_windows",
-            "verify_state",
-          ].includes(s.action)),
+        (s.state === "Verified" || s.state === "Sent") &&
+        s.action !== "wait" &&
+        !observationTool(s.action),
     );
     const refused = [
       "Skipped",
@@ -401,6 +407,7 @@ async function sameForeground(active, expected, signal, sleep = delay) {
   return false;
 }
 module.exports = {
+  observationTool,
   beforeInput,
   Journal,
   stopReason,

@@ -250,26 +250,33 @@ $("baseUrl").oninput = () => {
 function refreshVoice() {
   updateLanguage();
   const live = prefs.liveModels[selected()] || selected() === "minicpm";
+  const id = selected();
+  const known =
+    id !== "custom" && choices.some((m) => m.id === modelId() && !m.unverified);
   $("modelPath").textContent = !modelId()
     ? ""
-    : selected() === "minicpm"
-      ? tr("Live screen · Read-only answers")
-      : live
-        ? tr("Live microphone and screen")
-        : selected() === "api"
-          ? tr("Live microphone · Screen snapshots")
-          : usesWhisper()
-            ? tr("Local Whisper · Screen snapshots")
-            : canSpeak()
-              ? tr("Voice clips · Screen snapshots")
-              : selected() === "chatgpt"
-                ? tr("Choose Voice input or enable local Whisper.")
-                : tr("Text + screen");
-  $("capability").textContent = live
-    ? tr("Live audio + video")
-    : canSpeak()
-      ? tr("Voice + screen")
-      : tr("Text + screen");
+    : modelMode({
+        provider: id,
+        live: !!prefs.liveModels[id],
+        whisper: usesWhisper(),
+        voice: canSpeak(),
+        mic: prefs.permissions?.mic,
+        screenAccess: prefs.permissions?.screen,
+        driver: prefs.driverAvailable,
+        replies: prefs.speakReplies,
+        reader: prefs.readers?.[id],
+        bound: !!workScope,
+        known,
+      });
+  $("capability").textContent = ["restricted", "settings"].includes(
+    prefs.permissions?.mic,
+  )
+    ? tr("Text + screen")
+    : live
+      ? tr("Live audio + video")
+      : canSpeak()
+        ? tr("Voice + screen")
+        : tr("Text + screen");
   $("voiceOptions").hidden = !canSpeak();
   $("micDetail").textContent = canSpeak()
     ? tr("Allow voice commands. Optional for typing.")
@@ -624,7 +631,9 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     // Read the pick after loading so edits made during Refresh survive.
     const picked = refresh && modelId();
     populate(
-      result.models.length ? result.models : [{ id: prefs.models[id] }],
+      result.models.length
+        ? result.models
+        : [{ id: prefs.models[id], unverified: true }],
       true,
       picked || undefined,
     );
@@ -698,7 +707,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     }
   }
   if (id === "openrouter" && !list.length) {
-    list = [{ id: prefs.defaults.openrouter, audio: true }];
+    list = [{ id: prefs.defaults.openrouter, audio: true, unverified: true }];
     warning(
       tr("Could not load the OpenRouter catalog. Showing the default model."),
     );
@@ -736,6 +745,7 @@ function isReady(name, state) {
 async function refreshPermissions() {
   const p = await dive.invoke("permissions");
   prefs.permissions = p;
+  refreshVoice();
   $("inputName").textContent =
     prefs.platform === "darwin" ? tr("Accessibility") : tr("Desktop control");
   $("inputDetail").textContent = tr(p.detail);
@@ -1227,7 +1237,10 @@ for (const key of [
       fail(e);
     } finally {
       el.disabled = false;
-      if (key !== "cuaTheme") updateReplyVoices();
+      if (key !== "cuaTheme") {
+        updateReplyVoices();
+        refreshVoice();
+      }
     }
   };
 }

@@ -434,6 +434,16 @@ test("verify_state distinguishes stable evidence from missing, unknown and confl
     [success, true],
     [{}, false],
     [{ ...success, stable: false }, false],
+    [{ ...success, truncated: true }, false],
+    [
+      {
+        ...success,
+        predicates: [
+          { ...success.predicates[0], unknown_reason: "untrusted_source" },
+        ],
+      },
+      false,
+    ],
     [{ ...success, predicates: [] }, false],
     [{ ...success, status: "unknown" }, false],
     [{ ...success, predicates: [{ index: 0, status: "unsatisfied" }] }, false],

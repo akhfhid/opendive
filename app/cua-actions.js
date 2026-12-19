@@ -1,5 +1,5 @@
 const { normalize, resolveApp, suggestApp } = require("./cua");
-const { beforeInput } = require("./tasks");
+const { beforeInput, observationTool } = require("./tasks");
 const { tokenTools, tokenFields, editGuidance } = require("./driver-tools");
 const studioOnly = new Set([
   "run_script",
@@ -53,16 +53,7 @@ function parseTool(text) {
 function readOnlyTool(step) {
   if (step?.action !== "cua") return false;
   try {
-    return [
-      "tools",
-      "describe",
-      "list_windows",
-      "list_apps",
-      "get_screen_size",
-      "get_browser_state",
-      "get_window_state",
-      "verify_state",
-    ].includes(parseTool(step.text).tool);
+    return observationTool(parseTool(step.text).tool);
   } catch {
     return false;
   }
@@ -707,12 +698,17 @@ async function modelTool(
     const verified =
       data?.status === "satisfied" &&
       data.stable === true &&
+      !data.truncated &&
       Array.isArray(args.expect) &&
       args.expect.length > 0 &&
       Array.isArray(data.predicates) &&
       data.predicates.length === args.expect.length &&
       data.predicates.every(
-        (p, i) => p?.index === i && p.status === "satisfied",
+        (p, i) =>
+          p?.index === i &&
+          p.status === "satisfied" &&
+          !p.unknown_reason &&
+          !p.truncated,
       );
     onVerification?.(verified);
     return (

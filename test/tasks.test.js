@@ -636,3 +636,22 @@ test("a fresh token for a previously attempted button cannot replay the same slo
   });
   r.assertFresh(batch({ element_token: "s000004:4" }));
 });
+
+test("verified observations cannot complete a plan with unsent input", () => {
+  for (const name of [
+    "verify_state",
+    "get_window_state",
+    "list_apps",
+    "get_screen_size",
+  ]) {
+    const journal = new Journal();
+    const task = journal.start("custom");
+    const plan = [{ action: "type" }, { action: "click" }];
+    journal.step(plan[0]).state = "Sent";
+    journal.checkpoint(task, 0, plan);
+    const check = { action: "cua", text: JSON.stringify({ tool: name }) };
+    journal.step(check).state = name === "verify_state" ? "Verified" : "Sent";
+    journal.checkpoint(task, 1, [check]);
+    assert.deepEqual(task.remaining, ["click"], name);
+  }
+});

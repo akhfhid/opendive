@@ -978,11 +978,31 @@ app
           'canSpeak() && $("languageExamples").textContent.includes("مرر")',
         );
       }
-      if (id === "minicpm")
-        assert.equal(
-          await run('$("capability").textContent'),
-          "Live audio + video",
-        );
+      if (id === "minicpm") {
+        // CI desktops can have their microphone disabled. Exercise both
+        // states in the renderer without requesting real device access.
+        await run("window.savedMic = prefs.permissions.mic");
+        try {
+          for (const [permission, expected] of [
+            ["restricted", "Text + screen"],
+            ["settings", "Text + screen"],
+            ["granted", "Live audio + video"],
+          ]) {
+            await run(`prefs.permissions.mic="${permission}";refreshVoice()`);
+            assert.equal(await run('$("capability").textContent'), expected);
+            assert.equal(
+              await run(
+                '$("modelPath").textContent.includes("Microphone blocked")',
+              ),
+              permission !== "granted",
+            );
+          }
+        } finally {
+          await run(
+            "prefs.permissions.mic = window.savedMic; delete window.savedMic; refreshVoice()",
+          );
+        }
+      }
     }
     await run('$("settings").requestSubmit();$("settings").requestSubmit()');
     await check('$("settings").hidden');
