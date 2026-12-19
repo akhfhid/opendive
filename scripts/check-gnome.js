@@ -83,6 +83,25 @@ app.whenReady().then(async () => {
   await until(async () => (await answer()) === unavailable, "a local response");
   assert(!sharing(), "Numbering started a screen-sharing session");
 
+  if (process.argv.includes("--cancel-first")) {
+    console.log(
+      "Cancel the first GNOME sharing prompt without selecting a display.",
+    );
+    await assert.rejects(
+      run('dive.invoke("permissions", "input")'),
+      /Screen sharing was declined/,
+    );
+    await until(
+      () => !sharing() && bar.isVisible(),
+      "visible bar without a sharing session after cancellation",
+    );
+    await stop();
+    await wait(300);
+    assert(!sharing(), "Stop after cancellation restarted sharing");
+    console.log(
+      "Picker dismissed, bar restored and sharing stayed off after Stop",
+    );
+  }
   console.log("Choose a display, allow remote interaction and click Share.");
   await run('dive.invoke("permissions", "input")');
   await until(() => !sharing(), "no sharing after the permission check");

@@ -69,6 +69,8 @@ OpenDive asks GNOME for permission through the desktop portal. It doesn’t need
 2. In GNOME’s dialog, choose a display and turn on **Allow Remote Interaction**. Keep **Remember This Selection** checked to skip the dialog next time.
 3. Click **Share**. GNOME shows an orange indicator in the top bar while OpenDive can see and control your desktop. Click it to stop sharing. Stop in OpenDive ends sharing too, and so does finishing the permission check. Otherwise it ends after 90 seconds without a command. GNOME keeps the indicator up for at least 5 seconds, even if sharing ended sooner.
 
+**Test cancellation and retry.** In an isolated GNOME Wayland session with only a blank test window, run `npm run test:gnome -- --cancel-first`. Dismiss the first system picker. The test checks that OpenDive reappears, sharing ends and Stop does not restart it. For the retry, share the test display with remote interaction enabled and remember the selection. The remaining checks use a synthetic label and verify that Stop releases the session. This is an interactive test with a temporary profile. Report the distribution, `gnome-shell --version`, installed xdg-desktop-portal and GNOME backend versions, and the observed states. Do not post screenshots or tokens.
+
 **Set a shortcut.** GNOME doesn’t let OpenDive register Ctrl + Space. In GNOME **Settings → Keyboard → View and Customize Shortcuts → Custom Shortcuts**, add one that runs `opendive`, and another that runs `opendive --stop`. Use the full path if it isn’t in your `PATH`.
 
 **Take back control.** Move the mouse, click or press any key while OpenDive works.
