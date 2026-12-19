@@ -8,13 +8,13 @@
 
 **OpenDive 是適用於 macOS、Windows 和 Linux 的免費 AI 桌面助理。** 用語音或文字下指令，就能讓它開啟應用程式、點選按鈕，並在不同視窗輸入文字。你可以透過 Codex 使用 [ChatGPT](#connections)，或選擇 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 就能離線使用。
 
-**[下載](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo) · [快速入門](#quick-start) · [OpenDive 與 OpenAI Skydive 比較](#compare)
+**[下載](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [快速入門](#quick-start) · [OpenDive 與 OpenAI Skydive 比較](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
 </p>
 
-[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
+[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
 
 [選擇連線與模型](#connections) · [在本機執行](#local) · [反應速度](#latency) · [使用費用](#costs) · [從原始碼建置](#build-from-source)
 
@@ -36,9 +36,9 @@
 
 ## OpenDive · ▶
 
-| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
+| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#orders) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
 | --- | --- |
-| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
+| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#orders) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
 
 <a id="quick-start"></a>
 

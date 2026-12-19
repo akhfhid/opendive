@@ -19,7 +19,7 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 > “Find the studio gear that arrived this week. Add it to my expenses and draft a reimbursement email. Leave it in Drafts.”
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="docs/demo/opendive.gif" width="640" alt="OpenDive adds two Amazon purchases to an expense sheet and drafts a reimbursement email."></a></p>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="docs/demo/opendive.gif" width="640" alt="OpenDive adds two Amazon purchases to an expense sheet and drafts a reimbursement email."></a></p>
 
 [Watch the 22-second voice demo](https://elreco.github.io/opendive/demo/funnel/) · From a Google Sheets export to an editable Excalidraw funnel. Edited test with sample data and AI voices.
 

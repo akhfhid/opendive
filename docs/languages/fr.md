@@ -8,10 +8,10 @@
 
 **OpenDive est une alternative open source à OpenAI Skydive pour macOS, Windows et Linux.** L’application est gratuite. Demandez-lui à la voix ou par écrit d’ouvrir des applications, de cliquer ou de saisir du texte dans différentes fenêtres. Utilisez [ChatGPT](#models) via Codex ou choisissez [Gemini Live](#models). Avec [Ollama](#local) et [Whisper](#local), vous pouvez travailler hors ligne.
 
-**[Téléchargement](#install)** · [Créer une note de frais depuis Amazon · 28 s](https://elreco.github.io/opendive/#demo) · [Premiers pas](#start) · [OpenDive et OpenAI Skydive](#compare)
+**[Téléchargement](#install)** · [Créer une note de frais depuis Amazon · 28 s](https://elreco.github.io/opendive/#orders) · [Premiers pas](#start) · [OpenDive et OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Créer une note de frais depuis Amazon · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Créer une note de frais depuis Amazon · 28 s"></a>
 </p>
 
 Dans cette démo illustrée, OpenDive écarte une commande annulée, ajoute deux achats livrés à une note de frais de 348 $ et prépare un courriel sans l’envoyer.
@@ -38,9 +38,9 @@ Sur Mac, ouvrez **Settings → Permissions → Microphone** et cliquez sur **All
 
 ## OpenDive · Démos illustrées
 
-| [**Créer une note de frais depuis Amazon · 28 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**Piloter un lecteur de musique · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
+| [**Créer une note de frais depuis Amazon · 28 s**](https://elreco.github.io/opendive/#orders) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**Piloter un lecteur de musique · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
 | --- | --- |
-| [![Créer une note de frais depuis Amazon](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![Piloter un lecteur de musique](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
+| [![Créer une note de frais depuis Amazon](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#orders) | [![Piloter un lecteur de musique](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
 
 <a id="start"></a>
 
