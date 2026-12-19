@@ -8,13 +8,13 @@
 
 **O OpenDive é um agente de IA gratuito para macOS, Windows e Linux.** Peça por voz ou texto para abrir aplicativos, clicar em botões e digitar em janelas diferentes. Use o [ChatGPT](#connections) pelo Codex ou escolha o [Gemini Live](#connections). Com o [Ollama](#local) e o [Whisper](#local), você pode trabalhar offline.
 
-**[Download e instalação](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo) · [Primeira execução](#quick-start) · [OpenDive e OpenAI Skydive](#compare)
+**[Download e instalação](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Primeira execução](#quick-start) · [OpenDive e OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
 </p>
 
-[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
+[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
 
 [Escolha da conexão](#connections) · [Modelos locais](#local) · [Latência e arquitetura](#latency) · [Custos](#costs) · [Compilação a partir do código-fonte](#build-from-source)
 
@@ -36,9 +36,9 @@ No modo padrão, só o [Cua Driver](../cua-driver.md) abre aplicativos e control
 
 ## OpenDive · ▶
 
-| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
+| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#orders) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
 | --- | --- |
-| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
+| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#orders) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
 
 <a id="quick-start"></a>
 

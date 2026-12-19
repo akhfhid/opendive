@@ -8,13 +8,13 @@
 
 **OpenDive는 macOS, Windows, Linux에서 사용할 수 있는 무료 데스크톱 AI 에이전트입니다.** 음성이나 텍스트로 앱을 열거나 여러 창에서 버튼을 누르고 글자를 입력해 달라고 요청하세요. Codex를 통해 [ChatGPT](#connections)를 사용하거나 [Gemini Live](#connections)를 선택할 수 있습니다. [Ollama](#local)와 [Whisper](#local)를 함께 쓰면 인터넷 연결 없이도 작동합니다.
 
-**[다운로드](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo) · [빠른 시작](#quick-start) · [OpenDive와 OpenAI Skydive 비교](#compare)
+**[다운로드](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [빠른 시작](#quick-start) · [OpenDive와 OpenAI Skydive 비교](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
 </p>
 
-[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
+[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
 
 [연결과 모델 선택](#connections) · [로컬에서 실행하기](#local) · [응답 속도](#latency) · [비용](#costs) · [소스에서 빌드하기](#build-from-source)
 
@@ -36,9 +36,9 @@
 
 ## OpenDive · ▶
 
-| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
+| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#orders) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
 | --- | --- |
-| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
+| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#orders) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
 
 <a id="quick-start"></a>
 

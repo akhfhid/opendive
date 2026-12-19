@@ -19,9 +19,11 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 > “Find the studio gear that arrived this week. Add it to my expenses and draft a reimbursement email. Leave it in Drafts.”
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="docs/demo/opendive.gif" width="640" alt="OpenDive adds two Amazon purchases to an expense sheet and drafts a reimbursement email."></a></p>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="docs/demo/opendive.gif" width="640" alt="OpenDive adds two Amazon purchases to an expense sheet and drafts a reimbursement email."></a></p>
 
-[Watch the 28-second walkthrough](https://elreco.github.io/opendive/#demo) · Illustrated with sample orders and an unsent email.
+[Watch the 22-second voice demo](https://elreco.github.io/opendive/demo/funnel/) · From a Google Sheets export to an editable Excalidraw funnel. Edited test with sample data and AI voices.
+
+[![OpenDive highlights where 672 of 960 people dropped off](docs/demo/funnel.jpg)](https://elreco.github.io/opendive/demo/funnel/)
 
 ## Download
 
@@ -107,9 +109,9 @@ Both models ran the same ten tasks in simulated Windows apps. Each task required
 
 Try `open Firefox`, `scroll down` or `press space`. [Built-in commands](docs/commands.md) can act immediately without calling a model. Both command and model paths use [Cua Driver](docs/cua-driver.md) for standard app launches and desktop input. [Experimental niri and Sway support](docs/linux.md#niri-and-sway) handles scrolling separately.
 
-| [Amazon orders → expenses → email](https://elreco.github.io/opendive/#demo) | [Voice controls for a music player](https://elreco.github.io/opendive/#mix) |
+| [Amazon orders → expenses → email](https://elreco.github.io/opendive/#orders) | [Voice controls for a music player](https://elreco.github.io/opendive/#mix) |
 | --- | --- |
-| [![Filter orders and draft an expense report](docs/demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![Control an evening mix by voice](docs/demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
+| [![Filter orders and draft an expense report](docs/demo/orders-preview.jpg)](https://elreco.github.io/opendive/#orders) | [![Control an evening mix by voice](docs/demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
 
 Both demos use [scripted scenes](demo/showcase/README.md). For timing data, see the [historical replays](demo/README.md) and [engineering notes](https://elreco.github.io/opendive/inside-opendive/).
 

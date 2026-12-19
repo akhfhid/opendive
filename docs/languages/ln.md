@@ -8,13 +8,13 @@
 
 **OpenDive ezali mosungi ya AI ya ofele mpo na macOS, Windows mpe Linux.** Na mongongo to na makomi, sɛngá yango efungola baprogramɛ, efinya babutɔ to ekoma na maninisa ndenge na ndenge. Salelá [ChatGPT](#connections) na nzela ya Codex to poná [Gemini Live](#connections). Soki ozali na internet te, salelá [Ollama](#local) mpe [Whisper](#local).
 
-**[Kozwa OpenDive](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na OpenDive mpe OpenAI Skydive](#compare)
+**[Kozwa OpenDive](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na OpenDive mpe OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
 </p>
 
-[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
+[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
 
 [Mitindo ya ordinatɛrɛ](#commands) · [Poná boyokani](#connections) · [Bamodelɛ ya ordinatɛrɛ](#local) · [Noki ya eyano](#latency) · [Ntalo](#costs) · [Kotonga na code](#build-from-source)
 
@@ -71,9 +71,9 @@ Finá **Stop** na barre to esika ya bilembo mpo na kokata bokaboli liboso ya kok
 
 ## OpenDive · ▶
 
-| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
+| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#orders) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
 | --- | --- |
-| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
+| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#orders) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
 
 ### Maninisa ya OpenDive
 

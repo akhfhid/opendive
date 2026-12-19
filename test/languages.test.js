@@ -219,15 +219,25 @@ test("translated contents links point to sections in the same guide", () => {
 });
 
 test("README animations and play previews link to their own players", () => {
+  const home = readFileSync(join(root, "../index.html"), "utf8");
+  for (const name of ["orders", "mix", "funnel"]) {
+    const section = home.split('id="' + name + '"')[1]?.split("</video>")[0];
+    assert.ok(section?.includes('src="demo/' + name + '.mp4"'), name);
+  }
+  assert.ok(
+    readFileSync(join(root, "../../README.md"), "utf8").includes(
+      "docs/demo/funnel.jpg)](https://elreco.github.io/opendive/demo/funnel/)",
+    ),
+  );
   for (const file of ["../../README.md", ...guides]) {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/elreco\.github\.io\/opendive\/#demo"><img src="(?:docs|\.\.)\/demo\/opendive\.gif"/,
+      /href="https:\/\/elreco\.github\.io\/opendive\/#orders"><img src="(?:docs|\.\.)\/demo\/opendive\.gif"/,
       file,
     );
     for (const [demo, anchor] of [
-      ["orders", "demo"],
+      ["orders", "orders"],
       ["mix", "mix"],
     ]) {
       const link = `/demo/${demo}-preview.jpg)](https://elreco.github.io/opendive/#${anchor})`;

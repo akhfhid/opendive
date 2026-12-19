@@ -8,13 +8,13 @@
 
 **OpenDive وكيل ذكاء اصطناعي مجاني لسطح المكتب يعمل على macOS وWindows وLinux.** اطلب منه صوتيًا أو كتابةً أن يفتح التطبيقات وينقر ويكتب في نوافذ مختلفة. استخدم [ChatGPT](#connections) عبر Codex أو اختر [Gemini Live](#connections). وللعمل دون اتصال بالإنترنت، استخدم [Ollama](#local) و[Whisper](#local).
 
-**[التنزيل](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo) · [الإعداد الأول](#quick-start) · [مقارنة بين OpenDive وOpenAI Skydive](#compare)
+**[التنزيل](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [الإعداد الأول](#quick-start) · [مقارنة بين OpenDive وOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
 </p>
 
-[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#demo)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
+[▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
 
 [الأوامر المحلية](#commands) · [اختيار الاتصال](#connections) · [تشغيل النماذج محليًا](#local) · [سرعة الاستجابة](#latency) · [التكاليف](#costs) · [البناء من المصدر](#build-from-source)
 
@@ -71,9 +71,9 @@
 
 ## OpenDive · ▶
 
-| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
+| [**Amazon · OpenDive · 28 s**](https://elreco.github.io/opendive/#orders) · [MP4](https://elreco.github.io/opendive/demo/orders.mp4) | [**OpenDive Sessions · 16 s**](https://elreco.github.io/opendive/#mix) · [MP4](https://elreco.github.io/opendive/demo/mix.mp4) |
 | --- | --- |
-| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
+| [![Amazon · OpenDive](../demo/orders-preview.jpg)](https://elreco.github.io/opendive/#orders) | [![OpenDive Sessions](../demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
 
 ### واجهات OpenDive
 

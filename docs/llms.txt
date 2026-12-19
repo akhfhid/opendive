@@ -23,6 +23,7 @@ In Preferences, Simulate actions previews the first batch without sending deskto
 - [Linux voice control on X11, GNOME and Hyprland | OpenDive](https://elreco.github.io/opendive/guides/linux/) — Choose an OpenDive Linux build and check X11 or Wayland support. Find the capture and input requirements for GNOME, Hyprland, niri and Sway.
 - [Turn Amazon orders into an expense report | OpenDive demo](https://elreco.github.io/opendive/demo/orders/) — Illustrated demo. OpenDive skips a cancelled order, adds two deliveries to an expense sheet and drafts a $348 reimbursement email. You review the changes and the email stays in Drafts.
 - [Play an evening mix | OpenDive demo](https://elreco.github.io/opendive/demo/mix/) — Illustrated demo. Play a record, skip to the next track and pause it. OpenDive turns three spoken commands into keyboard shortcuts for a music player.
+- [From Google Sheets to an Excalidraw funnel by voice | OpenDive demo](https://elreco.github.io/opendive/demo/funnel/) — Edited demo with sample data. GPT-Live takes a voice request. ChatGPT and Cua save a diagram from a Google Sheets export in a test browser. Excalidraw renders the result.
 
 ## Get started
 
