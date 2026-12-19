@@ -339,7 +339,9 @@ for (const key of Object.keys(movies)) {
     .replace(
       /aria-label="[^"]+"/,
       'aria-label="' +
-        (key === "mix" ? "Piloter la musique" : "Préparer une note de frais") +
+        (key === "mix"
+          ? "Démo illustrée : contrôler la musique"
+          : "Démo illustrée : préparer une note de frais") +
         '"',
     )
     .replace("Watch the MP4", "Voir la vidéo");
