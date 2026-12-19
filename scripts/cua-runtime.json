@@ -1,10 +1,10 @@
 {
-  "version": "0.76.8",
+  "version": "0.77.1",
   "hashes": {
-    "darwin-universal": "d93e221ab2cf32507ba7cb1a737625b3e01f6b313fb86d26b79ac488aa82e3dc",
-    "linux-arm64": "042da46a40802d5f17a187aa27a15bd216735c9e3407505e73023b866ea8e155",
-    "linux-x86_64": "1a6a4537b3eb3c883d1a81820c89818452a1072c2efd04599aaf03cfc331c9be",
-    "windows-arm64": "6038ce38c1e557755c06e44df15f42c7c7d632df2600b497167324b82a088fa4",
-    "windows-x86_64": "bf5a4be439cca1e6c62cfe6d72dda5a37c7c4d5fed16216f1b92bcb0cf130a3b"
+    "darwin-universal": "d940c886dde0119a4dd64b29312f20487f596a394bc5b4673aae120ecd2b6743",
+    "linux-arm64": "0e4e655058b15b8d96b8b83eb961111c91fef151a0071bf044b2d766233d6caf",
+    "linux-x86_64": "9c3b9035e66ff4030c7d2b03e46d1922ae4797eaccfd3589919eda9899e24bde",
+    "windows-arm64": "64fc742762fdc4de218b15b85db8c4984943427b5d1ad0e4665e993a087b3ce1",
+    "windows-x86_64": "4c2aeeac1e755e955a9f361be066b3c731438ab617344736199e7e8bb6961f7b"
   }
 }
