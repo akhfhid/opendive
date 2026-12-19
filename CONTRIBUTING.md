@@ -26,6 +26,8 @@ npm start
 
 Run `npm run test:driver` to check the bundled [Cua Driver](docs/cua-driver.md), its tools and cursor settings. Keep standard app launches and keyboard and pointer input on the shared [Cua action path](app/cua-actions.js). Test both built-in and model-requested actions. Document any changes to the restricted [niri and Sway mode](docs/linux.md#niri-and-sway) separately.
 
+Try the [five-minute keyboard check](docs/keyboard-check.md) without a model or microphone access.
+
 The smoke test opens real windows in an isolated profile. It uses a simulated screen and makes no model calls. Run it in a graphical session or use `xvfb-run -a npm run smoke` on a Linux CI host.
 
 On GNOME with Wayland, also run `npm run test:gnome` after changing screen sharing. It opens the real app, asks for GNOME’s permission once and checks that sharing ends on Stop, after the permission check and when you stop while GNOME is still opening. It only draws a label and makes no model calls.

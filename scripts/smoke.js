@@ -1119,9 +1119,41 @@ app
     assert(await run(atEnd));
     await run('$("dismiss").click()');
     await check('innerHeight <= 86 && $("response").hidden');
-    await run('$("gear").click()');
-    await check('innerWidth === 544 && !$("settings").hidden');
-    await run('$("back").click()');
+    // Send keyboard events only into this isolated Chromium renderer.
+    const debuggerApi = bar.webContents.debugger;
+    debuggerApi.attach();
+    try {
+      await debuggerApi.sendCommand("Emulation.setFocusEmulationEnabled", {
+        enabled: true,
+      });
+      const key = async (key, code, text = "") => {
+        for (const type of ["keyDown", "keyUp"])
+          await debuggerApi.sendCommand("Input.dispatchKeyEvent", {
+            type,
+            key,
+            code: key,
+            windowsVirtualKeyCode: code,
+            text: type === "keyDown" ? text : "",
+          });
+      };
+      await run("input.focus()");
+      await check("!input.value && !voice && !busy");
+      await key("Tab", 9);
+      await check('document.activeElement===$("gear")');
+      await key("Enter", 13, "\r");
+      await check('innerWidth === 544 && !$("settings").hidden');
+      await key("Escape", 27);
+      await check('$("settings").hidden && document.activeElement===input');
+      await key("Tab", 9);
+      await key("Tab", 9);
+      await check('document.activeElement===$("go") && !voice && !busy');
+      console.log(
+        "Keyboard-only settings round trip and microphone focus passed",
+      );
+      await run("input.focus()");
+    } finally {
+      debuggerApi.detach();
+    }
     await check(
       "innerWidth === 472 && innerHeight <= 86 && document.activeElement === input",
     );
