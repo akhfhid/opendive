@@ -97,9 +97,14 @@ function editGuidance(tools) {
     return "";
   return " For an explicit whole-field replacement on a control offering set_value, use set_value with args.value directly, without a focus click. Verify the resulting value. Never use it to insert or append text.";
 }
-function definitions(tools, live = false, bound = false) {
+function definitions(tools, live = false, bound = false, autoBrowser = false) {
+  if (bound === "browser") return require("./browser").definitions(tools, live);
   const result = bound ? [] : [tool];
+  if (autoBrowser && !bound)
+    result.push(...require("./browser").definitions(tools, live, true));
   for (const [name, [description, keys]] of Object.entries(direct)) {
+    if (autoBrowser && Object.hasOwn(require("./browser").fields, name))
+      continue;
     if (bound && !require("./workspace").actions.includes(name)) continue;
     // Live sessions already support postconditions on run_steps. Keep
     // verify_state discoverable through desktop without its large nested
@@ -223,7 +228,13 @@ function definitions(tools, live = false, bound = false) {
   }
   return result;
 }
-function catalog(cua, live = false, budget = 1500, bound = false) {
+function catalog(
+  cua,
+  live = false,
+  budget = 1500,
+  bound = false,
+  autoBrowser = false,
+) {
   if (!cua.available) return;
   // A cold or unavailable driver shouldn't hold up the voice connection.
   // The desktop tool still connects on demand.
@@ -231,7 +242,7 @@ function catalog(cua, live = false, budget = 1500, bound = false) {
   const connection = cua.connect();
   connection.catch(() => {}); // an actual tool call reports startup failures
   const ready = (cua.discovery ?? connection)
-    .then((tools) => definitions(tools, live, bound))
+    .then((tools) => definitions(tools, live, bound, autoBrowser))
     .catch(() => (bound ? [] : [tool]))
     .then((tools) => (latest = tools));
   if (bound) return ready;

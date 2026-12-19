@@ -988,6 +988,9 @@ async function openSettings(
   for (const key of ["barInTaskbar", "captureBar"])
     $(key).checked = prefs[key] === true;
   $("showCursor").checked = prefs.showCursor;
+  $("autoBrowser").checked = prefs.autoBrowser === true;
+  $("debugNotice").hidden = !prefs.autoBrowser;
+  $("linuxBrowserHint").hidden = prefs.platform !== "linux";
   $("cursorOptions").hidden = !prefs.showCursor;
   $("speakReplies").checked = prefs.speakReplies;
   $("cuaTheme").value = prefs.cuaTheme || "sunset";
@@ -1081,6 +1084,7 @@ async function save(listen) {
       memory:
         memoryProvider === id && $("remember").checked ? $("memory").value : "",
       slow: $("slow").checked,
+      autoBrowser: $("autoBrowser").checked,
       reviewMode: requestedReview,
       voiceApproval: $("voiceApproval").checked,
       shareControls: !$("controlOptions").hidden && $("shareControls").checked,

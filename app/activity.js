@@ -73,9 +73,42 @@ $("editTask").onclick = () => {
   else if (simulating) refreshActivity(false);
   else if (workScope) dive.invoke("windows", "").catch(fail);
 };
-function renderActivity({ simulation, entries, scope, windowSupport }) {
+$("autoBrowser").onchange = () => {
+  $("debugNotice").hidden = !$("autoBrowser").checked;
+  resizeBar();
+};
+$("temporaryBrowser").onclick = async () => {
+  const btn = $("temporaryBrowser");
+  btn.disabled = true;
+  try {
+    if (btn.dataset.open === "yes") await dive.invoke("windows", "");
+    else await dive.invoke("temporaryBrowser");
+    await refreshActivity();
+  } catch (e) {
+    warning(message(e));
+  } finally {
+    btn.disabled = false;
+    resizeBar();
+  }
+};
+function renderActivity({
+  simulation,
+  entries,
+  scope,
+  windowSupport,
+  temporarySupport,
+  temporary,
+}) {
   workScope = scope || "";
-  $("windowOptions").hidden = !windowSupport;
+  $("windowOptions").hidden = !windowSupport || !!temporary;
+  $("browserOptions").hidden = !temporarySupport;
+  const btn = $("temporaryBrowser");
+  btn.dataset.open = temporary ? "yes" : "no";
+  btn.hidden = !temporary && !!(simulation || scope);
+  btn.textContent = temporary
+    ? "Close temporary browser"
+    : "Open temporary browser";
+  $("temporaryHint").hidden = btn.hidden;
   const list = $("workWindow");
   list.replaceChildren(new Option("Foreground · Main screen", ""));
   if (workScope)

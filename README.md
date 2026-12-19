@@ -52,6 +52,7 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 | While you work | What happens |
 | --- | --- |
 | **Background work** | In Settings → Preferences, choose **Find background windows** and select an open window on any display. Review each proposed call. OpenDive stops if the app cannot accept background input. [Supported connections and limits](docs/cua-driver.md#background-windows) |
+| **Browser tasks** | In Preferences, open a temporary browser or opt in to connecting your signed-in browser for web tasks. [Browser controls and permission limits](docs/cua-driver.md#work-in-a-browser) |
 | **Action review** | Review predictable steps together in a [native Cua sequence](docs/cua-driver.md#native-sequences). With local Whisper, you can optionally answer routine prompts by voice. [Review settings and limits](SECURITY.md) |
 | **Change request** | Edit a running request or interrupt by voice. OpenDive stops pending work and includes the prior goal and action types in the next request. Completed actions stay in place. |
 | **A window changes** | Before sending input, OpenDive can wait for focus to settle or ask the model to look again. It drops stale coordinates. An uncertain click or changed text field can still stop the task. |

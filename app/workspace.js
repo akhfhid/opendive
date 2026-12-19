@@ -29,6 +29,13 @@ function restricted(step, target) {
   if (step?.action !== "cua")
     throw Error("Background window · Only bound window tools are available.");
   const { tool, arguments: args = {} } = parseTool(step.text);
+  if (target.browser)
+    return {
+      action: "cua",
+      text: JSON.stringify(
+        require("./browser").restrict(tool, args, target.browser),
+      ),
+    };
   const fields = {
     get_window_state: ["query", "max_elements", "max_depth"],
     verify_state: ["expect", "timeout_ms", "stable_samples"],
@@ -68,6 +75,7 @@ async function confirmTarget(cua, target, signal) {
 }
 function summary(step, target) {
   const { tool, arguments: args } = parseTool(step.text);
+  if (target.browser) return "Browser tab · " + target.app_name;
   const title = "Background · " + target.app_name;
   if (tool === "run_steps")
     return (
@@ -91,6 +99,8 @@ function summary(step, target) {
   );
 }
 function instructions(target, reviewMode) {
+  if (target.browser)
+    return require("./browser").instructions + reviewGuidance(reviewMode);
   return (
     "Background window only. Desktop pixels are withheld. The image is a placeholder. Use available window tools with pid " +
     target.pid +

@@ -31,6 +31,7 @@ contextBridge.exposeInMainWorld("dive", {
         "settings",
         "activity",
         "windows",
+        "temporaryBrowser",
         "checkUpdates",
         "automaticUpdates",
         "startAtLogin",
