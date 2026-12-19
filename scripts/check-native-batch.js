@@ -53,6 +53,38 @@ async function checkDraft(driver, win, target) {
     const edited = await dispatch(step, (ok) => assert.equal(ok, true));
     assert.match(edited, /Unsaved/);
     assert.deepEqual(await state(), ["After", 0, "Unsaved"]);
+    const verify = async (afterSave) => {
+      const [check] = actions(catalog, "verify_state", {
+        ...target,
+        timeout_ms: 500,
+        expect: [
+          {
+            element: { selector: { label_contains: "Saved 84" }, exists: true },
+          },
+        ],
+      });
+      let verified;
+      const feedback = await modelTool(
+        driver,
+        check,
+        AbortSignal.timeout(6000),
+        async () => {},
+        undefined,
+        false,
+        (ok) => {
+          verified = ok;
+        },
+      );
+      // A matching label on untrusted web content can still be unknown.
+      // Even if the driver starts trusting this fixture, never accept it
+      // before Save or contradict the driver's uncertainty.
+      assert.equal(typeof verified, "boolean");
+      if (!afterSave || feedback.includes('"status":"unknown"'))
+        assert.equal(verified, false);
+      assert.equal(feedback.includes("Result not verified"), !verified);
+      assert.equal((await state())[1], Number(afterSave));
+    };
+    await verify(false);
     const [save] = actions(catalog, "run_steps", {
       ...target,
       steps: [
@@ -79,6 +111,7 @@ async function checkDraft(driver, win, target) {
     });
     if (fail)
       assert.throws(() => recovery.assertFresh(save), { code: "ALREADY_SENT" });
+    await verify(true);
     assert.match(output, /Saved 84/);
     assert.deepEqual(await state(), ["After", 1, "Saved 84"]);
     console.log("Draft saved once, postcondition", fail ? "failed" : "passed");

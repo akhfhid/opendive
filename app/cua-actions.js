@@ -707,12 +707,17 @@ async function modelTool(
     const verified =
       data?.status === "satisfied" &&
       data.stable === true &&
+      !data.truncated &&
       Array.isArray(args.expect) &&
       args.expect.length > 0 &&
       Array.isArray(data.predicates) &&
       data.predicates.length === args.expect.length &&
       data.predicates.every(
-        (p, i) => p?.index === i && p.status === "satisfied",
+        (p, i) =>
+          p?.index === i &&
+          p.status === "satisfied" &&
+          !p.unknown_reason &&
+          !p.truncated,
       );
     onVerification?.(verified);
     return (
