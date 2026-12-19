@@ -46,6 +46,8 @@ function toolName(step) {
 // Never persist the raw provider or driver message. It can contain a
 // transcript, a local path or the subject of a request.
 function stopReason(message) {
+  if (message === require("./turn-result").limitMessage)
+    return "Stopped · Action limit";
   if (!message) return "Cancelled";
   if (String(message).startsWith("Background window"))
     return "Stopped · Background";
@@ -141,12 +143,14 @@ class Journal {
   checkpoint(task, start, plan) {
     if (!task || task !== this.active) return;
     const entries = task.steps.slice(start);
-    const completed = entries.some(
+    const sent = entries.filter(
       (s) =>
         (s.state === "Verified" || s.state === "Sent") &&
         s.action !== "wait" &&
         !observationTool(s.action),
     );
+    if (sent.some((s) => s.state === "Verified" || s.observedChange))
+      task.observedBatches = (task.observedBatches ?? 0) + 1;
     const refused = [
       "Skipped",
       "App not found",
@@ -159,7 +163,7 @@ class Journal {
       task.remaining = tail.map((s) =>
         s.action === "cua" ? toolName(s) : s.action,
       );
-    } else if (completed) {
+    } else if (sent.length) {
       // The next plan can have a different shape. Never try to match it by
       // coordinates or arguments. The goal stays available on every round.
       delete task.remaining;
@@ -258,8 +262,22 @@ async function waitForIdle({ sample, check, signal, sleep = delay, active }) {
   }
   return false;
 }
-const beforeInput = (message) =>
-  Object.assign(Error(message), { beforeInput: true });
+// Do not forward raw driver errors, titles or typed input to the journal.
+const reasons = {
+  window: "Active window changed",
+  focus: "No active window",
+  field: "Focused field changed",
+  control: "Control changed",
+  pixels: "Target appearance changed",
+  disabled: "Control disabled",
+  pointer: "Pointer moved",
+  delivery: "Driver reported no input",
+};
+const beforeInput = (message, cause = "control") =>
+  Object.assign(Error(message), {
+    beforeInput: true,
+    reason: Object.hasOwn(reasons, cause) ? reasons[cause] : reasons.control,
+  });
 // Keep partial input descriptions for the lifetime of this request only. A model may
 // change checks, reorder keys or send a smaller batch after partial delivery.
 function nativeInputs(step, limit) {
@@ -390,8 +408,9 @@ class Recovery {
           options.sent.join(", ") +
           ". Do not repeat these actions. "
         : "") +
-      "Skipped the remaining inputs before dispatch because the target changed." +
-      " Inspect the new screen. Choose how to proceed without replaying sent input or stale coordinates."
+      "Skipped the remaining inputs before dispatch. " +
+      error.reason +
+      ". Inspect the new screen. Locate the intended window and control again. Do not replay sent input or use stale coordinates."
     );
   }
 }

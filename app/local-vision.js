@@ -1,5 +1,5 @@
 const { requestModel } = require("./live-recovery");
-const { unconfirmed } = require("./turn-result");
+const { toolLimit, limitMessage, unconfirmed } = require("./turn-result");
 const { conversation, remember } = require("./conversation");
 const {
   LocalCommands,
@@ -214,7 +214,7 @@ class LocalVision {
       let rejected = false,
         acted = false,
         retry;
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; ; i++) {
         this.arm();
         this.status(dialogue ? "Thinking locally…" : "Looking…");
         if (studio) {
@@ -289,6 +289,7 @@ class LocalVision {
             throw Error("Missing local model response.");
           return this.answer(text, answer);
         }
+        if (i >= toolLimit(this)) throw Error(limitMessage);
         messages[messages.length - 1] = { role: "user", content: prompt };
         messages.push({ role: "assistant", content });
         let checked;
@@ -314,7 +315,6 @@ class LocalVision {
         acted = true;
         if (result) messages.push({ role: "user", content: result });
       }
-      throw Error("Paused after 20 steps. Ask to continue.");
     } catch (e) {
       if (!signal.aborted)
         this.fail(

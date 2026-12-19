@@ -63,8 +63,8 @@ const { beforeInput } = require("../tasks");
 const stale = (reason = "Paused · The target changed. Ask again.") => {
   throw Error(reason);
 };
-function shifted(reason = "Paused · The target changed. Ask again.") {
-  throw beforeInput(reason);
+function shifted(reason = "Paused · The target changed. Ask again.", cause) {
+  throw beforeInput(reason, cause);
 }
 
 class Guard {
@@ -130,6 +130,7 @@ class Guard {
     if (!keepAccess) this.access.close();
     this.observation = this.retry = this.cached = this.attempt = null;
     this.confirmedChange = false;
+    this.observedChange = false;
     this.unverified = false;
     this.unverifiedClick = false;
     this.observedFocus = this.focusClick = null;
@@ -276,7 +277,7 @@ class Guard {
             ? "identity-changed"
             : "bounds-changed",
       );
-      shifted("Paused · Keyboard focus changed. Nothing was typed.");
+      shifted("Paused · Keyboard focus changed. Nothing was typed.", "field");
     }
     await check();
     const display = this.bounds();
@@ -330,7 +331,8 @@ class Guard {
     };
     const fresh = await compare(proposal.frame);
     if (!fresh) return;
-    if (proposal.reobserve) shifted("Paused · The field changed before input.");
+    if (proposal.reobserve)
+      shifted("Paused · The field changed before input.", "field");
     this.diagnostic("field-preview-renewed");
     // A lasting visual change requires a new decision on the same field.
     // Never switch targets, retry a keystroke or loop approval dialogs.
@@ -343,7 +345,10 @@ class Guard {
     await check(true);
     if (await compare(fresh.frame)) {
       this.diagnostic("persistent-repaint");
-      shifted("Paused · Wait for the field to settle before continuing.");
+      shifted(
+        "Paused · Wait for the field to settle before continuing.",
+        "field",
+      );
     }
     this.observation = { frame: fresh.frame, map: null };
   }
@@ -367,7 +372,7 @@ class Guard {
       this.active() !== this.observedFocus &&
       mutates(step)
     )
-      shifted("Paused · Focus changed.");
+      shifted("Paused · Focus changed.", "window");
     if (this.unverified && !observation?.map && mutates(step))
       throw Error("Paused · Waiting for a new screen.");
     const click = step.action.includes("click");
@@ -487,6 +492,7 @@ class Guard {
           step.action.includes("click")
             ? "Paused · The target changed near the click."
             : "Paused · The target changed on screen.",
+          "pixels",
         );
     }
     await check();
@@ -516,7 +522,7 @@ class Guard {
     // check only needs to query accessibility if the preview changed.
     const now = await read(!afterReview);
     if (this.patchMatches(frame, now, step)) return;
-    if (!context) shifted(changed);
+    if (!context) shifted(changed, "pixels");
     // A closing dialog, pointer or animation can appear in one video frame.
     // Retry the observation once, never the input, even without an AX label.
     await this.delay(125);
@@ -552,7 +558,7 @@ class Guard {
       item?.target !== target ||
       step.action !== "click"
     )
-      shifted(changed);
+      shifted(changed, "pixels");
     await context.check();
     signal.throwIfAborted();
     if (
@@ -574,7 +580,7 @@ class Guard {
       await context.restore();
     }
     const fresh = await read();
-    if (!this.patchMatches(preview, fresh, step)) shifted(changed);
+    if (!this.patchMatches(preview, fresh, step)) shifted(changed, "pixels");
     await context.check();
     signal.throwIfAborted();
     proposal.frame = preview;
@@ -647,6 +653,7 @@ class Guard {
   }
   async after(step, more, fresh = false, target, following) {
     this.confirmedChange = false;
+    this.observedChange = false;
     if (!mutates(step)) return "";
     const { signal, observation } = this;
     if (!observation) return "";
@@ -726,6 +733,8 @@ class Guard {
     // Keep its baseline, but never reuse the previous control identities.
     this.observation = { frame, map: null, pinnedField };
     this.confirmedChange = confirmed;
+    // A changed view is evidence of activity, not confirmation of the goal.
+    this.observedChange = !same;
     if (pinnedField)
       return "The same writable field still has focus. Do not repeat the click.";
     if (confirmed)
