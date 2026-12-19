@@ -1,6 +1,6 @@
 const { requestModel } = require("./live-recovery");
 const { unconfirmed } = require("./turn-result");
-const { conversation } = require("./conversation");
+const { conversation, remember } = require("./conversation");
 const {
   LocalCommands,
   validate,
@@ -326,12 +326,8 @@ class LocalVision {
   }
   answer(text, answer) {
     if (!answer.trim()) return unconfirmed(this, true);
-    this.history = [
-      ...this.history,
-      { role: "user", content: text },
-      { role: "assistant", content: answer },
-    ].slice(-8);
-    this.done(answer, true);
+
+    remember(this, text, answer);
   }
   interrupt() {
     this.round?.abort();

@@ -1182,6 +1182,7 @@ function finish(message, replyProvider, outcome) {
       live = null;
     }, 90000);
   }
+  return verified && outcome !== "Check result";
 }
 // Only monitor physical input while a model is deciding what to do.
 const cursor = () =>

@@ -183,3 +183,81 @@ test("Ollama and Studio still check the model and return ordinary text without a
     assert.deepEqual([f.frames, f.actions, f.hints], [[], [], []]);
   }
 });
+
+for (const provider of ["custom", "ollama"]) {
+  test(
+    provider +
+      " passes only completed turns to the next provider request after interruption",
+    async () => {
+      const started = Promise.withResolvers(),
+        late = Promise.withResolvers(),
+        calls = [];
+      const local = provider === "ollama";
+      const f = setup(
+        local ? LocalVision : CustomGateway,
+        async (url, options) => {
+          if (url.endsWith("/api/show"))
+            return Response.json({ capabilities: ["vision"] });
+          calls.push(JSON.parse(options.body).messages);
+          if (calls.length === 1) {
+            started.resolve();
+            return late.promise;
+          }
+          const answer = calls.length === 2 ? "1. Ferry 2. Train" : "Train";
+          return local
+            ? Response.json({
+                done: true,
+                message: { content: JSON.stringify({ answer, steps: [] }) },
+              })
+            : reply({ content: answer });
+        },
+        { provider },
+      );
+      const old = f.client.ask("Archive the old itinerary");
+      await started.promise;
+      f.client.interrupt();
+      await f.client.ask("List travel options");
+      const steps = [{ action: "click", x: 100, y: 100 }];
+      late.resolve(
+        local
+          ? Response.json({
+              done: true,
+              message: { content: JSON.stringify({ answer: "Late", steps }) },
+            })
+          : reply({
+              tool_calls: [
+                {
+                  id: "old",
+                  type: "function",
+                  function: {
+                    name: "desktop",
+                    arguments: JSON.stringify({ steps }),
+                  },
+                },
+              ],
+            }),
+      );
+      await old;
+      await f.client.ask("Which is the second one?");
+      assert.deepEqual(f.errors, []);
+      assert.deepEqual(f.actions, []);
+      assert.deepEqual(f.answers, ["1. Ferry 2. Train", "Train"]);
+      assert.deepEqual(calls[2].slice(1, -1), [
+        { role: "user", content: "List travel options" },
+        { role: "assistant", content: "1. Ferry 2. Train" },
+      ]);
+      assert.doesNotMatch(JSON.stringify(calls[2]), /Archive the old|Late/);
+      f.client.close();
+      assert.deepEqual(f.client.history, []);
+    },
+  );
+}
+test("a rejected success cannot contaminate the next request", async () => {
+  const f = setup(
+    CustomGateway,
+    async () => reply({ content: "Successfully sent" }),
+    { done: () => false },
+  );
+  await f.client.ask("Send the draft");
+  assert.deepEqual(f.client.history, []);
+});

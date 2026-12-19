@@ -1,7 +1,7 @@
 const { requestModel } = require("./live-recovery");
 const { unconfirmed, skipped } = require("./turn-result");
 const native = require("./driver-tools");
-const { conversation } = require("./conversation");
+const { conversation, remember } = require("./conversation");
 const { Speech, noTranscript, beginUtterance } = require("./speech");
 const { readMessage, IncompleteResponseError } = require("./chat-stream");
 const { instructions } = require("./realtime");
@@ -208,18 +208,14 @@ class ChatCompletions {
         if (!message.tool_calls?.length) {
           if (typeof message.content !== "string" || !message.content.trim())
             return unconfirmed(this, seen.size);
-          this.history = [
-            ...this.history,
-            { role: "user", content: text || "Previous spoken request" },
-            { role: "assistant", content: message.content },
-          ].slice(-8);
+
           let answer = message.content;
           if (!dialogue && desktopAsText(answer)) {
             const hint =
               "These steps came back as text and didn’t run. Choose a model that supports native tool calls.";
             answer += "\n\n" + (this.tr?.(hint) ?? hint);
           }
-          this.done(answer, true);
+          remember(this, text, message.content, answer);
           return;
         }
         const calls = message.tool_calls;
