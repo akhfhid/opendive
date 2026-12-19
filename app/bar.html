@@ -15,6 +15,10 @@
       crossorigin
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="companion.css" />
+    <link rel="stylesheet" href="notes.css" />
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="settings-nav.css" />
   </head>
   <body>
     <main>
@@ -33,6 +37,8 @@
             />
           </svg>
         </div>
+        <strong id="companionName" class="companionOnly">OpenDive</strong>
+        <span id="companionState" class="companionOnly" role="status"></span>
         <div id="entry">
           <button type="button" id="expandBar" title="Expand bar" hidden>
             <span id="compactText">OpenDive</span>
@@ -64,6 +70,18 @@
             <path d="M4 7h7m4 0h5M4 17h3m4 0h9" />
             <circle cx="13" cy="7" r="2.5" />
             <circle cx="9" cy="17" r="2.5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="layoutSwitch"
+          hidden
+          title="Compact toolbar"
+          aria-label="Compact toolbar"
+        >
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="M3 11h18" />
           </svg>
         </button>
         <button
@@ -123,6 +141,30 @@
           <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg>
         </button>
       </form>
+      <section id="controlDeck" class="companionOnly">
+        <div id="modes" role="group" aria-label="Control mode">
+          <button type="button" data-mode="preview">Dry run</button>
+          <button type="button" data-mode="window">Background</button>
+          <button type="button" data-mode="drive">Drive</button>
+          <button type="button" data-mode="guide">Guide</button>
+        </div>
+        <div id="modeHint"></div>
+        <div id="scopePicker" hidden>
+          <div class="row">
+            <input
+              type="search"
+              id="filterWindow"
+              placeholder="Find a window"
+              aria-label="Find a window"
+              autocomplete="off"
+            /><button type="button" id="closePicker" aria-label="Close">
+              ×
+            </button>
+          </div>
+          <div id="windowChoices"></div>
+          <button id="newBrowser" type="button">Open temporary browser</button>
+        </div>
+      </section>
       <div id="taskStrip" hidden>
         <span id="taskMode"></span
         ><button type="button" id="editTask">Change request</button>
@@ -134,9 +176,24 @@
         <button id="continueTask" type="button" hidden>Continue</button>
         <div id="voiceNotice" role="status" hidden></div>
         <button id="dismiss" title="Dismiss">×</button>
+        <div id="replyTools" class="companionOnly">
+          <button id="copyReply" type="button">Copy</button>
+          <button id="insertReply" type="button">Insert</button>
+        </div>
         <div id="whisperHelp" hidden>
           <button type="button" id="whisperGuide">Local setup guide ↗</button>
           <button type="button" id="whisperCheck">Refresh</button>
+        </div>
+      </section>
+      <section id="sessionPanel" class="companionOnly">
+        <div class="row">
+          <strong id="sessionTitle">Recent</strong><span id="elapsed"></span
+          ><button type="button" id="openHistory">History</button>
+        </div>
+        <ol id="stepFeed"></ol>
+        <div id="deckFooter">
+          <button type="button" id="talkKey">Hold to talk</button
+          ><span id="talkHint"></span><kbd id="deckShortcut"></kbd>
         </div>
       </section>
       <form id="settings" hidden>
@@ -194,6 +251,7 @@
           </div>
         </section>
         <section id="connectionPage">
+          <button type="button" id="tryPractice">Try an offline demo</button>
           <div class="row providerHeading">
             <label for="provider">Provider</label>
             <button type="button" id="chooseSetup">Help me choose</button>
@@ -234,6 +292,17 @@
               Requires separate API billing.
             </p>
             <div id="liveOptions" hidden>
+              <label class="row"
+                >Remember what I point to<input
+                  id="liveReference"
+                  type="checkbox"
+                  aria-describedby="referenceHelp"
+              /></label>
+              <p id="referenceHelp">
+                When Live delegates a request, include one small image from the
+                shared video near the start of your speech with the current
+                screen in ChatGPT. The earlier image is a reference only.
+              </p>
               <label for="liveKey"
                 >OpenAI API key · shared with OpenAI Realtime</label
               >
@@ -436,6 +505,21 @@
           </div>
           <p id="permissionStatus" role="status" aria-live="polite"></p>
           <button type="button" id="checkAll">Check all permissions</button>
+          <div id="talkOptions" hidden>
+            <label class="row"
+              >Hold Ctrl + Shift + Space to talk<input
+                id="holdToTalk"
+                type="checkbox"
+                aria-describedby="talkHelp"
+            /></label>
+            <p id="talkHelp">
+              Works from other apps. Release to mute your microphone. Screen
+              sharing continues until you press Stop.
+            </p>
+            <p id="talkConflict" role="status" hidden>
+              Shortcut unavailable. Use Hold to talk in the panel.
+            </p>
+          </div>
           <div id="voiceOptions">
             <label class="row"
               >Listen automatically on launch<input
@@ -446,6 +530,7 @@
           </div>
         </section>
         <section id="optionsPage" hidden>
+          <details id="appNotes"></details>
           <div class="sessionCard">
             <div id="windowOptions" hidden>
               <label for="workWindow">Work area</label>
@@ -685,6 +770,7 @@
           ><button class="primary" id="save">Continue</button>
         </footer>
       </form>
+      <dialog id="practice" aria-labelledby="practiceTitle"></dialog>
     </main>
     <script src="i18n.js"></script>
     <script src="../node_modules/marked/lib/marked.umd.js"></script>
@@ -694,6 +780,10 @@
     <script src="live-video.js"></script>
     <script src="bar.js"></script>
     <script src="activity.js"></script>
+    <script src="companion.js"></script>
+    <script src="notes.js"></script>
+    <script src="practice.js"></script>
+    <script src="settings-nav.js"></script>
     <script src="gateway-url.js"></script>
     <script src="setup.js"></script>
     <script src="setup-guide.js"></script>

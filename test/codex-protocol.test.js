@@ -262,3 +262,56 @@ test("a silent ChatGPT turn times out without waiting for the user to stop it", 
   assert.equal(bot.closed, true);
   assert.match(errors[0], /stopped responding/);
 });
+test("Voice reference frames precede the fresh observation and never replace it", async () => {
+  const { Subscription } = require("../app/codex");
+  let input;
+  class Mock {
+    account() {
+      return true;
+    }
+    async request(method, params) {
+      if (method === "model/list")
+        return {
+          data: [{ model: "mock", inputModalities: ["audio", "image"] }],
+        };
+      if (method === "thread/start") return { thread: { id: "t1" } };
+      if (method === "turn/start") {
+        input = params.input;
+        return { turn: { id: "turn1" } };
+      }
+    }
+    send() {}
+    close() {}
+  }
+  const current = "data:image/jpeg;base64,AA==",
+    earlier = "data:image/jpeg;base64,AQ==";
+  const bot = new Subscription(
+    null,
+    {
+      arm() {},
+      cancel() {},
+      status() {},
+      preferences: "",
+      frame: async () => current,
+      observe: (url) => {
+        assert.equal(url, current);
+        return "current controls";
+      },
+      act() {},
+      done() {},
+      error() {},
+    },
+    Mock,
+  );
+  try {
+    await bot.askWithReference("Select this", earlier);
+    assert.deepEqual(
+      input.filter((item) => item.type === "image").map((i) => i.url),
+      [earlier, current],
+    );
+    assert.match(input[2].text, /verify/);
+    assert.equal(input.at(-1).text, "Select this");
+  } finally {
+    bot.close();
+  }
+});

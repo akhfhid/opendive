@@ -259,6 +259,17 @@ app
       await check('workScope===""');
       console.log("Background target picker and exit passed");
     }
+    if (await run('dive.invoke("activity").then(a=>a.guideSupport)')) {
+      await run('refreshActivity("guide")');
+      await run('dive.send("command","label Guide")');
+      await check(
+        'dive.invoke("activity").then(a=>a.entries[0]?.steps[0]?.state==="Shown")',
+      );
+      await run('dive.send("command","type test")');
+      await check('$("answer").textContent.includes("Guide only explains")');
+      await run("refreshActivity(false)");
+      console.log("Guide marked the display and refused typing");
+    }
     await run("refreshActivity(true)");
     await run('dive.send("command","scroll down")');
     await check('$("answer").textContent.includes("Nothing executed")');
@@ -1030,6 +1041,21 @@ app
     assert(!overlay.isVisible());
     // Exercise the real renderer and the frameless native window together.
     // An invisible 544px window could still intercept desktop clicks.
+    await check(
+      'panel.classList.contains("deck") && innerWidth===472 && innerHeight>200 && innerHeight<=720 && $("modes").clientWidth>0',
+    );
+    await check(
+      'panel.scrollWidth<=panel.clientWidth && $("talkKey").getBoundingClientRect().bottom<=innerHeight',
+    );
+    await run('document.querySelector("[data-mode=preview]").click()');
+    await check(
+      'simulating && document.querySelector("[data-mode=preview]").getAttribute("aria-pressed")==="true"',
+    );
+    await run('document.querySelector("[data-mode=drive]").click()');
+    await check(
+      '!simulating && document.querySelector("[data-mode=drive]").getAttribute("aria-pressed")==="true"',
+    );
+    await run('$("layoutSwitch").click()');
     await check("innerWidth === 472 && innerHeight <= 86");
     assert.equal(bar.getBounds().width, 472);
     await check(
@@ -1161,10 +1187,24 @@ app
       await key("Tab", 9);
       await check('document.activeElement===$("gear")');
       await key("Enter", 13, "\r");
-      await check('innerWidth === 544 && !$("settings").hidden');
+      await check(
+        'innerWidth === Math.min(764, screen.availWidth) && !$("settings").hidden && $("tabVoice").clientWidth > 0',
+      );
+      await run('$("tabVoice").click()');
+      await check(
+        '$("language").clientWidth>0 && $("tabVoice").getAttribute("aria-pressed")==="true"',
+      );
+      await run('$("tabSafety").click()');
+      await check(
+        '$("reviewMode").clientWidth>0 && $("reviewHint").clientHeight>0',
+      );
+      await run('$("tabHistory").click()');
+      await check('$("activity").open && $("activity").clientWidth>0');
       await key("Escape", 27);
       await check('$("settings").hidden && document.activeElement===input');
       await key("Tab", 9);
+      await key("Tab", 9);
+      await check('document.activeElement===$("layoutSwitch")');
       await key("Tab", 9);
       await check('document.activeElement===$("go") && !voice && !busy');
       console.log(

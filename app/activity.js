@@ -1,5 +1,6 @@
 function updateScope(name) {
   workScope = name || "";
+  companion.sync();
   taskStrip();
   refresh();
   resizeBar();
@@ -34,43 +35,58 @@ $("workWindow").onchange = async () => {
   }
 };
 let simulating = false,
+  guiding = false,
   changing = false,
   editable = false;
 function taskStrip() {
+  companion.paint();
   const showEdit = editable && $("approval").hidden;
   $("taskStrip").hidden =
     !$("settings").hidden ||
-    !(simulating || changing || showEdit || workScope || (busy && progress));
+    !(
+      guiding ||
+      simulating ||
+      changing ||
+      showEdit ||
+      workScope ||
+      (busy && progress)
+    );
   $("taskMode").textContent = changing
     ? "Editing request"
-    : simulating
-      ? "Simulation · Preview only"
-      : [
-          workScope ? "Background · " + workScope : progress?.name,
-          progress &&
-            "Step " +
-              progress.index +
-              " · " +
-              progress.action.replaceAll("_", " ") +
-              (progress.state === "Verified" ? " ✓" : ""),
-        ]
-          .filter(Boolean)
-          .join(" · ") || "In progress";
+    : guiding
+      ? "Guide · Instructions only"
+      : simulating
+        ? "Simulation · Preview only"
+        : [
+            workScope ? "Background · " + workScope : progress?.name,
+            progress &&
+              "Step " +
+                progress.index +
+                " · " +
+                progress.action.replaceAll("_", " ") +
+                (progress.state === "Verified" ? " ✓" : ""),
+          ]
+            .filter(Boolean)
+            .join(" · ") || "In progress";
   $("taskMode").title = $("taskMode").textContent;
   $("editTask").hidden =
-    !changing && !showEdit && (!(simulating || workScope) || busy || voice);
+    !changing &&
+    !showEdit &&
+    (!(guiding || simulating || workScope) || busy || voice);
   $("editTask").textContent = changing
     ? "Cancel edit"
     : showEdit
       ? "Change request"
-      : simulating
-        ? "Exit simulation"
-        : "Exit background";
+      : guiding
+        ? "Exit guide"
+        : simulating
+          ? "Exit simulation"
+          : "Exit background";
 }
 $("editTask").onclick = () => {
   if (changing) dive.send("stop");
   else if (editable) dive.send("revise");
-  else if (simulating) refreshActivity(false);
+  else if (simulating || guiding) refreshActivity(false);
   else if (workScope) dive.invoke("windows", "").catch(fail);
 };
 $("autoBrowser").onchange = () => {
@@ -92,6 +108,8 @@ $("temporaryBrowser").onclick = async () => {
   }
 };
 function renderActivity({
+  guide,
+  guideSupport,
   simulation,
   entries,
   scope,
@@ -99,6 +117,7 @@ function renderActivity({
   temporarySupport,
   temporary,
 }) {
+  guiding = !!guide;
   workScope = scope || "";
   $("windowOptions").hidden = !windowSupport || !!temporary;
   $("browserOptions").hidden = !temporarySupport;
@@ -114,6 +133,16 @@ function renderActivity({
   if (workScope)
     list.add(new Option(workScope + " · background", "current", true, true));
   simulating = simulation;
+  companion.render({
+    simulation,
+    guide,
+    guideSupport,
+    entries,
+    scope,
+    windowSupport,
+    temporarySupport,
+    temporary,
+  });
   $("simulate").checked = simulation;
   $("activityCount").textContent = String(entries.length);
   $("activityList").replaceChildren();

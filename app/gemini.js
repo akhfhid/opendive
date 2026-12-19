@@ -431,7 +431,8 @@ class Gemini {
   }
   // Only constrain the next tool call. A transcript never triggers input by itself.
   expect(turn, raw) {
-    if (this.bound || turn.rounds || typeof raw !== "string") return;
+    if (this.guide || this.bound || turn.rounds || typeof raw !== "string")
+      return;
     const text = trimSentence(raw);
     const step = local(text, this.language);
     turn.builtin =

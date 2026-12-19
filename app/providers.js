@@ -240,6 +240,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
   }
   storeCredential(next, id, key, remove, storage, env);
   next.liveVideo = id === "chatgpt" && prefs.liveVideo === true;
+  next.liveReference = next.liveVideo && prefs.liveReference === true;
   if (next.liveVideo) {
     next.autoListen = false;
     next.localVoice = false;

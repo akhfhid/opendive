@@ -37,6 +37,8 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 ## Quick start
 
+Explore the [desktop companion and its four control modes](docs/desktop-companion.md) in the development build.
+
 **Already use ChatGPT?** [Connect your account](https://elreco.github.io/opendive/#chatgpt) in **Settings → Connection → ChatGPT subscription · Codex**. You need [Codex CLI](https://developers.openai.com/codex/cli/) and a plan with Codex access. No API key is required. Your plan’s Codex usage limits apply.
 
 **Optional live video** · Enable **GPT-Live 1.2** in that connection for continuous main-screen video and two-way voice. Start manually with the microphone. This preview requires a separately billed OpenAI API key. [How sharing and actions work](https://elreco.github.io/opendive/guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt).

@@ -33,6 +33,8 @@ function clientFor(provider, audioEnabled) {
 function createAgent(key, cua, options) {
   const { provider } = options;
   const Client = clientFor(provider, options.audioEnabled);
+  if (options.guide)
+    return new Client(key, require("./guide").guideOptions(options));
   const local = ["minicpm", "ollama", "studio"].includes(provider);
   return new Client(key, {
     ...options,

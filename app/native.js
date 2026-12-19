@@ -13,6 +13,7 @@ function quartz() {
   const lib = ffi.load(
     "/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices",
   );
+  const pressed = lib.func("bool CGEventSourceKeyState(int, uint16_t)");
   const idle = lib.func(
     "double CGEventSourceSecondsSinceLastEventType(int, uint32_t)",
   );
@@ -37,6 +38,10 @@ function quartz() {
     );
   }
   return {
+    talkHeld: () =>
+      pressed(1, 49) &&
+      (pressed(1, 59) || pressed(1, 62)) &&
+      (pressed(1, 56) || pressed(1, 60)),
     typing: () => idle(1, 10) < 0.032,
     active: frontProcess,
     focus: focusApp,
@@ -109,6 +114,7 @@ function windows() {
     settleModifiers: (options) => settleModifiers(held, options),
     mouseDown: () => [1, 2, 4, 5, 6].some((vk) => held(vk) < 0),
     enterHeld: () => held(13) < 0,
+    talkHeld: () => held(32) < 0 && held(17) < 0 && held(16) < 0,
     waitForApprovalRelease: (options) => waitForApprovalRelease(held, options),
     waitForEnterRelease: (options) => waitForEnterRelease(held, options),
   };
