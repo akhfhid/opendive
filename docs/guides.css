@@ -228,3 +228,10 @@
     display: none;
   }
 }
+
+.guide-byline {
+  font-size: .88rem;
+  color: #705260;
+  margin: -12px 0 26px;
+}
+.handbook article blockquote {margin: 24px 0; padding: 1px 22px; background: #faeddf; border-left: 3px solid var(--red);}

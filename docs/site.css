@@ -385,7 +385,10 @@ video {
 }
 .contribute strong {font-size: 21px; letter-spacing: -.03em}
 .contribute p {margin: 4px 0 0; line-height: 1.5}
-.contribute a {font-weight: 650; color: var(--red)}
+.contribute a:not(.button) {font-weight: 650; color: var(--red)}
+.contribute h2 {font-size:clamp(36px,4vw,60px);margin-bottom:14px}
+.contribute > div:first-child:has(h2) {flex:1 1 32rem}
+.contribute > a.button {margin:0; text-align:center}
 .contribute a:hover, .contribute a:focus-visible {text-decoration: underline; text-underline-offset: 4px}
 .install-options {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 #setup .install-options .button {margin-top:0}

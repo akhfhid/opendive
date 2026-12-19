@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenDive setup guides | Voice, offline AI and desktop control</title>
+<title>OpenDive guides | MCP, AI app testing and desktop control</title>
 <!-- site:start -->
 <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:site_name" content="OpenDive">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="OpenDive developer guides" href="../guides/feed.xml">
 <meta property="og:url" content="https://elreco.github.io/opendive/guides/">
-<meta property="og:title" content="OpenDive setup guides | Voice, offline AI and desktop control">
-<meta property="og:description" content="Get started with OpenDive. Try commands without a model, choose a voice provider, check desktop permissions and set up offline speech recognition.">
+<meta property="og:title" content="OpenDive guides | MCP, AI app testing and desktop control">
+<meta property="og:description" content="Test a vibe-coded app, connect your coding assistant over MCP or set up OpenDive for voice and offline desktop control.">
 <meta property="og:image" content="https://elreco.github.io/opendive/social.png">
 <meta property="og:image:alt" content="OpenDive">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OpenDive setup guides | Voice, offline AI and desktop control">
-<meta name="twitter:description" content="Get started with OpenDive. Try commands without a model, choose a voice provider, check desktop permissions and set up offline speech recognition.">
+<meta name="twitter:title" content="OpenDive guides | MCP, AI app testing and desktop control">
+<meta name="twitter:description" content="Test a vibe-coded app, connect your coding assistant over MCP or set up OpenDive for voice and offline desktop control.">
 <meta name="twitter:image" content="https://elreco.github.io/opendive/social.png">
 <link rel="alternate" type="text/plain" href="../llms.txt" title="OpenDive project guide">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/dm-sans.woff2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://elreco.github.io/opendive/guides/#page","url":"https://elreco.github.io/opendive/guides/","name":"OpenDive setup guides | Voice, offline AI and desktop control","description":"Get started with OpenDive. Try commands without a model, choose a voice provider, check desktop permissions and set up offline speech recognition.","inLanguage":"en","isPartOf":{"@id":"https://elreco.github.io/opendive/#site"},"about":{"@id":"https://elreco.github.io/opendive/#app"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenDive","item":"https://elreco.github.io/opendive/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://elreco.github.io/opendive/guides/"}]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://elreco.github.io/opendive/guides/#page","url":"https://elreco.github.io/opendive/guides/","name":"OpenDive guides | MCP, AI app testing and desktop control","description":"Test a vibe-coded app, connect your coding assistant over MCP or set up OpenDive for voice and offline desktop control.","inLanguage":"en","isPartOf":{"@id":"https://elreco.github.io/opendive/#site"},"about":{"@id":"https://elreco.github.io/opendive/#app"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenDive","item":"https://elreco.github.io/opendive/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://elreco.github.io/opendive/guides/"}]}}]}</script>
 <!-- site:end -->
-<meta name="description" content="Get started with OpenDive. Try commands without a model, choose a voice provider, check desktop permissions and set up offline speech recognition.">
+<meta name="description" content="Test a vibe-coded app, connect your coding assistant over MCP or set up OpenDive for voice and offline desktop control.">
 <link rel="canonical" href="https://elreco.github.io/opendive/guides/">
 <meta name="theme-color" content="#fff8ea">
 <link rel="icon" href="../icon.svg">
@@ -78,17 +79,20 @@
     </div>
 <main id="main">
 <header class="guide-head"><div class="wrap"><div class="eyebrow">OpenDive · Documentation</div>
-<h1>Setup <em>guides.</em></h1>
-<p>Start with a typed command. The bundled <a href="desktop-control/">Cua Driver</a> handles app launches, clicks and typing. Add voice or vision when you need it.</p>
+<h1>OpenDive <em>guides.</em></h1>
+<p>Try a broken Save button in your browser, set up a coding assistant or learn how <a href="desktop-control/">Cua Driver</a> controls the desktop.</p>
 <a class="button" href="../download/">Download OpenDive ↓</a></div></header>
-<div class="wrap guide-list"><a href="commands/"><strong>Desktop commands without an API key <span aria-hidden="true">↗</span></strong><span>Try typed commands to open apps, zoom, switch tabs and scroll without a model. Learn when OpenDive sends a request to an AI service.</span></a>
+<div class="wrap guide-list"><a href="vibe-coding/"><strong>How to test a vibe-coded app for lost drafts <span aria-hidden="true">↗</span></strong><span>Try a broken Save button in your browser. Learn how to catch false success messages, lost replies and duplicate writes before shipping an AI-built app.</span></a>
+<a href="desktop-mcp/"><strong>Give your coding assistant a desktop test with MCP <span aria-hidden="true">↗</span></strong><span>Connect a coding assistant to OpenDive over stdio. Request a screenshot, approve a single action and verify the result in your desktop build.</span></a>
+<a href="verify-ai-actions/"><strong>Should an AI agent retry a failed click? <span aria-hidden="true">↗</span></strong><span>A Windows test saved a draft once even when the expected confirmation failed. See the Cua Driver test, its assertions and a rule for safer retries.</span></a>
+<a href="commands/"><strong>Desktop commands without an API key <span aria-hidden="true">↗</span></strong><span>Try typed commands to open apps, zoom, switch tabs and scroll without a model. Learn when OpenDive sends a request to an AI service.</span></a>
 <a href="voice/"><strong>Which voice connection should I use? <span aria-hidden="true">↗</span></strong><span>Compare voice input, spoken replies, screen sharing and provider costs in OpenDive. Fix silent replies and choose a connection for your desktop.</span></a>
 <a href="offline/"><strong>Offline voice control with Ollama and Whisper <span aria-hidden="true">↗</span></strong><span>Set up local vision and speech recognition for OpenDive. Check that screenshots and audio stay on your computer and test with the network disconnected.</span></a>
 <a href="desktop-control/"><strong>Desktop control and permissions <span aria-hidden="true">↗</span></strong><span>Check app permissions, find installed apps, show the agent cursor and understand why OpenDive pauses before a click or when the pointer moves.</span></a>
 <a href="linux/"><strong>Linux desktop setup <span aria-hidden="true">↗</span></strong><span>Choose an OpenDive Linux build and check X11 or Wayland support. Find the capture and input requirements for GNOME, Hyprland, niri and Sway.</span></a>
 <a href="../openai-skydive-alternative/"><strong>OpenDive vs OpenAI Skydive <span aria-hidden="true">↗</span></strong><span>Compare operating systems, account requirements and model choices.</span></a>
 </div>
-<div class="wrap further"><a href="../fr/" lang="fr">OpenDive en français</a><a href="https://github.com/elreco/opendive/blob/main/docs/languages/README.md">Documentation in 74 languages ↗</a></div></main>
+<div class="wrap further"><a href="feed.xml">RSS feed ↗</a><a href="../fr/" lang="fr">OpenDive en français</a><a href="https://github.com/elreco/opendive/blob/main/docs/languages/README.md">Documentation in 74 languages ↗</a></div></main>
 <footer class="wrap"><a class="brand" href="../"><img src="../sun.svg" width="32" height="32" alt="">OpenDive</a>
 <a href="../download/">Downloads</a>
 <a href="../guides/">Guides</a>
