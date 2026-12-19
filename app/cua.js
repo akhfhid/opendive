@@ -265,7 +265,13 @@ class Cua {
       name: "OpenDive",
       version: require("../package.json").version,
     }));
-    let config = { command: this.exe, args: ["mcp", "--direct"], env };
+    // 0.77 defaults to packed tools. Discovery and per-tool permissions
+    // require the full catalog, as provided by the embedded macOS host.
+    let config = {
+      command: this.exe,
+      args: ["mcp", "--direct", "--legacy-mcp"],
+      env,
+    };
     // macOS overlays require the driver's AppKit service on the main thread.
     if (process.platform === "darwin") {
       const { EmbeddedCuaDriverHost } = await import(embeddedEntry());
