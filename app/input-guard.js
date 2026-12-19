@@ -111,6 +111,23 @@ const keyboardRanges = [
   [0xe7, 0xe7],
 ];
 const modifiers = new Set([16, 17, 18, 0xa0, 0xa1, 0xa2, 0xa3, 0xa4, 0xa5]);
+// Some Windows IMEs leave Hangul/Kana held. Ignore only a pre-existing
+// latch until its first release or fresh press.
+function windowsKeyboard(read) {
+  let latched = false;
+  function held(key) {
+    const state = read(key);
+    if (!latched || key !== 0x15) return state;
+    if (state < 0 && !(state & 1)) return 0;
+    latched = false;
+    return state;
+  }
+  held.begin = () => {
+    latched = read(0x15) < 0;
+  };
+  return held;
+}
+
 function* windowsKeys(held) {
   for (const [first, last] of keyboardRanges)
     for (let vk = first; vk <= last; vk++) if (held(vk) < 0) yield vk;
@@ -311,6 +328,7 @@ module.exports = {
   watchMovement,
   alignWindowsPointer,
   settlePointer,
+  windowsKeyboard,
   windowsTyping,
   settleModifiers,
   typeWindowsText,

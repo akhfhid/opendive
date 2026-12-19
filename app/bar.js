@@ -227,6 +227,7 @@ function status(text, whisperHelp = false, streaming = false) {
     foldBar(false);
   $("voiceNotice").hidden = true;
   $("resultNotice").hidden = true;
+  $("continueTask").hidden = true;
   whisperAttempt++;
   $("whisperHelp").hidden = !whisperHelp;
   $("whisperCheck").disabled = false;
@@ -275,7 +276,17 @@ input.onkeydown = (event) => {
   event.preventDefault();
   if (!event.repeat) $("command").requestSubmit();
 };
+let continuation;
+function answerContinuation(resume) {
+  if (continuation == null) return;
+  dive.send("continueTask", continuation, resume);
+  continuation = null;
+  $("continueTask").hidden = true;
+  resizeBar();
+}
+$("continueTask").onclick = () => answerContinuation(true);
 $("dismiss").onclick = () => {
+  answerContinuation(false);
   status("");
   // A transient progress row can open and close between ResizeObserver
   // callbacks. Always collapse the actual native hit area on dismissal.
@@ -642,6 +653,12 @@ dive.on("ui", async (name, data) => {
     case "previewReply":
       $("sun").setAttribute("data-phase", "answer");
       status(data, false, true);
+      break;
+    case "continueTask":
+      continuation = data;
+      $("continueTask").hidden = data == null;
+      $("continueTask").textContent = tr("Continue");
+      resizeBar();
       break;
     case "resultNotice":
       $("resultNotice").textContent = data;

@@ -515,3 +515,22 @@ test("open still rejects web addresses and anything unlisted", () => {
       text,
     );
 });
+
+test("dictated modifiers can omit plus signs without relaxing model validation", () => {
+  for (const [spoken, chord] of [
+    ["control shift enter", "ctrl+shift+enter"],
+    ["alt tab", "alt+tab"],
+    ["shift page down", "shift+pagedown"],
+  ])
+    assert.deepEqual(local("press " + spoken, "en", "win32"), {
+      action: "press",
+      text: chord,
+    });
+  assert.equal(
+    local("press control enter then type", "en", "win32"),
+    undefined,
+  );
+  assert.throws(() =>
+    validate([{ action: "press", text: "control shift enter" }]),
+  );
+});

@@ -87,4 +87,6 @@ function reviewBounds(area, bar) {
     height,
   };
 }
-module.exports = { compact, BarBounds, reviewBounds };
+const onlyRoom = (metrics) =>
+  !!metrics?.length && metrics.every((metric) => metric === "workArea");
+module.exports = { compact, BarBounds, reviewBounds, onlyRoom };

@@ -658,3 +658,20 @@ test("a missing foreground never hangs the turn or replays input after release",
   );
   assert.equal(polls, 29);
 });
+
+test("a pre-existing IME latch cannot mask input or a later IME press", () => {
+  const { windowsKeyboard } = require("../app/input-guard");
+  const keys = new Map([[0x15, -32768]]);
+  const held = windowsKeyboard((key) => keys.get(key) ?? 0);
+  held.begin();
+  assert.equal(windowsTyping(held), false);
+  keys.set(65, -32768);
+  assert.equal(windowsTyping(held), true);
+  keys.clear();
+  assert.equal(windowsTyping(held), false);
+  keys.set(0x15, -32768);
+  assert.equal(windowsTyping(held), true);
+  held.begin();
+  keys.set(0x15, -32767);
+  assert.equal(windowsTyping(held), true);
+});

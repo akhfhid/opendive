@@ -86,7 +86,7 @@ const {
   installedBundleId,
   repairAccess,
 } = require("./permissions");
-const { compact, BarBounds } = require("./bar-bounds");
+const { compact, BarBounds, onlyRoom } = require("./bar-bounds");
 const { Visibility, watchActiveWindow } = require("./visibility");
 const { Guard, needsReview } = require("./controls/guard");
 const { Numbers, numberCommand } = require("./controls/numbers");
@@ -102,6 +102,7 @@ const {
 } = require("./controls/review");
 
 const { portalDisplay, portalSource } = require("./gnome");
+const { createShare, primarySource } = require("./share");
 const { Login, LOGIN_FLAG } = require("./login");
 const {
   pointerMode,
@@ -295,6 +296,33 @@ function showStep(entry) {
     state: entry.state,
   });
 }
+const {
+  Continuation,
+  checkpoint,
+  prompt: resumePrompt,
+} = require("./continuation");
+const continuation = new Continuation((id) => ui("continueTask", id));
+let continuationPrompt;
+function currentCheckpoint() {
+  if (!reviewing() && !simulation)
+    return checkpoint(journal.active, goal, provider(), targetWindow, recovery);
+}
+ipcMain.on("continueTask", (event, id, resume) => {
+  if (!fromBar(event)) return;
+  const previous = continuation.take(id, resume, provider(), targetWindow);
+  if (
+    !previous ||
+    busy ||
+    reviewing() ||
+    journal.active ||
+    editing ||
+    simulation ||
+    studio.running() ||
+    !configured()
+  )
+    return;
+  return submit(event, previous.goal, previous);
+});
 let simulation = false,
   recovery = new Recovery(),
   goal = "",
@@ -307,6 +335,7 @@ function clearFollowUp() {
 }
 function ensureTask(source = provider()) {
   if (!journal.active) {
+    continuation.clear();
     recovery = new Recovery();
     journal.start(source, simulation);
   }
@@ -314,7 +343,7 @@ function ensureTask(source = provider()) {
 function allowRevision(text) {
   if (typeof text !== "string" || !text.trim() || isWorkflow(text)) return;
   ensureTask();
-  goal = text;
+  if (text !== continuationPrompt) goal = text;
   ui("editable", true);
 }
 function endTask(state) {
@@ -328,6 +357,7 @@ function endTask(state) {
   recovery = new Recovery();
   if (goal) ui("editable", false);
   goal = "";
+  continuationPrompt = undefined;
 }
 function simulate(steps) {
   ensureTask("local");
@@ -390,6 +420,7 @@ ipcMain.handle("windows", async (event, id) => {
 });
 ipcMain.handle("activity", (event, op) => {
   if (!fromBar(event)) throw Error("Invalid sender");
+  if (op === "clear" || typeof op === "boolean") continuation.clear();
   if (op === "clear") {
     journal.entries = journal.entries.filter((task) => task === journal.active);
     if (!busy && !voice && live) {
@@ -423,6 +454,22 @@ ipcMain.on("revise", (event) => {
 const replies = require("./reply-stream")(ui);
 const status = replies.status;
 const primary = () => screen.getPrimaryDisplay();
+const sharing = createShare(async () => {
+  const selected = driver.gnome && driver.portal.bounds;
+  if (driver.gnome && !selected) return;
+  const id = primary().id;
+  const sources = await desktopCapturer.getSources({
+    types: ["screen"],
+    thumbnailSize: { width: 0, height: 0 },
+  });
+  const displays = screen.getAllDisplays();
+  if (driver.gnome)
+    return (
+      selected === driver.portal.bounds &&
+      portalSource(sources, displays, selected)
+    );
+  if (id === primary().id) return primarySource(sources, displays, id);
+});
 // On GNOME the person picks which display to share.
 const shared = () => {
   if (!driver.gnome) return primary();
@@ -483,6 +530,8 @@ const guard = new Guard({
         keyboard = true;
       },
     });
+    if (!allowed && journal.active && !proposal.signal?.aborted)
+      journal.active.denied = true;
     if (allowed && keyboard && driver.waitForApprovalRelease) {
       const origin = screen.getCursorScreenPoint();
       const window = driver.active();
@@ -1086,6 +1135,7 @@ function readAnswer(raw, mode) {
     });
 }
 function cancel() {
+  continuation.clear();
   clearFollowUp();
   if (editing) {
     editing = null;
@@ -1102,8 +1152,11 @@ function cancel() {
   if (!numbers.active) clearOverlay();
 }
 function stop(message = "") {
+  sharing.end();
   if (journal.active?.provider === "mcp") mcpStopped?.();
-  endTask(stopReason(message));
+  const reason = stopReason(message);
+  const previous = reason === "Stopped · Action limit" && currentCheckpoint();
+  endTask(reason);
   studio.cancel();
   numbers.clear();
   shortcuts.reset();
@@ -1122,6 +1175,7 @@ function stop(message = "") {
   globalShortcut.unregister("Escape");
   ui("reset");
   status(message);
+  continuation.offer(previous);
 }
 function listeningTip() {
   if (targetWindow) return "OpenDive · Microphone and selected window controls";
@@ -1169,6 +1223,7 @@ function finish(message, replyProvider, outcome) {
     followUpTimer = setTimeout(clearFollowUp, 30000);
     followUpTimer.unref();
   }
+  const previous = !accepted && currentCheckpoint();
   endTask(result.status);
   guard.reset(numbers.active);
   visibility?.restore();
@@ -1177,6 +1232,7 @@ function finish(message, replyProvider, outcome) {
   busy = false;
   status(message);
   if (notice) ui("resultNotice", notice);
+  continuation.offer(previous);
   if (accepted && replyProvider) readAnswer(message, replyProvider);
   ui("busy", false);
   if (!voice) {
@@ -1202,11 +1258,13 @@ function disarm() {
   userActive = false;
 }
 function pauseTask(reason) {
+  const previous = currentCheckpoint();
   if (journal.active?.provider === "mcp") mcpStopped?.();
   endTask(stopReason(reason));
   if (live) live.interrupt();
   else cancel();
   finish(tr(reason));
+  continuation.offer(previous);
 }
 function arm() {
   disarm();
@@ -2441,6 +2499,7 @@ ipcMain.handle("voice", async (_, automatic = false) => {
       automatic ? null : openMicrophone,
     );
   if (requested !== epoch) return;
+  driver.beginInput?.();
   let client;
   try {
     client = connect();
@@ -2624,7 +2683,7 @@ async function waitInputRelease(token, deferMouse) {
 ipcMain.on("command", (event, input) => {
   if (fromBar(event)) return submit(event, input);
 });
-async function submit(event, input) {
+async function submit(event, input, previous) {
   if (journal.active?.provider === "mcp") stop();
   if (typeof input !== "string" || !input.trim()) return;
   if (editing && editing.provider === provider() && !isWorkflow(input)) {
@@ -2632,10 +2691,13 @@ async function submit(event, input) {
   }
   if (studio.running()) return status("Apps & tools is busy.");
   if (waylandOnly) return waylandCommand(event, input);
-  const command = numberCommand(input, numbers.active, config.language);
+  const command = previous
+    ? undefined
+    : numberCommand(input, numbers.active, config.language);
   if (command === undefined) numbers.clear();
-  let step =
-    command === undefined
+  let step = previous
+    ? null
+    : command === undefined
       ? shortcuts.match(input, config.language)
       : { action: "numbers", command };
   if (!step && !configured()) {
@@ -2647,8 +2709,9 @@ async function submit(event, input) {
       step = { action: "launch", text: match[1].trim() };
   }
   if (targetWindow) step = null;
-  const target = !targetWindow && !step && pointTarget(input, config.language);
-  const saved = !targetWindow && isWorkflow(input);
+  const target =
+    !previous && !targetWindow && !step && pointTarget(input, config.language);
+  const saved = !previous && !targetWindow && isWorkflow(input);
   if (!saved && !step && !configured() && !target) {
     ui("setup", input);
     return;
@@ -2667,6 +2730,7 @@ async function submit(event, input) {
       return simulate([step || { action: saved ? "workflow" : "label" }]);
     // Only grant a release window to Enter already held at submission.
     // A button submit or a later keypress must use the normal input guard.
+    driver.beginInput?.();
     const enterHeld = driver.enterHeld?.();
     // Wait with the original focus intact, before Windows hands the target back.
     if (enterHeld) {
@@ -2713,7 +2777,11 @@ async function submit(event, input) {
         arm();
         status(tr("Looking…"));
       }
-      if (!targetWindow && (await guard.point(input, config.language))) {
+      if (
+        !previous &&
+        !targetWindow &&
+        (await guard.point(input, config.language))
+      ) {
         if (token === epoch) finish(tr("Marked"));
         return;
       }
@@ -2725,7 +2793,11 @@ async function submit(event, input) {
       }
       const client = connect();
       allowRevision(input);
-      const request = client.ask(input);
+      if (previous) {
+        recovery = previous.recovery;
+        continuationPrompt = resumePrompt(previous);
+      }
+      const request = client.ask(continuationPrompt || input);
       // Realtime starts its own epoch synchronously inside ask().
       const requestEpoch = epoch;
       await request.catch((e) => {
@@ -2934,34 +3006,15 @@ else
         console.warn("Could not read preferences. Using defaults.");
       }
     }
-    session.defaultSession.setDisplayMediaRequestHandler(
-      async (req, callback) => {
-        if (waylandOnly || req.frame !== bar.webContents.mainFrame)
-          return callback({});
-        const token = epoch;
-        const selected = driver.gnome && driver.portal.bounds;
-        if (driver.gnome && !selected) return callback({});
-        try {
-          const sources = await desktopCapturer.getSources({
-            types: ["screen"],
-            thumbnailSize: { width: 0, height: 0 },
-          });
-          if (token !== epoch) return callback({});
-          if (driver.gnome) {
-            const source =
-              selected === driver.portal.bounds &&
-              portalSource(sources, screen.getAllDisplays(), selected);
-            return callback(source ? { video: source } : {});
-          }
-          const video =
-            sources.find((s) => s.display_id === String(primary().id)) ||
-            (sources.length === 1 ? sources[0] : null);
-          callback(video ? { video } : {});
-        } catch {
-          callback({});
-        }
-      },
-    );
+    session.defaultSession.setDisplayMediaRequestHandler((req, callback) => {
+      if (
+        waylandOnly ||
+        req.frame !== bar.webContents.mainFrame ||
+        targetWindow
+      )
+        return callback({});
+      return sharing.answer(callback);
+    });
     // GNOME forgets skipTaskbar when a window hides, then announces that it
     // “is ready” each time it returns. A toolbar never gets that notification.
     const type = driver.gnome ? { type: "toolbar" } : {};
@@ -3061,8 +3114,10 @@ else
       )
         show();
     });
-    function displayChanged() {
+    function displayChanged(_event, _display, metrics) {
       if (bar.isDestroyed()) return;
+      if (onlyRoom(metrics)) return position();
+      sharing.end();
       if (
         busy ||
         voice ||

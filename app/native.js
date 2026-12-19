@@ -1,6 +1,7 @@
 // Bind once. No shell or helper process on the input path.
 const ffi = require("koffi");
 const {
+  windowsKeyboard,
   windowsTyping,
   settleModifiers,
   waitForApprovalRelease,
@@ -63,7 +64,7 @@ function windows() {
   ]);
   const windowAt = lib.func("WindowFromPoint", "void *", [point]);
   const ancestor = lib.func("void *GetAncestor(void *, unsigned int)");
-  const held = lib.func("int16_t GetAsyncKeyState(int)");
+  const held = windowsKeyboard(lib.func("int16_t GetAsyncKeyState(int)"));
   return {
     active,
     // Use the OS identity even when UI Automation has no editable field.
@@ -103,6 +104,7 @@ function windows() {
         return win && ancestor(win, 2) === handle;
       });
     },
+    beginInput: held.begin,
     typing: (waiting) => windowsTyping(held, waiting),
     settleModifiers: (options) => settleModifiers(held, options),
     mouseDown: () => [1, 2, 4, 5, 6].some((vk) => held(vk) < 0),

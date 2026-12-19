@@ -450,3 +450,25 @@ test("empty voice previews and completed turns restore the prompt without erasin
   await ui("reset");
   assert.equal(input.value, "");
 });
+
+test("Continue sends one ticket, leaves the draft alone and honors dismissal", async () => {
+  const { elements, sent, ui } = loadBar();
+  await ui("status", "Inspect the draft");
+  await ui("continueTask", 9);
+  const button = elements.get("continueTask");
+  assert.equal(button.hidden, false);
+  elements.get("prompt").value = "other request";
+  button.onclick();
+  button.onclick();
+  assert.equal(button.hidden, true);
+  assert.equal(elements.get("prompt").value, "other request");
+  await ui("continueTask", 10);
+  elements.get("dismiss").onclick();
+  assert.deepEqual(
+    sent.filter(([name]) => name === "continueTask"),
+    [
+      ["continueTask", 9, true],
+      ["continueTask", 10, false],
+    ],
+  );
+});

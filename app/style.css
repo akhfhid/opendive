@@ -332,6 +332,23 @@ svg {
   justify-content: space-between;
   padding: 10px 1px 14px;
 }
+#continueTask {
+  order: 1;
+  flex: 0 0 100%;
+  margin-top: 8px;
+  min-height: 32px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-radius: 10px;
+}
+#continueTask:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
 #resultNotice {
   flex: 1 0 100%;
   color: var(--accent);
