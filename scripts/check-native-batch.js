@@ -155,6 +155,85 @@ async function compare(driver, win, fixture, tools, target, binding, steps) {
   }
 }
 
+async function checkStop(driver, win, target) {
+  // A second button becomes available only after the first click. Compare
+  // a complete control run with interruptions of the very same native plan.
+  const source = `<title>Interrupt fixture</title><button onclick="
+    window.events.push(Date.now());
+    setTimeout(() => document.querySelectorAll('button')[1].textContent='Continue', 400)
+  ">Begin</button><button onclick="window.events.push(Date.now())">Pending</button>
+  <script>window.events=[]</script>`;
+  const events = () =>
+    win.webContents.executeJavaScript("window.events.slice()");
+  const rows = [];
+  for (let n = 0; n <= 10; n++) {
+    await win.loadURL("data:text/html," + encodeURIComponent(source));
+    win.showInactive();
+    const tools = definitions(await driver.connect());
+    const [plan] = actions(tools, "run_steps", {
+      ...target,
+      steps: [
+        {
+          tool: "click",
+          args: { role: "Button", name: "Begin" },
+          wait_for: { role: "Button", name: "Begin", timeout_ms: 1500 },
+        },
+        {
+          tool: "click",
+          args: { role: "Button", name: "Continue" },
+          wait_for: { role: "Button", name: "Continue", timeout_ms: 1200 },
+        },
+      ],
+    });
+    const abort = new AbortController();
+    const pending = modelTool(
+      driver,
+      plan,
+      AbortSignal.any([abort.signal, AbortSignal.timeout(6000)]),
+      async (text) => {
+        const args = JSON.parse(text.slice(text.indexOf("\n") + 1));
+        assert.equal(args.pid, target.pid);
+        assert.equal(args.window_id, target.window_id);
+        assert.equal(args.delivery_mode, "background");
+      },
+      undefined,
+      false,
+    ).then(
+      () => true,
+      (err) => {
+        if (!abort.signal.aborted) throw err;
+        return false;
+      },
+    );
+    if (!n) {
+      assert(await pending);
+      assert.equal((await events()).length, 2);
+      continue;
+    }
+    const deadline = performance.now() + 3000;
+    while (!(await events()).length && performance.now() < deadline)
+      await wait(8);
+    const stop = Date.now();
+    abort.abort();
+    assert.equal(await pending, false);
+    const settledMs = Date.now() - stop;
+    await driver.close();
+    await wait(1300);
+    const hits = await events();
+    const row = {
+      n,
+      hits: hits.length,
+      afterStop: hits.filter((t) => t > stop).length,
+      lastInputMs: Math.max(0, hits.at(-1) - stop),
+      settledMs,
+    };
+    console.log(JSON.stringify(row));
+    assert.equal(hits.length, 1);
+    rows.push(row);
+  }
+  assert(rows.every((row) => !row.afterStop));
+}
+
 async function run() {
   assert.equal(process.platform, "win32");
   app.setAccessibilitySupportEnabled(true);
@@ -175,6 +254,8 @@ async function run() {
       pid: process.pid,
       window_id: Number(win.getNativeWindowHandle().readBigUInt64LE()),
     };
+    if (!foreground && process.argv.includes("--interrupt"))
+      return await checkStop(driver, win, target);
     const tools = definitions(await driver.connect());
     if (!foreground) await checkDraft(driver, win, target);
     const fixture = `<title>OpenDive sequence test</title>

@@ -380,8 +380,9 @@ class Cua {
       !Object.hasOwn(params, "session")
     )
       params.session = label;
+    const client = this.client;
     try {
-      const result = await this.client.callTool(
+      const result = await client.callTool(
         { name, arguments: params },
         undefined,
         { signal, timeout: name === "check_permissions" ? 90000 : 30000 },
@@ -389,7 +390,28 @@ class Cua {
       signal?.throwIfAborted();
       return raw ? result : unpack(result, name);
     } catch (e) {
-      if (signal?.aborted || e.code === -32001) this.close();
+      if (client === this.client && (signal?.aborted || e.code === -32001)) {
+        // The MCP SDK closes stdin, then waits up to two seconds before
+        // terminating the child. A direct run_steps can still send clicks
+        // in that interval. Stop only our live direct transport, never an
+        // embedded host, the target app, or a replacement session.
+        if (
+          name === "run_steps" &&
+          !this.host &&
+          client.transport instanceof StdioClientTransport
+        ) {
+          const pid = client.transport.pid;
+          if (Number.isSafeInteger(pid) && pid > 1 && pid !== process.pid) {
+            try {
+              process.kill(pid, "SIGTERM");
+            } catch (error) {
+              if (error.code !== "ESRCH")
+                console.warn("Cua sequence termination failed", error.code);
+            }
+          }
+        }
+        this.close();
+      }
       throw e;
     }
   }
