@@ -26,7 +26,9 @@ function ready(client) {
   client.ready = true;
   if (!client.reconnecting) return;
   client.reconnecting = false;
-  client.connectionStatus?.("Reconnected · New conversation");
+  client.connectionStatus?.(
+    client.handle ? "Reconnected" : "Reconnected · New conversation",
+  );
 }
 // These failures happen before a connection is established. Never repeat a
 // POST after a reset, response, timeout during generation or partial stream.

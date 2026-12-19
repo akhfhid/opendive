@@ -1621,3 +1621,22 @@ test("live observations discard stale captures, throttle idle frames and skip so
   assert.equal(reads, 4);
   assert.equal(s.previous, null);
 });
+
+test("an idle Google reconnect uses only the last resumable checkpoint, without replay", async (t) => {
+  const { bot, actions, errors } = setup(t);
+  const ws = await start(bot);
+  bot.audio(Buffer.alloc(bot.rate / 25));
+  ws.message({
+    sessionResumptionUpdate: { resumable: true, newHandle: "checkpoint" },
+  });
+  ws.emit("close", 1006);
+  const next = await start(bot);
+  assert.equal(next.sent[0].setup.sessionResumption.handle, "checkpoint");
+  assert(!next.sent.some((m) => m.realtimeInput?.audio));
+  ws.message({ toolCall: { functionCalls: [call] } });
+  await flush();
+  assert.deepEqual(actions, []);
+  assert.deepEqual(errors, []);
+  bot.close();
+  assert.equal(bot.idleHandle, null);
+});

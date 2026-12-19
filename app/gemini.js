@@ -180,7 +180,10 @@ class Gemini {
         !this.closingInterrupted &&
         recoverIdle(this, code, () => {
           this.disconnect();
-          this.handle = null;
+          // Only a provider-issued idle checkpoint belongs to this scope.
+          // Never resume an interrupted turn or replay local audio or input.
+          this.handle = this.direct ? this.idleHandle : null;
+          this.idleHandle = null;
           this.renew = false;
           this.connect().catch((e) => this.fail(e.message));
         });
@@ -354,6 +357,7 @@ class Gemini {
       this.barge();
   }
   begin() {
+    this.idleHandle = null;
     this.speaker?.(null);
     this.turn?.controller.abort();
     const turn = (this.turn = {
@@ -450,7 +454,12 @@ class Gemini {
     return readWords(frame, signal);
   }
   async receive(e) {
-    if (e.resume) this.handle = e.resume.resumable ? e.resume.newHandle : null;
+    if (e.resume) {
+      this.handle = e.resume.resumable ? e.resume.newHandle : null;
+      this.idleHandle =
+        this.direct && !this.turn && !this.speaking ? this.handle : null;
+    }
+    if (e.started || e.interrupted) this.idleHandle = null;
     if (e.renew) {
       this.renew = true;
       return this.renewIfIdle();
@@ -785,6 +794,7 @@ class Gemini {
     this.finishConnect = null;
   }
   close() {
+    this.idleHandle = null;
     this.turn?.controller.abort();
     this.closed = true;
     this.turn = null;
