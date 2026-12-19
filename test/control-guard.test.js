@@ -1222,3 +1222,49 @@ test("a local post-action frame never authorizes a second visual plan", async ()
   assert(guard.finishPlan({ action: "press", text: "enter" }, click));
   assert(guard.finishPlan({ action: "scroll" }, click));
 });
+
+test("a missing Windows field gets one read in the identical window only", async () => {
+  const keyboard = { id: "current", x: 120, y: 80, width: 480, height: 40 };
+  const nativeWindow = { pid: 7, window_id: 42 };
+  for (const scenario of [
+    "repaint",
+    "other field",
+    "other window",
+    "late switch",
+    "lost identity",
+    "timeout",
+    "cancel",
+    "still missing",
+  ]) {
+    const { guard } = setup();
+    guard.observedWindow = nativeWindow;
+    guard.windowTarget = () => nativeWindow;
+    let reads = 0;
+    guard.access.adapter.keyboard = () => {
+      if (++reads === 1) {
+        if (scenario === "cancel") guard.reset();
+        if (scenario === "timeout") return null;
+        if (scenario === "other field")
+          return { nativeWindow, keyboard: { ...keyboard, id: "other" } };
+        if (scenario === "other window")
+          return { nativeWindow: { pid: 7, window_id: 9 } };
+        return { nativeWindow };
+      }
+      if (scenario === "late switch")
+        guard.windowTarget = () => ({ pid: 7, window_id: 3 });
+      if (scenario === "lost identity") return { keyboard };
+      if (scenario === "still missing") return { nativeWindow };
+      return { nativeWindow, keyboard };
+    };
+    const pending = guard.keyboardArea(keyboard, noop, guard.signal);
+    if (scenario === "repaint") assert.ok(await pending);
+    else await assert.rejects(pending);
+    assert.equal(
+      reads,
+      ["timeout", "other field", "other window", "cancel"].includes(scenario)
+        ? 1
+        : 2,
+      scenario,
+    );
+  }
+});

@@ -54,6 +54,12 @@ After an action, OpenDive returns the result and an updated view to the model. W
 
 If two tool requests overlap, OpenDive can tell the model which call it skipped and ask it to work from a new observation. Predictable steps in one validated batch can still run together. An empty model reply after an action leaves the result unconfirmed. Check **Settings → Preferences → Session activity** and the destination app before asking again. MiniCPM Live is read-only.
 
+## Continue an unfinished request
+
+When the model stops with skipped actions or an uncertain result, check the last change. If **Continue** appears, select it within two minutes to let the same provider inspect the current view and work on the remaining goal. The button requires a known request, such as a typed command or an available transcript. It cannot recover an audio-only request without a transcript.
+
+The app discards queued steps and keeps its duplicate checks. The model may still misjudge the result. Check messages, submissions and payments before continuing. Dismiss, Stop, changing windows in the scope picker or starting another task clears the option. A denied approval cannot be resumed this way.
+
 ## How does a desktop plan stay attached to the screen?
 
 For regular Windows model input, OpenDive takes the foreground window handle and process ID alongside the frame. It rechecks both and the primary monitor before typing or pressing a shortcut. [Cua's exact window target](https://github.com/trycua/cua/blob/cua-driver-rs-v0.77.1/libs/cua-driver/rust/Skills/cua-driver/WORKFLOW.md) receives foreground delivery. A refusal never falls back to global typing. If the intended window is on another display, bring it to the primary display or select it in window mode. A window that spans monitors is associated with its largest visible portion. This check alone does not establish which field inside the window is focused.

@@ -63,6 +63,8 @@ On Windows, the command bar is excluded from supported screen captures by defaul
 
 The optional [MCP launcher](docs/mcp.md) starts a separate stdio session. Only use it with a trusted client. Each approved observation sends a full primary screen image and, when available, the current app name to that client. It may send them to a remote model. Each click, scroll, text entry or launch requires approval, even under **Never ask**. Review the intended destination before accepting. A Stop cannot undo a dispatched action.
 
+For an unfinished model request, **Continue** can retain the original instruction, a short action summary and duplicate protection data in memory for up to two minutes. Choosing it sends the instruction and summary with the current view to the same provider. It does not reuse an approval. Stop or clear activity to discard the option.
+
 Session activity keeps short stop categories in memory. Raw provider messages, website addresses and transcripts are excluded from this history. OpenDive stores only the latest keyboard check event in `keyboard-check.json` in the application data directory. It contains a timestamp and reason code. It excludes field values, screenshots, app names and typed text.
 
 Replies support Markdown. Raw HTML is displayed as text, remote images are never loaded, and HTTP or HTTPS links require confirmation before they open in the default browser. Check the destination in the dialog.

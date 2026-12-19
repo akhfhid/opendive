@@ -123,3 +123,16 @@ test("approval fits a small work area beside the bar or centered without it", ()
     height: 300,
   });
 });
+
+test("a taskbar resize alone preserves display coordinates", () => {
+  const { onlyRoom } = require("../app/bar-bounds");
+  assert.equal(onlyRoom(["workArea"]), true);
+  for (const metrics of [
+    [],
+    undefined,
+    ["bounds", "workArea"],
+    ["scaleFactor"],
+    ["rotation"],
+  ])
+    assert.equal(onlyRoom(metrics), false);
+});

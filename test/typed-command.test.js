@@ -536,3 +536,47 @@ test("model ignores the Windows pointer as a target and yields a foreground call
   model.cancel();
   await assert.rejects(stopped, { name: "AbortError" });
 });
+
+test("an incomplete provider turn can be continued twice without nesting instructions", async (t) => {
+  let model, tickets;
+  const prompts = [];
+  class Client {
+    constructor(_, cb) {
+      model = cb;
+      this.interrupt = cb.cancel;
+    }
+    async ask(text) {
+      prompts.push(text);
+      model.goalKnown(text);
+      model.done("Waiting for more information", false, "Check result");
+    }
+    close() {}
+  }
+  const command = loadCommand(t, Client, {}, undefined, (stub) => {
+    const real = require("../app/continuation");
+    stub("../app/continuation", {
+      ...real,
+      Continuation: class extends real.Continuation {
+        constructor(show) {
+          super(show);
+          tickets = this;
+        }
+      },
+    });
+  });
+  const goal = "Inspect the table and finish the draft";
+  try {
+    await command(null, goal);
+    assert.deepEqual(prompts, [goal]);
+    for (let id = 1; id <= 2; id++) {
+      const saved = tickets.take(id, true, "chatgpt", null);
+      assert.equal(saved.goal, goal);
+      await command(null, saved.goal, saved);
+      assert.ok(prompts[id].includes(goal));
+      assert.equal(prompts[id].split("Original request:").length, 2);
+    }
+  } finally {
+    model?.error("Stopped");
+  }
+  assert.equal(tickets.take(3, true, "chatgpt", null), undefined);
+});

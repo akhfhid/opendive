@@ -296,9 +296,34 @@ class Guard {
   }
   async keyboardArea(keyboard, check, signal) {
     signal.throwIfAborted();
-    const snapshot = await this.access.run("keyboard");
+    let snapshot = await this.access.run("keyboard");
     signal.throwIfAborted();
-    const field = snapshot?.keyboard;
+    // Windows UI Automation can briefly omit focus during a repaint.
+    // Retry only a read, only in the exact window captured with the frame.
+    const expected = this.observedWindow;
+    const matchesWindow = (target) =>
+      expected &&
+      target &&
+      target.pid === expected.pid &&
+      target.window_id === expected.window_id;
+    if (!snapshot?.keyboard && matchesWindow(snapshot?.nativeWindow)) {
+      await this.delay(60, undefined, { signal });
+      signal.throwIfAborted();
+      await check();
+      signal.throwIfAborted();
+      if (matchesWindow(this.keyboardTarget())) {
+        snapshot = await this.access.run("keyboard");
+        signal.throwIfAborted();
+        this.keyboardTarget();
+        if (!matchesWindow(snapshot?.nativeWindow)) snapshot = null;
+      }
+    }
+    const field =
+      expected &&
+      snapshot?.nativeWindow &&
+      !matchesWindow(snapshot.nativeWindow)
+        ? undefined
+        : snapshot?.keyboard;
     if (!sameField(keyboard, field)) {
       this.diagnostic(
         !field
