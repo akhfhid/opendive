@@ -11,6 +11,12 @@ function pageText(node) {
     return "";
   return (node.childNodes || []).map(pageText).join(" ");
 }
+// Collect elements matching a predicate from a parsed document or fragment.
+function findAll(node, test, hits = []) {
+  if (node.tagName && test(node)) hits.push(node);
+  for (const child of node.childNodes || []) findAll(child, test, hits);
+  return hits;
+}
 const dir = path.join(__dirname, "../docs");
 const base = "https://elreco.github.io/opendive/";
 const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
@@ -187,6 +193,67 @@ for (const url of [base, base + "fr/"]) {
             '"',
         ),
     );
+}
+// Keep a named, keyboard-operable play control on the demo players in both
+// languages. players.js builds the controls, so inspect its markup and labels.
+const players = read("players.js");
+const controls = players.match(/player\.innerHTML = `([\s\S]*?)`;/)?.[1];
+assert(controls, "Demo player controls are missing");
+const elements = findAll(parse(controls), () => true);
+const attr = (node, name) =>
+  node.attrs.find((entry) => entry.name === name)?.value;
+const hasClass = (node, name) =>
+  (attr(node, "class") || "").split(/\s+/).includes(name);
+const play = elements.find((node) => hasClass(node, "dp-play"));
+assert.equal(play?.nodeName, "button", "Demo play control must be a button");
+assert.equal(attr(play, "type"), "button");
+const tabindex = attr(play, "tabindex");
+assert(
+  attr(play, "disabled") === undefined &&
+    attr(play, "hidden") === undefined &&
+    attr(play, "inert") === undefined &&
+    attr(play, "aria-hidden")?.trim().toLowerCase() !== "true" &&
+    !(tabindex && Number.parseInt(tabindex, 10) < 0),
+  "Demo play control must stay focusable",
+);
+const labels = players.match(/const labels = \{([\s\S]*?)\};/)?.[1];
+assert(labels, "Demo player labels are missing");
+const playNames = {
+  en: /button\(play, "Play"/.test(players) && "Play",
+  fr: labels.match(/Play:\s*"([^"]+)"/)?.[1]?.trim(),
+};
+assert(
+  /setAttribute\(\s*"aria-label",\s*name\s*\)/.test(players) &&
+    /play\.onclick = toggle/.test(players),
+  "Demo play control must keep its accessible name and click handler",
+);
+for (const [, target, value] of players.matchAll(
+  /(\w+)\.tabIndex\s*=\s*(-?\d+)/g,
+))
+  assert(
+    target === "player" || Number(value) >= 0,
+    "Demo controls must stay in the tab order",
+  );
+for (const [file, lang] of [
+  ["index.html", "en"],
+  ["fr/index.html", "fr"],
+]) {
+  const html = read(file);
+  assert(
+    html.includes(`<html lang="${lang}"`) &&
+      /<script[^>]+src="(?:\.\.\/)?players\.js/.test(html),
+    file + " must load the demo player",
+  );
+  const videos = findAll(parse(html), (node) => node.nodeName === "video");
+  assert(videos.length, file + " has no demo videos");
+  for (const video of videos)
+    assert(
+      attr(video, "controls") !== undefined &&
+        (attr(video, "aria-label") || "").trim() &&
+        !attr(video, "tabindex"),
+      file + " demo video must keep native controls and an accessible name",
+    );
+  assert(playNames[lang], file + " demo play control has no accessible name");
 }
 console.log(
   count + " local references checked across " + visited.size + " linked pages",
