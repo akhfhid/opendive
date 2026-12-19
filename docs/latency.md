@@ -282,3 +282,21 @@ On Windows x64 build 10.0.26300, run `npm run driver`, then `node scripts/start.
 | Two separate calls | 2 | 2 | 475, 482, 478 | 478 | 3/3 |
 
 A sequence avoided one target check and one execution call in this small sample. It still checked the first result before the second click. Keep separate calls when the target changes or a decision depends on new information. A failed expectation stops the sequence, even if the click already took effect.
+
+### Interruption during native input
+
+On Windows x64 10.0.26300 with Cua 0.77.1, run `node scripts/start.js scripts/check-native-batch.js --interrupt --force-renderer-accessibility --disable-gpu`. A control run delivers two clicks. A second button becomes ready 400 ms after the first click. Ten runs abort the native request after the first handler fires. The window records actual click times through the second step's timeout. Residual time is zero when no click arrives after cancellation.
+
+Before the fix, the request rejected in 1 ms but a second click arrived **479 ms after cancellation** (one failed run). After the fix, 10/10 runs delivered exactly one click with no later input. Residual time p50/p95 was 0/0 ms. Request rejection took 1/2 ms. This measures the abort signal at the driver boundary. It excludes speech detection, key handling, UI latency and gestures already delivered to the OS. The macOS embedded host was not tested here.
+
+### Live ChatGPT on isolated tasks
+
+Windows x64 10.0.26300, same development version and driver pin, no warm-ups, no skips. With `OPENDIVE_BENCH_LABELS=1`, run `npm run bench:stress -- chatgpt gpt-6.3-astra` in a signed-in test environment. This uses provider quota and only synthetic windows. The adapter sends captured images and synthetic control names. Native input, the microphone and the approval UI are excluded.
+
+[Recorded attempts](benchmarks/recovery-1x-astra-win-x64.json) · 5/6 verified, zero duplicate effects, zero false passes by the confirmation-code check. In case 55, the model selected the intended item after the list moved but stopped before applying the final change. The missing effect has no timing. No failed trial was retried or removed.
+
+| Metric | Samples | p50 | p95 |
+| --- | ---: | ---: | ---: |
+| Typed command to first correct dispatch | 6 | 10,711 ms | 19,890 ms |
+| Renderer change to correct effect | 15 of 16 | 10,144 ms | 19,864 ms |
+| Whole attempt including setup and failure | 6 | 28,345 ms | 35,595 ms |
