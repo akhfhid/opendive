@@ -51,7 +51,10 @@ function openingFailure(code) {
 // One capture at a time. Skip unchanged background frames.
 // A tool result must never be paired with a frame taken before the action.
 class ScreenStream {
-  constructor(frame, send, error) {
+  constructor(frame, send, error, congested = () => false) {
+    this.congested = congested;
+    this.revision = 0;
+    this.interval = frameInterval;
     this.frame = frame;
     this.send = send;
     this.error = error;
@@ -63,25 +66,45 @@ class ScreenStream {
     this.controller.abort();
     this.previous = null;
   }
-  async update(inline = false) {
+  // A background read can span an action, a correction or a scope change.
+  // Never publish that result as a new observation after the boundary.
+  invalidate() {
+    this.revision++;
+    this.interval = frameInterval;
+  }
+  async update(inline = false, background = false) {
     const { signal } = this.controller;
+    if (!background) this.invalidate();
+    const revision = this.revision;
     while (this.reading) await this.reading;
+    if (revision !== this.revision) return;
     if (signal.aborted) return;
     clearTimeout(this.timer);
-    this.reading = this.capture(signal, inline);
+    this.reading = this.capture(signal, inline, background, revision);
     try {
       return await this.reading;
     } finally {
       this.reading = null;
       if (!signal.aborted && this.continuous)
         this.timer = setTimeout(
-          () => this.update().catch(this.error),
-          frameInterval,
+          () => this.update(false, true).catch(this.error),
+          this.interval,
         );
     }
   }
-  async capture(signal, inline) {
+  async capture(signal, inline, background, revision) {
+    const stale = () =>
+      signal.aborted ||
+      revision !== this.revision ||
+      (background && this.congested());
+    if (stale()) return;
     let frame = await this.frame(this.continuous);
+    if (stale()) return;
+    if (background)
+      this.interval =
+        frame && frame === this.previous
+          ? Math.min(3000, this.interval + 500)
+          : frameInterval;
     // Gemini's ordered content and tool responses accept an inline image.
     // This keeps a new observation tied to the exact request that needs it.
     if (inline && !signal.aborted) {
@@ -96,8 +119,9 @@ class ScreenStream {
       // A just-completed action may still have the same view. In that case
       // we already returned above, without holding up the tool response.
       await delay(Math.ceil(wait), null, { signal }).catch(() => {});
-      if (signal.aborted) return;
+      if (stale()) return;
       frame = await this.frame(this.continuous);
+      if (stale()) return;
     }
     if (signal.aborted || !frame || this.previous === frame) return;
     if (!frame.startsWith(jpeg))
@@ -287,6 +311,8 @@ class Gemini {
             this.frame,
             (data) => this.send(this.wire.image(data)),
             (e) => fail(e.message),
+            () =>
+              this.ws?.readyState !== 1 || this.ws.bufferedAmount > 256 * 1024,
           );
           if (this.streaming) this.startVideo();
           resolve();
@@ -335,6 +361,7 @@ class Gemini {
       reply: "",
       controller: new AbortController(),
     });
+    this.screen?.invalidate();
     this.arm();
     this.prepare?.();
     this.status("Thinking…");
@@ -473,7 +500,7 @@ class Gemini {
       this.goalKnown?.(turn.heard);
       if (!turn.rounds) this.deadline(turn);
     }
-    if (e.pcm?.length && this.speaker) {
+    if (e.pcm?.length && this.speaker && !turn.pending) {
       if (!turn.pending) {
         turn.played = true;
         if (turn.rounds) turn.followup = true;
@@ -481,7 +508,7 @@ class Gemini {
       for (const chunk of e.pcm) this.speaker(chunk);
       this.deadline(turn);
     }
-    if (e.delta) {
+    if (e.delta && !turn.pending) {
       if (turn.rounds && !turn.pending) turn.followup = true;
       turn.reply += e.delta;
       this.status(turn.reply, true);
@@ -650,10 +677,12 @@ class Gemini {
               { action: "label", text: turn.target, ...point },
             ]);
         }
+        if (!skip) this.screen.invalidate();
         const output = skip
           ? "Skipped. Inspect the updated screen and plan the remaining steps."
           : await this.act(input);
         if (this.turn !== turn) return;
+        if (!skip) this.screen.invalidate();
         // Separate tool calls in a single event were planned on one frame.
         // Never let one spill into a new window or an unverified result.
         if (
@@ -707,6 +736,7 @@ class Gemini {
     }
   }
   barge() {
+    this.screen?.invalidate();
     this.speaker?.(null);
     if (!this.turn) return;
     this.turn.controller.abort();

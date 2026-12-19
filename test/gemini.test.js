@@ -1583,3 +1583,41 @@ test("an unsent action can be planned again after handoff", async (t) => {
   assert.deepEqual(errors, []);
   assert.equal(calls, 2);
 });
+
+test("live observations discard stale captures, throttle idle frames and skip socket backpressure", async (t) => {
+  let reads = 0,
+    view = blue;
+  const { bot } = setup(t, "gemini", {
+    frame: async () => {
+      reads++;
+      return view;
+    },
+  });
+  const ws = await start(bot);
+  const s = bot.screen;
+  await s.update(true);
+  await s.update(false, true);
+  assert.equal(s.interval, 1500);
+  ws.bufferedAmount = 500000;
+  view = red;
+  await s.update(false, true);
+  assert.equal(reads, 2);
+  ws.bufferedAmount = 0;
+  const pending = Promise.withResolvers();
+  view = pending.promise;
+  const old = s.update(false, true);
+  s.invalidate();
+  pending.resolve(red);
+  await old;
+  assert.equal(s.previous, blue);
+  assert.equal(ws.sent.filter((m) => m.realtimeInput?.video).length, 0);
+  view = red;
+  await s.update(false, true);
+  assert.equal(s.previous, red);
+  assert.equal(s.interval, 1000);
+  assert.equal(ws.sent.filter((m) => m.realtimeInput?.video).length, 1);
+  s.close();
+  await s.update(false, true);
+  assert.equal(reads, 4);
+  assert.equal(s.previous, null);
+});
