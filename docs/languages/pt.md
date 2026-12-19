@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Compilação do código-fonte](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Procura atualizações em **Settings → Preferences → Check for Updates** ou na área de notificação. Podes ativar uma verificação diária no GitHub. A instalação pela aplicação funciona no macOS e com o AppImage no Linux. Atualiza manualmente o `tar.gz`.
+Procura atualizações em **Settings → General → Check for Updates** ou na área de notificação. Podes ativar uma verificação diária no GitHub. A instalação pela aplicação funciona no macOS e com o AppImage no Linux. Atualiza manualmente o `tar.gz`.
 
 No modo normal, apenas o [Cua Driver](../cua-driver.md) abre aplicações e controla o rato e o teclado, tanto nos comandos locais como nas ações propostas pela IA.
 
@@ -90,9 +90,9 @@ Os pedidos mais longos dependem do modelo. Para a fala offline use Whisper multi
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-Estas capturas de ecrã mostram dados de exemplo no macOS. As verificações de permissão variam de acordo com o sistema operativo. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+Estas capturas de ecrã mostram dados de exemplo no macOS. As verificações de permissão variam de acordo com o sistema operativo. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="compare"></a>
 

@@ -30,9 +30,9 @@ Haala idileetti, [Cua Driver](../cua-driver.md) qofatu appilikeeshinoota bana, m
 
 [GNOME / Wayland · Koodii madda irraa ijaaruu](../linux.md#gnome-on-wayland)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Haaromsa **Settings → Preferences → Check for Updates** ykn bakka mallattoolee sirnaa keessaa ilaalaa. Yoo barbaaddan **Check GitHub daily for updates** banaa. Mac fi Linux AppImage haaromsa keessaa fe’uu danda’u. Paakeejjii tar.gz harkaan haaromsaa.
+Haaromsa **Settings → General → Check for Updates** ykn bakka mallattoolee sirnaa keessaa ilaalaa. Yoo barbaaddan **Check GitHub daily for updates** banaa. Mac fi Linux AppImage haaromsa keessaa fe’uu danda’u. Paakeejjii tar.gz harkaan haaromsaa.
 
 <a id="quick-start"></a>
 
@@ -84,7 +84,7 @@ Qoodinsa dhaabuuf barruu ykn bakka mallattoolee sirnaa keessaa **Stop** tuqaa. F
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

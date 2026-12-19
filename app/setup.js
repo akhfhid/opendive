@@ -183,12 +183,13 @@ function tabs(name) {
     ).hidden = name !== tab;
     $("tab" + tab).setAttribute("aria-pressed", String(name === tab));
   }
+  settingsNav.show(name);
   $("settings").scrollTop = 0;
   warning();
   buttons();
   if (page === "Permissions")
     refreshPermissions().catch((e) => warning(tr(message(e))));
-  if (page === "Connection" && pendingProviderLoad) {
+  if (!["History", "Permissions"].includes(page) && pendingProviderLoad) {
     pendingProviderLoad = false;
     loadProvider(false, first).catch((e) => warning(tr(message(e))));
   }
@@ -963,6 +964,7 @@ function closeSettings() {
   $("command").hidden = false;
   taskStrip();
   $("identity").hidden = !prefs?.onboarded;
+  companion.start();
   $("key").value = "";
   resizeBar();
   input.focus();
@@ -974,9 +976,14 @@ async function openSettings(
 ) {
   dive.send("stop");
   prefs = saved || (await dive.invoke("settings"));
+  notesEditor.load(prefs);
+  practiceDemo.setup(
+    prefs.language && prefs.language !== "auto" ? prefs.language : prefs.locale,
+  );
   tested.clear();
   attempted.clear();
   first = !prefs.onboarded;
+  if (!first) settingsNav.attach();
   $("title").textContent = first
     ? tr("Welcome to OpenDive")
     : tr("OpenDive settings");
@@ -1017,6 +1024,7 @@ async function openSettings(
   $("provider").value = prefs.provider;
   $("localVoice").checked = !!prefs.localVoice;
   $("liveVideo").checked = !!prefs.liveVideo;
+  $("liveReference").checked = !!prefs.liveReference;
   $("liveKey").value = "";
   $("liveKey").disabled = !!prefs.credentials.api?.env;
   $("liveKey").placeholder = prefs.credentials.api?.env
@@ -1032,6 +1040,9 @@ async function openSettings(
   $("voiceApproval").checked = !!prefs.voiceApproval;
   $("reviewMode").value = prefs.reviewMode;
   $("autoListen").checked = prefs.autoListen;
+  $("talkOptions").hidden = !prefs.talkAvailable;
+  $("holdToTalk").checked = !!prefs.talkEnabled;
+  $("talkConflict").hidden = !prefs.talkConflict;
   pendingProviderLoad = initialPage !== "Connection";
   tabs(initialPage);
   resizeBar();
@@ -1091,6 +1102,7 @@ async function save(listen) {
     $("save").disabled = true;
     const requestedReview = $("reviewMode").value;
     prefs = await dive.invoke("save", {
+      appNotes: notesEditor.value(),
       provider: id,
       model: modelId(),
       baseUrl: id === "custom" ? customRoot : undefined,
@@ -1098,6 +1110,7 @@ async function save(listen) {
       speed: $("speed").value,
       localVoice: chatWhisper(),
       liveVideo: videoSelected(),
+      liveReference: videoSelected() && $("liveReference").checked,
       liveKey: videoSelected() ? $("liveKey").value.trim() : "",
       key: cred ? $("key").value.trim() : "",
       remove,
@@ -1109,6 +1122,7 @@ async function save(listen) {
       reviewMode: requestedReview,
       voiceApproval: $("voiceApproval").checked,
       shareControls: !$("controlOptions").hidden && $("shareControls").checked,
+      holdToTalk: $("holdToTalk").checked,
       autoListen: canSpeak() && $("autoListen").checked && (!first || start),
     });
     $("liveKey").value = "";
@@ -1151,6 +1165,7 @@ dive
       return;
     }
     displayModel(saved.provider, saved.models[saved.provider]);
+    companion.start();
     // A login launch stays quiet: no microphone, screen or Codex process until
     // the bar is opened and the person asks.
     if (saved.startedAtLogin) return;

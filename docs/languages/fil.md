@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [I-build mula sa source](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Gamitin ang **Settings → Preferences → Check for Updates** o ang system tray. Opsyonal ang **Check GitHub daily for updates**. Puwedeng mag-update sa loob ng app sa Mac at Linux AppImage. Manu-manong i-update ang `tar.gz`.
+Gamitin ang **Settings → General → Check for Updates** o ang system tray. Opsyonal ang **Check GitHub daily for updates**. Puwedeng mag-update sa loob ng app sa Mac at Linux AppImage. Manu-manong i-update ang `tar.gz`.
 
 Sa karaniwang mode, [Cua Driver](../cua-driver.md) lang ang nagbubukas ng mga app at kumokontrol sa mouse at keyboard.
 
@@ -73,7 +73,7 @@ Galing sa macOS ang mga screenshot at halimbawa lang ang data. Iba-iba ang pagsu
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

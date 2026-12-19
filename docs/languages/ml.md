@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [സോഴ്സ് കോഡിൽനിന്ന് നിർമിക്കുക](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-**Settings → Preferences → Check for Updates** വഴിയോ ട്രേ വഴിയോ അപ്ഡേറ്റ് പരിശോധിക്കുക. വേണമെങ്കിൽ **Check GitHub daily for updates** ഓൺ ചെയ്യുക. Mac-ലും Linux AppImage-ലും ആപ്പിൽനിന്ന് അപ്ഡേറ്റ് ചെയ്യാം. `tar.gz` കൈയോടെ അപ്ഡേറ്റ് ചെയ്യുക.
+**Settings → General → Check for Updates** വഴിയോ ട്രേ വഴിയോ അപ്ഡേറ്റ് പരിശോധിക്കുക. വേണമെങ്കിൽ **Check GitHub daily for updates** ഓൺ ചെയ്യുക. Mac-ലും Linux AppImage-ലും ആപ്പിൽനിന്ന് അപ്ഡേറ്റ് ചെയ്യാം. `tar.gz` കൈയോടെ അപ്ഡേറ്റ് ചെയ്യുക.
 
 സാധാരണ മോഡിൽ [Cua Driver](../cua-driver.md) മാത്രമാണ് ആപ്പുകൾ തുറക്കുന്നതും മൗസും കീബോർഡും നിയന്ത്രിക്കുന്നതും.
 
@@ -73,7 +73,7 @@ Mac-ൽ **Settings → Permissions → Microphone → Allow** തിരഞ്ഞ
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

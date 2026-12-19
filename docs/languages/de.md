@@ -30,9 +30,9 @@ Im Standardmodus startet ausschließlich [Cua Driver](../cua-driver.md) die Anwe
 
 [GNOME / Wayland · Aus dem Quellcode starten](../linux.md#gnome-on-wayland)
 
-Unter Windows, auf dem Mac und im Linux-AppImage findest du **Check for Updates** im Infobereich oder in **Settings → Preferences**. Auf Wunsch prüft OpenDive GitHub täglich. Das tar.gz-Archiv aktualisierst du selbst.
+Unter Windows, auf dem Mac und im Linux-AppImage findest du **Check for Updates** im Infobereich oder in **Settings → General**. Auf Wunsch prüft OpenDive GitHub täglich. Das tar.gz-Archiv aktualisierst du selbst.
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Wähle auf dem Mac **Settings → Permissions → Microphone → Allow**. Falls du den Zugriff abgelehnt hast, aktiviere OpenDive in **Privacy & Security → Microphone**. Beende und öffne die App erneut.
 
@@ -52,7 +52,7 @@ Wähle zum Testen ohne Konto **Skip for now**, tippe `label Hallo` ein und drüc
 2. **Continue → Check all permissions**. Prüfe unter **Permissions** die Einträge **Desktop control** (auf dem Mac **Accessibility**) und **Screen capture**. **Microphone** brauchst du nur zur Sprachsteuerung. Cloud-Dienste können Bildschirminhalte und Ton empfangen. Starte die App auf dem Mac neu, wenn du dazu aufgefordert wirst. Windows sperrt den Zugriff auf Fenster mit Administratorrechten. Unter Linux prüft OpenDive die installierten Werkzeuge.
 3. **Start listening** / **Use text only**. Wähle Sprache oder Text. Bei Textmodellen klicke auf **Save changes**. Anbieter und Modell stehen unter dem Eingabefeld.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **Preferences**. Öffne die Leiste per Tastenkürzel oder über das Symbol im Infobereich. Sie weicht während der Aktion aus. Dein Kürzel steht in den Einstellungen.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **General**. Öffne die Leiste per Tastenkürzel oder über das Symbol im Infobereich. Sie weicht während der Aktion aus. Dein Kürzel steht in den Einstellungen.
 
 > [!IMPORTANT]
 > **Stop** beendet die Sitzung. Wenn globale Tastenkürzel funktionieren, drücke innerhalb einer Sekunde zweimal <kbd>Esc</kbd>, um auch die Leiste auszublenden.
@@ -72,9 +72,9 @@ Wähle unter **Settings → Connection → Language** Deutsch und probiere `Scro
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Language](../screenshots/languages.png) · [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+[Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="commands"></a>
 

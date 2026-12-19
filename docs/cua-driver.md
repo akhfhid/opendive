@@ -6,7 +6,7 @@ OpenDive includes [Cua Driver 0.77.1](https://github.com/trycua/cua/releases/tag
 
 1. Choose **Skip for now** or stop any live voice session.
 2. Type `open Firefox` if installed, or try `open browser`. On Windows the latter uses your HTTPS default. French commands such as `ouvre Firefox` also work.
-3. If an app name is ambiguous, **Settings → Preferences → Apps & tools → Applications** lets you find it manually. The overview checks the driver connection and loads no installed app list.
+3. If an app name is ambiguous, **Settings → Cursor → Apps & tools → Applications** lets you find it manually. The overview checks the driver connection and loads no installed app list.
 4. Type `scroll down` with the pointer over a long page. Use **Stop** in the bar or tray to interrupt an action. Completed actions stay in effect.
 
 ## Websites and installed apps
@@ -52,7 +52,7 @@ See the [command dispatcher](../app/main.js), [Cua action mapping](../app/cua-ac
 
 After an action, OpenDive returns the result and an updated view to the model. When the current request is available as text and fits in 2,048 characters, OpenDive can include it again with this feedback. This reminder belongs to the current request. It does not grant approval or restart a stopped task.
 
-If two tool requests overlap, OpenDive can tell the model which call it skipped and ask it to work from a new observation. Predictable steps in one validated batch can still run together. An empty model reply after an action leaves the result unconfirmed. Check **Settings → Preferences → Session activity** and the destination app before asking again. MiniCPM Live is read-only.
+If two tool requests overlap, OpenDive can tell the model which call it skipped and ask it to work from a new observation. Predictable steps in one validated batch can still run together. An empty model reply after an action leaves the result unconfirmed. Check **Settings → History** and the destination app before asking again. MiniCPM Live is read-only.
 
 ## Continue an unfinished request
 
@@ -110,7 +110,7 @@ Models with function calling can request native window management, menu actions,
 
 **Adaptive** is the default pointer tolerance. Model clicks and scrolling require their own target. An explicit local command such as **click** can still use the current pointer. Mouse movement alone leaves the task running. When OpenDive detects typing or a held mouse button before foreground input, it drops pending input and waits for a short quiet period, even if you switch windows. The model gets a fresh screen and the original goal. It can adapt to your edits without replaying the old plan. Escape or Stop cancels the wait. Actions already sent to Cua may complete. Other modes keep their movement limits. Cua controls the visual glide separately. Keep using Stop to interrupt a task.
 
-Under **Settings → Preferences**, use **Show agent cursor**, **Cursor theme** and **Slower agent cursor**. Choose **OpenDive · Sunset** or **Cua · Original**. Cua renders the pointer where the session supports it. On Windows, Cua draws an orange ring around the target so the system arrow remains visible. Agent moves use Cua’s window overlay. The configured idle timeout is four seconds. The driver decides which actions animate the cursor. Desktop clicks and drags still share the system pointer. An action can still move your pointer or bring an app forward.
+Under **Settings → Cursor**, use **Show agent cursor**, **Cursor theme** and **Slower agent cursor**. Choose **OpenDive · Sunset** or **Cua · Original**. Cua renders the pointer where the session supports it. On Windows, Cua draws an orange ring around the target so the system arrow remains visible. Agent moves use Cua’s window overlay. The configured idle timeout is four seconds. The driver decides which actions animate the cursor. Desktop clicks and drags still share the system pointer. An action can still move your pointer or bring an app forward.
 
 **Speak replies** plays the audio returned by Gemini Live, OpenRouter Live or the OpenAI Realtime API. It is on by default. Change it in **Settings → Connection**. A previous explicit off setting is preserved. Choose a voice below the model for direct Gemini Live or OpenAI Realtime. OpenRouter Live chooses its own default voice. Built-in commands stay silent. Other connections read final answers with an installed voice. You can opt into an API reader under **Reply engine**. This sends reply text to the selected service. Use headphones to limit microphone echo. Stop interrupts playback. Provider audio charges may apply. See [Gemini Live](https://ai.google.dev/gemini-api/docs/live-guide) and [OpenAI Realtime conversations](https://developers.openai.com/api/docs/guides/realtime-conversations).
 
@@ -171,13 +171,13 @@ See the [desktop input audit](desktop-input-audit.md) for reproduction steps, ev
 
 ## Background windows
 
-Open Settings → Preferences → Find background windows. Choose one open, visible window. Use **Exit background** to return to the main display. The selection lasts until changed or the app quits. A refresh lists windows locally and adds display labels on multi-monitor setups. Coordinates for the regular desktop still refer to the primary display. Wayland compositor sessions, Ollama, LM Studio and MiniCPM do not offer this mode.
+Open Settings → Workspace → Find background windows. Choose one open, visible window. Use **Exit background** to return to the main display. The selection lasts until changed or the app quits. A refresh lists windows locally and adds display labels on multi-monitor setups. Coordinates for the regular desktop still refer to the primary display. Wayland compositor sessions, Ollama, LM Studio and MiniCPM do not offer this mode.
 
 A connection with native tools receives the selected process and window IDs. The image channel carries a fixed icon. A reviewed accessibility read can include private text in the selected window. The model chooses when to read the window again after a failed check. Cua reports the executed steps and OpenDive blocks repeats of uncertain inputs. The user can work in a different window while OpenDive requests a control tree, verifies a result or executes a [background sequence](https://cua.ai/docs/cua-driver/reference/mcp-tools/batch-recording-and-settings). Each review includes the exact arguments. OpenDive rechecks the IDs and app after approval and refuses other targets, scripts, desktop gestures and foreground fallbacks. Apps can still open windows themselves. Escape and Stop cancel pending work. They cannot undo dispatched actions.
 
 ## Work in a browser
 
-For signed-in sites, enable **Settings → Preferences → Connect my browser automatically** and save. This is optional. When an assistant with native tools requests an exact Chrome, Edge, Brave or Chromium window, OpenDive starts a separate Cua session. Cua checks the window and prepares access only when needed. It can accept the browser's own debugging prompt if it recognizes it. Other security prompts remain yours. In Windows testing with Chrome 158 the French dialog's buttons were too close for Cua to identify the pair. If it stays open, choose Allow or Cancel in Chrome while the connection is pending. The English test profile connected automatically.
+For signed-in sites, enable **Settings → Workspace → Connect my browser automatically** and save. This is optional. When an assistant with native tools requests an exact Chrome, Edge, Brave or Chromium window, OpenDive starts a separate Cua session. Cua checks the window and prepares access only when needed. It can accept the browser's own debugging prompt if it recognizes it. Other security prompts remain yours. In Windows testing with Chrome 158 the French dialog's buttons were too close for Cua to identify the pair. If it stays open, choose Allow or Cancel in Chrome while the connection is pending. The English test profile connected automatically.
 
 **Open temporary browser** starts a separate signed-out profile. Only the new tab's tools and content are available to the assistant. Exit background mode to close it. Cua also ends idle sessions. Neither mode is available to local vision adapters without native tool calling.
 

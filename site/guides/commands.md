@@ -9,7 +9,7 @@ The label and folder shortcuts are handled by OpenDive. To test the bundled [Cua
 ## Start with an empty browser window
 
 1. [Install OpenDive](../../download/). On first launch choose **Skip for now**. If you already have a Live connection, press **Stop** before testing.
-2. Open an empty browser window. Bring up the OpenDive bar from its tray menu or use the shortcut shown in **Settings → Preferences**.
+2. Open an empty browser window. Bring up the OpenDive bar from its tray menu or use the shortcut shown in **Settings → General**.
 3. Enter one phrase at a time. Return to the browser between tests if it loses focus.
 
 | Type this | What to expect |
@@ -22,7 +22,7 @@ The label and folder shortcuts are handled by OpenDive. To test the bundled [Cua
 
 ## How do I open an app by name?
 
-Type `open Firefox` in the command bar if Firefox is installed. On Windows, `open browser` uses your default HTTPS browser. If you need the exact name, check **Settings → Preferences → Apps & tools → Applications**. If several names match, choose the right entry yourself. Windows can prevent interaction with elevated apps. [Check desktop permissions](../desktop-control/) if launching works but typing fails.
+Type `open Firefox` in the command bar if Firefox is installed. On Windows, `open browser` uses your default HTTPS browser. If you need the exact name, check **Settings → Cursor → Apps & tools → Applications**. If several names match, choose the right entry yourself. Windows can prevent interaction with elevated apps. [Check desktop permissions](../desktop-control/) if launching works but typing fails.
 
 ## When does a command leave the computer?
 

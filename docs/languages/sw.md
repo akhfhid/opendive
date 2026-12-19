@@ -30,9 +30,9 @@ Katika hali ya kawaida, [Cua Driver](../cua-driver.md) pekee hufungua programu n
 
 [GNOME / Wayland · Jenga kutoka kwenye msimbo chanzo](../linux.md#gnome-on-wayland)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Angalia masasisho katika **Settings → Preferences → Check for Updates** au kwenye trei ya mfumo. Ukiamua, washa **Check GitHub daily for updates**. Mac na Linux AppImage zinaweza kusakinisha sasisho ndani ya programu. Sasisha kifurushi cha tar.gz mwenyewe.
+Angalia masasisho katika **Settings → General → Check for Updates** au kwenye trei ya mfumo. Ukiamua, washa **Check GitHub daily for updates**. Mac na Linux AppImage zinaweza kusakinisha sasisho ndani ya programu. Sasisha kifurushi cha tar.gz mwenyewe.
 
 <a id="quick-start"></a>
 
@@ -84,7 +84,7 @@ Kabla ya kuandika amri za ndani, bonyeza **Stop** kwenye upau au trei ili kukati
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

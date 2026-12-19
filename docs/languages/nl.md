@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Bouwen vanuit de broncode](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Controleer op updates via **Settings → Preferences → Check for Updates** of in het systeemvak. Je kunt een dagelijkse controle op GitHub inschakelen. Updates installeren vanuit de app werkt op macOS en met de Linux-AppImage. Werk de `tar.gz` handmatig bij.
+Controleer op updates via **Settings → General → Check for Updates** of in het systeemvak. Je kunt een dagelijkse controle op GitHub inschakelen. Updates installeren vanuit de app werkt op macOS en met de Linux-AppImage. Werk de `tar.gz` handmatig bij.
 
 In de standaardmodus opent alleen [Cua Driver](../cua-driver.md) apps en bedient het de muis en het toetsenbord, zowel voor lokale opdrachten als voor voorgestelde AI-acties.
 
@@ -90,9 +90,9 @@ Langere aanvragen zijn afhankelijk van het model. Voor offline spraak gebruik mu
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-Deze screenshots tonen voorbeeldgegevens op macOS. Toestemmingscontroles variëren per besturingssysteem. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+Deze screenshots tonen voorbeeldgegevens op macOS. Toestemmingscontroles variëren per besturingssysteem. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="compare"></a>
 

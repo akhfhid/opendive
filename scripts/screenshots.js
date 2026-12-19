@@ -124,35 +124,41 @@ app
     nativeTheme.themeSource = "dark";
     await shot("minicpm", '$("provider").value="minicpm";loadProvider()');
     nativeTheme.themeSource = "light";
+    await run("prefs.onboarded=true;openSettings(prefs)");
     await shot("preferences", '$("tabOptions").click()');
     await shot(
       "activity",
-      'renderActivity({simulation:true,entries:[{at:new Date(2026,0,1,16,24,7),elapsed:1250,status:"Simulated",provider:"local",steps:[{action:"scroll",ms:4,state:"Preview"}]}]});$("activity").open=true',
+      'renderActivity({simulation:true,entries:[{at:new Date(2026,0,1,16,24,7),elapsed:1250,status:"Simulated",provider:"local",steps:[{action:"scroll",ms:4,state:"Preview"}]}]});$("tabHistory").click();$("activity").open=true',
     );
     await run(
       '$("activity").open=false;renderActivity({simulation:false,entries:[]})',
     );
+    await shot("cursor", '$("tabCursor").click()');
+    await shot("safety", '$("tabSafety").click()');
+    await shot("voice", '$("tabVoice").click()');
+    await shot("memory", '$("tabMemory").click()');
+    await run('$("tabCursor").click()');
     const bounds = await run(
       'const b=$("slow").getBoundingClientRect();[b.left,b.top,b.right,b.bottom].map(x=>x*devicePixelRatio)',
     );
     console.log("Checkbox bounds in pixels", bounds);
     await shot(
       "command",
-      'closeSettings();$("identity").hidden=false;displayModel("chatgpt","gpt-6.3-astra");input.value="When’s my design review?";refresh();input.blur()',
+      'prefs.onboarded=true;closeSettings();$("identity").hidden=false;displayModel("chatgpt","gpt-6.3-astra");input.value="When’s my design review?";refresh();input.blur()',
     );
     nativeTheme.themeSource = "dark";
     await shot(
       "listening",
-      'input.value="";voice=true;audioReady=true;refresh();status("Thursday at 2 pm.");input.blur()',
+      'input.value="";voice=true;audioReady=true;prefs.liveVideo=true;refresh();status("Thursday at 2 pm.");input.blur()',
     );
     await shot("compact", 'status("");foldBar(true);input.blur()');
     await shot(
       "steer",
-      'foldBar(false);voice=false;editable=busy=true;taskStrip();refresh();status("Checking the two delivered orders…");input.blur()',
+      'foldBar(false);voice=false;editable=busy=true;renderActivity({guideSupport:true,windowSupport:true,entries:[{at:Date.now(),provider:"ChatGPT",status:"Running",steps:[{action:"get_browser_state",state:"Verified",duration:182,ms:0},{action:"browser_click",state:"Checking",ms:182}]}]});taskStrip();refresh();status("Checking the two delivered orders…");input.blur()',
     );
     await shot(
       "simulation",
-      'editable=busy=false;simulating=true;taskStrip();refresh();status("**Simulation · Nothing executed**\\n1. scroll down");input.blur()',
+      'editable=busy=false;renderActivity({simulation:true,guideSupport:true,windowSupport:true,entries:[]});taskStrip();refresh();status("**Simulation · Nothing executed**\\n1. scroll down");input.blur()',
     );
     app.quit();
   })

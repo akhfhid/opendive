@@ -32,7 +32,13 @@ class BarBounds {
   place(area, current, height, settings = false, folded = false) {
     const width = Math.min(
       area.width,
-      settings ? 544 : folded ? 306 : compact.width,
+      settings === "workspace"
+        ? 764
+        : settings
+          ? 544
+          : folded
+            ? 306
+            : compact.width,
     );
     height = Math.min(
       area.height,

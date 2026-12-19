@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Sestavení ze zdrojového kódu](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Aktualizace zkontrolujete v **Settings → Preferences → Check for Updates** nebo v oznamovací oblasti. Lze zapnout denní kontrolu na GitHubu. Aplikace dokáže aktualizaci nainstalovat na macOS a v Linuxu při použití AppImage. Balíček `tar.gz` aktualizujte ručně.
+Aktualizace zkontrolujete v **Settings → General → Check for Updates** nebo v oznamovací oblasti. Lze zapnout denní kontrolu na GitHubu. Aplikace dokáže aktualizaci nainstalovat na macOS a v Linuxu při použití AppImage. Balíček `tar.gz` aktualizujte ručně.
 
 Ve standardním režimu spouští aplikace a ovládá myš a klávesnici pouze [Cua Driver](../cua-driver.md).
 
@@ -90,9 +90,9 @@ Další požadavky závisí na modelu. Pro offline řeč používejte vícejazy�
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-Tyto snímky zobrazují příkladové údaje na macOS. Kontroly povolení se liší podle operačního systému. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+Tyto snímky zobrazují příkladové údaje na macOS. Kontroly povolení se liší podle operačního systému. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="compare"></a>
 

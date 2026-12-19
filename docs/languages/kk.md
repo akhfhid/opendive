@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Бастапқы кодтан жинау](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Жаңартуды **Settings → Preferences → Check for Updates** немесе жүйелік науа арқылы тексеріңіз. Қаласаңыз, **Check GitHub daily for updates** опциясын қосыңыз. Mac пен Linux AppImage жаңартуларды қолданба ішінен орнатады. `tar.gz` нұсқасын қолмен жаңартыңыз.
+Жаңартуды **Settings → General → Check for Updates** немесе жүйелік науа арқылы тексеріңіз. Қаласаңыз, **Check GitHub daily for updates** опциясын қосыңыз. Mac пен Linux AppImage жаңартуларды қолданба ішінен орнатады. `tar.gz` нұсқасын қолмен жаңартыңыз.
 
 Стандартты режимде қолданбаларды тек [Cua Driver](../cua-driver.md) іске қосып, тінтуір мен пернетақтаны басқарады.
 
@@ -73,7 +73,7 @@ Mac жүйесінде **Settings → Permissions → Microphone → Allow** т�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

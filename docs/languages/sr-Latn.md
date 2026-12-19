@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Kompajliranje iz izvornog koda](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Proveri ažuriranja u **Settings → Preferences → Check for Updates** ili meniju na sistemskoj traci. Možeš da uključiš dnevnu proveru na GitHubu. Instaliranje iz aplikacije radi na macOS-u i uz AppImage na Linuxu. Arhivu `tar.gz` ažuriraj ručno.
+Proveri ažuriranja u **Settings → General → Check for Updates** ili meniju na sistemskoj traci. Možeš da uključiš dnevnu proveru na GitHubu. Instaliranje iz aplikacije radi na macOS-u i uz AppImage na Linuxu. Arhivu `tar.gz` ažuriraj ručno.
 
 U standardnom režimu samo [Cua Driver](../cua-driver.md) pokreće aplikacije i upravlja mišem i tastaturom.
 
@@ -90,9 +90,9 @@ Duži zahtevi zavise od modela. Za oflajn govor koristite višejezični Visper k
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-Ovi skrinšotovi prikazuju primerne podatke o macOS-u. Proverka dozvola varira u zavisnosti od operativnog sistema. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+Ovi skrinšotovi prikazuju primerne podatke o macOS-u. Proverka dozvola varira u zavisnosti od operativnog sistema. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="compare"></a>
 

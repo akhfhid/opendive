@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [用原始碼建置](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-去 **Settings → Preferences → Check for Updates** 或者系統匣睇有冇更新。想每日去 GitHub 查，可以開 **Check GitHub daily for updates**。Mac 同 Linux AppImage 可以喺應用程式直接更新，`tar.gz` 就要自己更新。
+去 **Settings → General → Check for Updates** 或者系統匣睇有冇更新。想每日去 GitHub 查，可以開 **Check GitHub daily for updates**。Mac 同 Linux AppImage 可以喺應用程式直接更新，`tar.gz` 就要自己更新。
 
 喺標準模式下，無論係本機指令定係 AI 建議嘅操作，都只會由 [Cua Driver](../cua-driver.md) 開啟應用程式同控制滑鼠、鍵盤。
 
@@ -73,7 +73,7 @@
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

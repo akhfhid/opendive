@@ -21,18 +21,20 @@ const {
   timeoutError,
 } = require("./local-services");
 const modelTimeout = 120000;
-const format = {
-  type: "object",
-  properties: {
-    answer: {
-      type: "string",
-      description: "Brief final answer. Empty while acting.",
+function responseFormat(tool) {
+  return {
+    type: "object",
+    properties: {
+      answer: {
+        type: "string",
+        description: "Brief final answer. Empty while acting.",
+      },
+      steps: { ...tool.parameters.properties.steps, minItems: 0 },
     },
-    steps: { ...tool.parameters.properties.steps, minItems: 0 },
-  },
-  required: ["answer", "steps"],
-  additionalProperties: false,
-};
+    required: ["answer", "steps"],
+    additionalProperties: false,
+  };
+}
 
 // A point request can only draw a label. Never turn a guessed position into a click.
 function marker(content, text) {
@@ -54,6 +56,7 @@ function marker(content, text) {
 class LocalVision {
   constructor(_, callbacks, request = fetch) {
     Object.assign(this, callbacks);
+    this.format = responseFormat(this.guide ? this.nativeCatalog[0] : tool);
     this.shortcuts ??= new LocalCommands();
     this.request = request;
     this.history = [];
@@ -92,7 +95,7 @@ class LocalVision {
         }
       : {
           ...common,
-          ...(point || textOnly ? {} : { format }),
+          ...(point || textOnly ? {} : { format: this.format }),
           // Thinking models (qwen3.5) would spend the token budget reasoning
           // and return no answer. Models without thinking accept false.
           think: false,
@@ -202,9 +205,11 @@ class LocalVision {
                 role: "system",
                 content:
                   instructions +
-                  ' Reply with JSON only, {"answer":"short final answer","steps":[]} or {"answer":"","steps":[{"action":"scroll","dy":600}]}. ' +
+                  (this.guide
+                    ? ' Reply with JSON only, {"answer":"short instruction","steps":[]} or {"answer":"","steps":[{"action":"label","text":"Choose this","x":500,"y":500}]}. '
+                    : ' Reply with JSON only, {"answer":"short final answer","steps":[]} or {"answer":"","steps":[{"action":"scroll","dy":600}]}. ') +
                   (studio
-                    ? "Follow this schema: " + JSON.stringify(format)
+                    ? "Follow this schema: " + JSON.stringify(this.format)
                     : "") +
                   " Preferences: " +
                   this.preferences,

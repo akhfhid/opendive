@@ -79,6 +79,7 @@
     </div>
 <main id="main"><div class="wrap guide-body"><aside><nav aria-label="On this page">
 <a class="eyebrow" href="../">← All guides</a><a href="#how-do-i-use-gpt-live-1-2-with-chatgpt">How do I use GPT-Live 1.2 with ChatGPT?</a>
+<a href="#how-do-i-talk-from-another-app">How do I talk from another app?</a>
 <a href="#how-do-i-choose-a-model">How do I choose a model?</a>
 <a href="#can-i-use-claude">Can I use Claude?</a>
 <a href="#can-i-change-a-request-while-it-runs">Can I change a request while it runs?</a>
@@ -92,7 +93,10 @@
 <p>Changing voice providers changes how speech is processed. In standard mode <a href="../desktop-control/">Cua Driver</a> still performs the clicks, scrolling and typing.</p>
 <h2 id="how-do-i-use-gpt-live-1-2-with-chatgpt">How do I use GPT-Live 1.2 with ChatGPT?</h2>
 <p>Under <strong>Connection → ChatGPT</strong>, enable <strong>GPT-Live 1.2</strong> and enter an OpenAI API key. Live requires separate API billing. This preview shares the key slot with OpenAI Realtime. Start voice manually to stream your microphone and full main screen to OpenAI over <a href="https://developers.openai.com/api/docs/guides/voice-webrtc?api=live">WebRTC</a>. Muting keeps video on. Stop or Esc ends sharing. Background windows and portal capture are unavailable in this mode.</p>
-<p>The AI voice can answer questions about the screen. <a href="https://developers.openai.com/api/docs/guides/live-delegation">Delegated requests</a> send transcribed instructions to your ChatGPT desktop agent. It can take its own screenshots. Confirm reviews on screen. Wait for the current task to finish before starting another.</p>
+<p>The AI voice can answer questions about the screen. <a href="https://developers.openai.com/api/docs/guides/live-delegation">Delegated requests</a> send transcribed instructions to your ChatGPT desktop agent. It can take its own screenshots. Confirm reviews on screen. If you speak during a delegated request, the new words can interrupt pending work. Previously dispatched input can still take effect. ChatGPT can receive the previous exchange for up to 30 seconds to help resolve follow-up questions.</p>
+<p><strong>Remember what I point to</strong> is off by default. When enabled, ChatGPT may also receive one earlier image from the existing video, near the first spoken words. The agent checks the current screen before acting.</p>
+<h2 id="how-do-i-talk-from-another-app">How do I talk from another app?</h2>
+<p>Hold <strong>Hold to talk</strong> in the companion or enable <strong>Ctrl + Shift + Space</strong> in <strong>Settings → Voice &amp; language</strong> on Windows or macOS. Release to mute the microphone. Screen sharing continues until you press <strong>Stop</strong>.</p>
 <h2 id="how-do-i-choose-a-model">How do I choose a model?</h2>
 <p>Open <strong>Settings → Connection</strong>. Long catalogs start with six suggestions, including your saved model when available. Choose <strong>All compatible</strong> for the rest. OpenDive checks declared capabilities such as vision, tools and audio where the provider supplies them. A custom endpoint still needs a compatible model. Try “Point to the search box” in a test window before enabling input.</p>
 <p>If you use ChatGPT and Whisper is unavailable, <strong>Help me choose</strong> can suggest an audio-capable model on your account. Review where audio will go before you turn on the microphone.</p>

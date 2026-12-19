@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Kompiliavimas iš pirminio kodo](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Naujinių ieškokite per **Settings → Preferences → Check for Updates** arba sistemos dėkle. Galite įjungti kasdienę patikrą „GitHub“. Programa naujinius diegia „macOS“ ir „Linux“ naudojant „AppImage“. Archyvą `tar.gz` atnaujinkite rankiniu būdu.
+Naujinių ieškokite per **Settings → General → Check for Updates** arba sistemos dėkle. Galite įjungti kasdienę patikrą „GitHub“. Programa naujinius diegia „macOS“ ir „Linux“ naudojant „AppImage“. Archyvą `tar.gz` atnaujinkite rankiniu būdu.
 
 Standartiniu režimu tik [Cua Driver](../cua-driver.md) paleidžia programas ir valdo pelę bei klaviatūrą.
 
@@ -90,9 +90,9 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-Šie ekraniniai nuotraukos rodo pavyzdinius duomenis apie "macOS". Leidimų patikrinimai skiriasi priklausomai nuo operacinės sistemos. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+Šie ekraniniai nuotraukos rodo pavyzdinius duomenis apie "macOS". Leidimų patikrinimai skiriasi priklausomai nuo operacinės sistemos. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="compare"></a>
 

@@ -63,7 +63,13 @@ function resizeBar() {
     height = workingHeight;
   } else workingHeight = 0;
   height = Math.ceil(height);
-  dive.send("resize", height, !settings.hidden, folded);
+  dive.send(
+    "resize",
+    height,
+    !settings.hidden,
+    folded,
+    !settings.hidden && settings.classList.contains("workspace"),
+  );
 }
 const barObserver = new ResizeObserver(resizeBar);
 barObserver.observe(panel);
@@ -198,6 +204,7 @@ function refresh() {
     : "Expand bar";
   $("identity").classList.toggle("listening", voice);
   syncResponse();
+  companion.paint();
 }
 function showApprovalReset(requested, saved) {
   if (requested !== "all" && saved === "all")
@@ -207,7 +214,8 @@ function showApprovalReset(requested, saved) {
       ),
     );
 }
-let previousReply = "";
+let previousReply = "",
+  answerReady = false;
 $("answer").addEventListener("click", (e) => {
   const link = e.target.closest("a");
   if (!link) return;
@@ -255,7 +263,9 @@ function status(text, whisperHelp = false, streaming = false) {
   // Keep the reader's place only while the same reply is growing or finishing.
   answer.scrollTop =
     continuing && (focused || !atBottom) ? scrollTop : answer.scrollHeight;
+  answerReady = false;
   previousReply = reply;
+  companion.paint();
 }
 function fail(e) {
   status(
@@ -429,12 +439,37 @@ async function startVoice(automatic) {
   if (!session.capture) await capture();
   if (v !== version) return;
   const peer = liveVideo({
+    reference: prefs?.liveReference
+      ? () => {
+          if (
+            v !== version ||
+            !voice ||
+            !display ||
+            workScope ||
+            video.readyState < 2
+          )
+            return;
+          const { videoWidth: w, videoHeight: h } = video;
+          if (!w || !h) return;
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 768 / Math.max(w, h));
+          canvas.width = Math.round(w * scale);
+          canvas.height = Math.round(h * scale);
+          canvas
+            .getContext("2d")
+            .drawImage(video, 0, 0, canvas.width, canvas.height);
+          return canvas.toDataURL("image/jpeg", 0.7);
+        }
+      : undefined,
     offer: (sdp) => dive.invoke("liveOffer", id, sdp),
     caption: (text) => {
       if (v === version && !busy) preview(text);
     },
-    run: (task, text) => {
-      if (v === version) dive.send("liveTask", id, task, text);
+    interrupt: (task) => {
+      if (v === version) dive.send("liveInterrupt", id, task);
+    },
+    run: (task, text, context, image) => {
+      if (v === version) dive.send("liveTask", id, task, text, context, image);
     },
     ready: () => {
       if (v === version) {
@@ -660,6 +695,7 @@ dive.on("ui", async (name, data) => {
       break;
     case "progress":
       progress = data;
+      companion.sync();
       $("sun").setAttribute("data-phase", data ? "action" : "");
       taskStrip();
       break;
@@ -701,6 +737,13 @@ dive.on("ui", async (name, data) => {
       $("resultNotice").hidden = false;
       resizeBar();
       break;
+    case "talk":
+      companion.hotkey(data);
+      break;
+    case "answerReady":
+      answerReady = true;
+      companion.paint();
+      break;
     case "status":
       $("sun").setAttribute("data-phase", busy ? "thinking" : "");
       status(data);
@@ -725,6 +768,7 @@ dive.on("ui", async (name, data) => {
         broadcastPeer.reply(data.id, data.text);
       break;
     case "reset":
+      companion.reset();
       reset();
       taskStrip();
       break;

@@ -115,6 +115,7 @@ function loadBar(options = {}) {
     }
   }
   const sandbox = {
+    companion: { paint() {}, sync() {}, render() {}, reset() {} },
     performance,
     setTimeout: options.setTimeout || (() => 0),
     clearTimeout,

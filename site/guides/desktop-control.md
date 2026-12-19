@@ -9,7 +9,7 @@ In standard mode, **Cua Driver is the only engine OpenDive uses to launch applic
 - **Built-in command.** Type `scroll down` over a document. OpenDive recognizes the phrase locally and asks Cua Driver to scroll. No model is needed.
 - **Model request.** Ask a vision model to click a named button. OpenDive checks the proposed target and applies your approval settings. Cua Driver sends the click if the checks pass.
 
-OpenDive handles voice, screen capture, labels, folder shortcuts and approvals. For example, `label Hello` tests the overlay. To test Cua Driver, use `open Firefox` if Firefox is installed. **Settings → Preferences → Apps & tools** shows the driver connection. The app list and tool console are optional.
+OpenDive handles voice, screen capture, labels, folder shortcuts and approvals. For example, `label Hello` tests the overlay. To test Cua Driver, use `open Firefox` if Firefox is installed. **Settings → Cursor → Apps & tools** shows the driver connection. The app list and tool console are optional.
 
 If the driver cannot perform an action, OpenDive reports the problem. It does not retry through a second input engine. The [experimental niri and Sway mode](../linux/) is a separate, local-only mode that uses `wlrctl` for scrolling.
 
@@ -17,13 +17,13 @@ If the driver cannot perform an action, OpenDive reports the problem. It does no
 
 For predictable steps in one window, a model can request a native Cua sequence. Review the full list before allowing it. A failed check stops the sequence. Earlier clicks may already have taken effect. OpenDive asks for an updated screen before continuing.
 
-In **Settings → Preferences**, keep the default review mode for sensitive work. **Ask for consequential actions** reduces prompts using control names and the kind of input. It can miss risks. With **Voice approval** enabled, local Whisper can recognize a short answer to some prompts during a voice session. Native sequences still require a button or shortcut.
+In **Settings → Safety & privacy**, keep the default review mode for sensitive work. **Ask for consequential actions** reduces prompts using control names and the kind of input. It can miss risks. With **Voice approval** enabled, local Whisper can recognize a short answer to some prompts during a voice session. Native sequences still require a button or shortcut.
 
 ## How do I open a web app?
 
 Describe your goal to your connected model, or use `visit https://example.org/` for a specific homepage. Review the address if the model selects it. On Windows, Cua Driver sends the URL to the browser. On macOS and Linux, OpenDive opens the HTTPS link through the system handler.
 
-For a longer request, OpenDive discards any clicks or typing queued after a website change and gets a new screen before continuing. If the page needs a login, sign in yourself. Use **Settings → Preferences → Session activity** to check which action ran. A website request by itself cannot confirm that a page finished loading.
+For a longer request, OpenDive discards any clicks or typing queued after a website change and gets a new screen before continuing. If the page needs a login, sign in yourself. Use **Settings → History** to check which action ran. A website request by itself cannot confirm that a page finished loading.
 
 ## What access does OpenDive need?
 
@@ -37,11 +37,11 @@ For speech, check microphone access separately in **Settings → Permissions**. 
 
 ## How can I see the AI cursor?
 
-Under **Settings → Preferences**, enable **Show agent cursor** and choose a cursor theme. **Slower agent cursor** makes a path easier to follow. The indicator can disappear between actions. The system pointer can move, and a window can come to the front.
+Under **Settings → Cursor**, enable **Show agent cursor** and choose a cursor theme. **Slower agent cursor** makes a path easier to follow. The indicator can disappear between actions. The system pointer can move, and a window can come to the front.
 
 ## Can I preview or change a request?
 
-In **Settings → Preferences**, enable **Simulate actions** to preview the first proposed steps without executing them. A hosted model can still see the request and screen, and may bill you. Turn off simulation to act. **Session activity** lists step timings and any usage or costs reported in this session.
+In **Settings → History**, enable **Simulate actions** to preview the first proposed steps without executing them. A hosted model can still see the request and screen, and may bill you. Turn off simulation to act. **Session activity** lists step timings and any usage or costs reported in this session.
 
 Use **Change request** while OpenDive works on a text or transcribed request. It stops pending steps. Actions already sent remain in place.
 
