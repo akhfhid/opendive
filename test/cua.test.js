@@ -577,3 +577,54 @@ test("an interrupted sequence can end only its own direct driver session", async
     assert.deepEqual(killed, kind === "direct" ? [3210] : []);
   }
 });
+
+test("Windows keyboard delivery always uses the observed window and never retries globally", async () => {
+  const target = { pid: 12, window_id: 34 };
+  for (const [action, text, tool] of [
+    ["press", "primary+l", "hotkey"],
+    ["press", "enter", "press_key"],
+    ["type", "hello", "type_text"],
+  ]) {
+    const calls = [];
+    const cua = {
+      async connect() {
+        return new Map([
+          [
+            tool,
+            {
+              inputSchema: {
+                properties: {
+                  target: {},
+                  delivery_mode: { enum: ["foreground"] },
+                },
+              },
+            },
+          ],
+        ]);
+      },
+      async cursor() {},
+      async call(name, args) {
+        calls.push(name);
+        assert.equal(args.scope, undefined);
+        assert.deepEqual(args.target, { kind: "window", ...target });
+        assert.equal(args.delivery_mode, "foreground");
+        throw Error("refused");
+      },
+    };
+    await assert.rejects(
+      nativeStep(
+        cua,
+        { action, text },
+        null,
+        null,
+        null,
+        async () => {},
+        null,
+        true,
+        target,
+      ),
+      /refused/,
+    );
+    assert.deepEqual(calls, [tool]);
+  }
+});

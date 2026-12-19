@@ -443,6 +443,7 @@ const guard = new Guard({
   },
   access: platformAccess(),
   active: () => driver.active?.(),
+  windowTarget: driver.windowTarget,
   bounds: () => {
     if (
       compositor ||
@@ -1439,8 +1440,15 @@ async function dispatchBatch(steps, localOnly, resolveStep) {
       !resolveStep &&
       error.code === "MCP_NO_INPUT" &&
       batch.entry &&
-      batch.inputs.length === 1
+      (batch.inputs.length === 1 ||
+        (task.provider !== "mcp" &&
+          !batch.inputs.length &&
+          batch.entry.state === "Checking"))
     ) {
+      // The local button lookup can fail before the click is dispatched.
+      // Return the same observation as a direct read instead of ending the turn.
+      if (batch.entry.state === "Checking" && !targetWindow)
+        guard.requireObservation();
       batch.entry.state = "Skipped";
       return error.message;
     }
@@ -1781,6 +1789,9 @@ async function execute(steps, localOnly, resolveStep, batch) {
       signal.throwIfAborted();
       entry.state = "Waited";
       if (result) return result;
+      if (model) guard.newPlan = true;
+      if (model && index + 1 < steps.length)
+        return "Wait completed. Inspect the new screen before planning the remaining actions.";
       continue;
     }
     // Bind input to the window present BEFORE the approval panel opens.
@@ -1880,6 +1891,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
             dispatch();
           },
         );
+        if (model && !readOnlyTool(s)) guard.newPlan = true;
         const change = changed() ? guard.focusChanged(s) : "";
         return change ? change + "\n" + output : output;
       }
@@ -1902,8 +1914,16 @@ async function execute(steps, localOnly, resolveStep, batch) {
       if (!localOnly) await guard.settle(220);
       signal.throwIfAborted();
       if (!localOnly && changed()) return guard.focusChanged(s);
+      if (model) {
+        guard.newPlan = true;
+        return "Launch requested. Inspect the new screen before planning any remaining actions. Do not launch again.";
+      }
       continue;
     }
+    const keyboardTarget =
+      model && (a === "type" || a === "press")
+        ? guard.keyboardTarget()
+        : undefined;
     const before = localOnly
       ? {}
       : await guard.before(s, checkFocus, {
@@ -1968,7 +1988,8 @@ async function execute(steps, localOnly, resolveStep, batch) {
       await verify();
       signal.throwIfAborted();
       if (!localOnly && changed()) return guard.focusChanged(s);
-      if (guard.unverified) break;
+      if (model) guard.newPlan = true;
+      if (guard.unverified || model) break;
       continue;
     }
     if (a === "wait") {
@@ -2000,6 +2021,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
         trackPointer = true;
       await checkFocus();
       if (before.keyboard) await guard.checkKeyboard(before, s, checkFocus);
+      if (keyboardTarget) guard.keyboardTarget();
       if (!localOnly && (a.includes("click") || a === "drag")) {
         await guard.recheck(before, s, { check: checkFocus });
         await checkFocus();
@@ -2021,7 +2043,8 @@ async function execute(steps, localOnly, resolveStep, batch) {
         signal,
         stable,
         before.item,
-        !localOnly && !resolveStep && journal.active?.provider !== "mcp",
+        model,
+        keyboardTarget,
       );
     } catch (error) {
       if (
@@ -2053,6 +2076,12 @@ async function execute(steps, localOnly, resolveStep, batch) {
     signal.throwIfAborted();
     if (!localOnly && changed()) return guard.focusChanged(s);
     if (guard.unverified) break;
+    if (model && guard.finishPlan(s, steps[index + 1])) {
+      if (index + 1 < steps.length)
+        result +=
+          " Remaining actions were not sent. Use the new view to plan unfinished work.";
+      break;
+    }
   }
   return result;
 }
@@ -2099,6 +2128,7 @@ function connect() {
     usage: (data) => journal.usage(data),
     observedBatches: () => journal.active?.observedBatches ?? 0,
     needsScreen: () => guard.resultPending,
+    needsPlan: () => guard.newPlan,
     model: modelSettings(config, providerEnv)[mode],
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
     speed: config.speed,
@@ -2241,7 +2271,9 @@ function connect() {
       const count = reviewCount();
       const frame =
         background === true
-          ? await media("frame")
+          ? mode === "minicpm"
+            ? await media("frame")
+            : await guard.capturePreview(() => media("frame"))
           : await guard.capture(
               () => guard.takeFrame() || media("frame"),
               pointerMode(config.pointerMode) === "adaptive"

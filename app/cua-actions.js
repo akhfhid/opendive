@@ -251,6 +251,7 @@ async function nativeStep(
   check,
   item,
   foreground = false,
+  keyboardTarget,
 ) {
   const tools = await cua.connect();
   if (
@@ -286,6 +287,20 @@ async function nativeStep(
           y: Math.min(0.999999, step.y / 1000),
         };
   const [name, args] = button || makeInput(step, pos, size);
+  if (keyboardTarget && ["press", "type"].includes(step.action)) {
+    const schema = tools.get(name)?.inputSchema?.properties;
+    if (!schema?.target || !schema.delivery_mode?.enum?.includes("foreground"))
+      throw beforeInput("Exact keyboard delivery unavailable.", "delivery");
+    // Driver 0.77: target replaces scope/pid/window_id. Never downgrade a
+    // failed exact-window call to a second, global keystroke.
+    delete args.scope;
+    args.target = {
+      kind: "window",
+      pid: keyboardTarget.pid,
+      window_id: keyboardTarget.window_id,
+    };
+    args.delivery_mode = "foreground";
+  }
   await check(Boolean(button) && !foreground);
   signal?.throwIfAborted();
   if (step.action === "scroll" && !step.dy) return;
@@ -670,6 +685,18 @@ async function modelTool(
   const args = q.arguments || {};
   if (localOnly(args))
     throw Error("Use Apps & tools for files or other sessions.");
+  if (
+    foreground &&
+    process.platform === "win32" &&
+    ["type_text", "hotkey", "press_key"].includes(q.tool) &&
+    !windowTool(step)
+  )
+    throw Object.assign(
+      Error(
+        "No keyboard input sent. Use desktop type or press for the observed foreground window, or run_steps for a known window.",
+      ),
+      { code: "INVALID_BATCH_TARGET" },
+    );
   if (q.tool === "move_cursor" && process.platform === "win32")
     args.scope = "window";
   if (q.tool === "run_steps") batchOptions(args, tools, foreground);

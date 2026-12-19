@@ -1178,3 +1178,47 @@ test("adaptive screen capture discards both unstable windows and waits before re
   );
   assert.equal(waits, 1);
 });
+
+test("a live preview and a normal observation keep the window they came from", async () => {
+  for (const method of ["capturePreview", "capture"]) {
+    const { guard } = setup();
+    let handle = 100;
+    let owner = 42;
+    guard.active = () => handle;
+    guard.windowTarget = (id) => owner && { pid: owner, window_id: id };
+    const frame = await guard[method](async () => "image");
+    handle = 101;
+    await guard.observe(frame);
+    assert.throws(() => guard.keyboardTarget(), {
+      beforeInput: true,
+      reason: "Active window changed",
+    });
+    handle = 100;
+    assert.deepEqual(guard.keyboardTarget(), { pid: 42, window_id: 100 });
+    owner = 43;
+    assert.throws(() => guard.keyboardTarget(), { beforeInput: true });
+    owner = null;
+    assert.throws(() => guard.keyboardTarget(), {
+      beforeInput: true,
+      reason: "No keyboard target on the shared display",
+    });
+    guard.reset();
+  }
+});
+
+test("a local post-action frame never authorizes a second visual plan", async () => {
+  const { guard } = setup({ screen: ["new view"] });
+  await guard.observe("model view");
+  await guard.after(click, true, true);
+  assert(guard.observedChange);
+  assert(guard.finishPlan(click, click));
+  assert(guard.newPlan);
+  assert(!guard.resultPending);
+  await guard.observe("new view");
+  assert(!guard.newPlan);
+  assert(
+    !guard.finishPlan({ action: "type" }, { action: "press", text: "enter" }),
+  );
+  assert(guard.finishPlan({ action: "press", text: "enter" }, click));
+  assert(guard.finishPlan({ action: "scroll" }, click));
+});

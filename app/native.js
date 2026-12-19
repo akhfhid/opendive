@@ -53,11 +53,28 @@ function windows() {
   );
   const rect = lib.func("int GetWindowRect(void *, void *)");
   const point = ffi.struct({ x: "int32_t", y: "int32_t" });
+  const owner = lib.func(
+    "uint32_t GetWindowThreadProcessId(void *, _Out_ uint32_t *)",
+  );
+  const monitor = lib.func("void *MonitorFromWindow(void *, unsigned int)");
+  const monitorAt = lib.func("MonitorFromPoint", "void *", [
+    point,
+    "unsigned int",
+  ]);
   const windowAt = lib.func("WindowFromPoint", "void *", [point]);
   const ancestor = lib.func("void *GetAncestor(void *, unsigned int)");
   const held = lib.func("int16_t GetAsyncKeyState(int)");
   return {
     active,
+    // Use the OS identity even when UI Automation has no editable field.
+    // Windows places the primary display at the desktop origin.
+    windowTarget(handle) {
+      const pid = [0];
+      if (!handle || !owner(handle, pid) || !pid[0]) return;
+      const display = monitor(handle, 0);
+      if (!display || display !== monitorAt({ x: 0, y: 0 }, 0)) return;
+      return { pid: pid[0], window_id: Number(handle) };
+    },
     focus,
     raiseReview(handle) {
       // HWND_TOPMOST, no move, resize, activation or owner reordering.

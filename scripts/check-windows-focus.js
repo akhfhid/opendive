@@ -294,6 +294,7 @@ async function test() {
           access,
           bounds: () => (button ? display : null),
           active: win.active,
+          windowTarget: win.windowTarget,
           read: async () => "test",
           patchMatches: () => true,
           approve: async () => true,
@@ -324,7 +325,7 @@ async function test() {
           }
         }
         await check();
-        await guard.observe("test");
+        await guard.observe(await guard.capture(async () => "test"));
         if (button && process.env.GITHUB_ACTIONS === "true") {
           // Validate the unchanged-frame decision against the real UIA field
           // before dispatching the fixture's single keyboard input.
@@ -362,11 +363,24 @@ async function test() {
             checkAtDispatch: true,
           });
           assert(input.keyboard, "Missing Windows UIA keyboard target");
-          await nativeStep(cua, type, null, bounds, guard.signal, async () => {
-            await check();
-            await guard.checkKeyboard(input, type, check);
-            await check();
-          });
+          const keyboardTarget = guard.keyboardTarget();
+          assert.deepEqual(keyboardTarget, { pid: target.pid, window_id });
+          await nativeStep(
+            cua,
+            type,
+            null,
+            bounds,
+            guard.signal,
+            async () => {
+              await check();
+              await guard.checkKeyboard(input, type, check);
+              assert.deepEqual(guard.keyboardTarget(), keyboardTarget);
+              await check();
+            },
+            undefined,
+            true,
+            keyboardTarget,
+          );
           await wait(350);
           const reply = once(target, "message", {
             signal: AbortSignal.timeout(3000),
