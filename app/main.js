@@ -586,6 +586,7 @@ const guard = new Guard({
       locale,
       listen:
         voice &&
+        !broadcast &&
         config.voiceApproval &&
         approvalReady.has(live) &&
         proposal.allowSpoken &&
@@ -847,6 +848,7 @@ function settings() {
     apiVoice: replyVoice(config, "api"),
     driverAvailable: cua.available,
     autoBrowser: config.autoBrowser === true,
+    liveVideo: config.liveVideo === true,
     reviewMode: config.reviewMode || "all",
     shareControls: config.shareControls === true,
     voiceApproval: !!config.voiceApproval,
@@ -1232,7 +1234,10 @@ function cancel() {
   ui("speaker", null);
   if (!numbers.active) clearOverlay();
 }
+let broadcast;
 function stop(message = "") {
+  broadcast?.controller.abort();
+  broadcast = null;
   preparingBrowser?.abort();
   sharing.end();
   if (journal.active?.provider === "mcp") mcpStopped?.();
@@ -1260,6 +1265,7 @@ function stop(message = "") {
   continuation.offer(previous);
 }
 function listeningTip() {
+  if (broadcast) return "OpenDive · GPT-Live · Sharing screen and microphone";
   if (targetWindow) return "OpenDive · Microphone and selected window controls";
   return liveModels[provider()] || provider() === "minicpm"
     ? tr("OpenDive · Sharing screen and microphone")
@@ -1315,7 +1321,17 @@ function finish(message, replyProvider, outcome) {
   status(message);
   if (notice) ui("resultNotice", notice);
   continuation.offer(previous);
-  if (accepted && replyProvider) readAnswer(message, replyProvider);
+  if (broadcast?.task) {
+    ui("liveResult", {
+      id: broadcast.task,
+      session: broadcast.id,
+      text:
+        [accepted ? "" : "Not verified.", notice, message]
+          .filter(Boolean)
+          .join(" ") || "No confirmed result.",
+    });
+    broadcast.task = null;
+  } else if (accepted && replyProvider) readAnswer(message, replyProvider);
   ui("busy", false);
   if (!voice) {
     if (!numbers.active) globalShortcut.unregister("Escape");
@@ -2571,7 +2587,56 @@ ipcMain.on("audio", (event, bytes) => {
   if (reviewing()) spokenApproval?.audio(bytes);
   else live?.audio(bytes);
 });
-ipcMain.handle("voice", async (_, automatic = false) => {
+ipcMain.handle("liveOffer", async (event, id, sdp) => {
+  if (
+    !fromBar(event) ||
+    !voice ||
+    !broadcast ||
+    broadcast.id !== id ||
+    broadcast.offered ||
+    targetWindow
+  )
+    throw Error("No active GPT-Live session.");
+  broadcast.offered = true;
+  return require("./live-offer").answerOffer(
+    readKey("api", config, safeStorage, providerEnv),
+    sdp,
+    broadcast.controller.signal,
+  );
+});
+ipcMain.on("liveTask", (event, session, id, text) => {
+  if (
+    !fromBar(event) ||
+    !voice ||
+    !broadcast?.offered ||
+    broadcast.id !== session ||
+    targetWindow ||
+    typeof id !== "string" ||
+    !id ||
+    typeof text !== "string" ||
+    !text.trim()
+  )
+    return;
+  if (reviewing() || busy || journal.active || broadcast.task || editing) {
+    ui("liveResult", {
+      session,
+      id,
+      text: "An earlier task is still active. Nothing else was submitted. Wait for it or use Stop.",
+    });
+    return;
+  }
+  broadcast.task = id;
+  return submit(event, text);
+});
+ipcMain.handle("voice", async (event, automatic = false) => {
+  if (!fromBar(event)) throw Error("Invalid sender");
+  const video = provider() === "chatgpt" && config.liveVideo === true;
+  if (video && (automatic || targetWindow || compositor))
+    throw Error(
+      "Start GPT-Live manually on the main screen. Window and portal sharing aren't supported.",
+    );
+  if (video && !readKey("api", config, safeStorage, providerEnv))
+    throw Error("Add an OpenAI API key for GPT-Live first.");
   if (preparingBrowser) throw Error("Opening temporary browser…");
   if (journal.active?.provider === "mcp")
     throw Error("Stop the MCP request first.");
@@ -2612,7 +2677,7 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   }
   if (requested !== epoch) return;
   if (!client.speech?.recognize) numbers.clear();
-  if (client.voiceReady) {
+  if (!video && client.voiceReady) {
     watchEscape();
     ui("busy", true);
     status(
@@ -2647,7 +2712,12 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   }
   if (requested !== epoch) return;
   voice = true;
-  if (config.voiceApproval && whisperLanguage(config.language))
+  if (video)
+    broadcast = {
+      id: require("node:crypto").randomUUID(),
+      controller: new AbortController(),
+    };
+  if (!video && config.voiceApproval && whisperLanguage(config.language))
     ready("whisper", fetch, AbortSignal.timeout(2000)).then(
       () => approvalReady.add(client),
       () => {},
@@ -2655,8 +2725,9 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   ui("busy", false);
   tray.setToolTip(listeningTip());
   watchEscape();
-  status(tr("Listening…"));
+  status(video ? "Connecting to GPT-Live…" : tr("Listening…"));
   return {
+    liveSession: broadcast?.id,
     capture: !targetWindow && !compositor && !driver.captureScreen,
     rate: client.rate || 24000,
     transcribed: !!client.speech?.recognize,
@@ -2784,7 +2855,17 @@ async function waitInputRelease(token, deferMouse) {
   });
 }
 ipcMain.on("command", (event, input) => {
-  if (fromBar(event)) return submit(event, input);
+  if (fromBar(event)) {
+    if (broadcast?.task && typeof input === "string" && input.trim()) {
+      ui("liveResult", {
+        session: broadcast.id,
+        id: broadcast.task,
+        text: "Interrupted by a typed request. Do not retry.",
+      });
+      broadcast.task = null;
+    }
+    return submit(event, input);
+  }
 });
 async function submit(event, input, previous) {
   if (preparingBrowser) return status("Opening temporary browser…");

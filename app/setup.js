@@ -53,6 +53,7 @@ const selected = () => $("provider").value;
 const modelId = () =>
   $("model").hidden ? $("modelList").value : $("model").value.trim();
 const chatWhisper = () => selected() === "chatgpt" && $("localVoice").checked;
+const videoSelected = () => selected() === "chatgpt" && $("liveVideo").checked;
 const gatewayProviders = ["trustedrouter", "vercel", "deepseek", "custom"];
 const routerWhisper = () =>
   selected() === "openrouter" &&
@@ -65,12 +66,13 @@ const languageEntry = () =>
   prefs.languages.find(({ id }) => id === $("language").value);
 const speechBlocked = () => usesWhisper() && languageEntry()?.whisper === false;
 const canSpeak = () =>
-  !speechBlocked() &&
-  (chatWhisper() || routerWhisper()
-    ? localSpeech && choices.some((m) => m.id === modelId())
-    : choices.some((m) => m.id === modelId() && m.audio) ||
-      selected() === "api" ||
-      (["ollama", ...gatewayProviders].includes(selected()) && localSpeech));
+  videoSelected() ||
+  (!speechBlocked() &&
+    (chatWhisper() || routerWhisper()
+      ? localSpeech && choices.some((m) => m.id === modelId())
+      : choices.some((m) => m.id === modelId() && m.audio) ||
+        selected() === "api" ||
+        (["ollama", ...gatewayProviders].includes(selected()) && localSpeech)));
 
 let languageNames;
 function loadLanguages() {
@@ -249,7 +251,10 @@ $("baseUrl").oninput = () => {
 };
 function refreshVoice() {
   updateLanguage();
-  const live = prefs.liveModels[selected()] || selected() === "minicpm";
+  const live =
+    videoSelected() || prefs.liveModels[selected()] || selected() === "minicpm";
+  $("liveOptions").hidden = !videoSelected();
+  $("localVoice").disabled = videoSelected();
   const id = selected();
   const known =
     id !== "custom" && choices.some((m) => m.id === modelId() && !m.unverified);
@@ -277,7 +282,7 @@ function refreshVoice() {
       : canSpeak()
         ? tr("Voice + screen")
         : tr("Text + screen");
-  $("voiceOptions").hidden = !canSpeak();
+  $("voiceOptions").hidden = !canSpeak() || videoSelected();
   $("micDetail").textContent = canSpeak()
     ? tr("Allow voice commands. Optional for typing.")
     : tr(
@@ -430,6 +435,11 @@ async function checkModelSpeech() {
     : tr("Text only · Start Whisper to use voice");
   refreshVoice();
 }
+$("liveVideo").onchange = () => {
+  if (videoSelected()) $("localVoice").checked = false;
+  $("autoListen").checked = false;
+  refreshVoice();
+};
 $("localVoice").onchange = () => {
   $("autoListen").checked = false;
   return checkModelSpeech();
@@ -946,6 +956,7 @@ navigator.mediaDevices?.addEventListener?.("devicechange", () => {
     refreshPermissions().catch((e) => warning(tr(message(e))));
 });
 function closeSettings() {
+  $("liveKey").value = "";
   generation++;
   pendingProviderLoad = false;
   $("settings").hidden = true;
@@ -1005,6 +1016,14 @@ async function openSettings(
   $("automaticUpdates").checked = prefs.automaticUpdates;
   $("provider").value = prefs.provider;
   $("localVoice").checked = !!prefs.localVoice;
+  $("liveVideo").checked = !!prefs.liveVideo;
+  $("liveKey").value = "";
+  $("liveKey").disabled = !!prefs.credentials.api?.env;
+  $("liveKey").placeholder = prefs.credentials.api?.env
+    ? "Using environment key"
+    : prefs.credentials.api?.saved
+      ? "Using saved key"
+      : "OpenAI API key";
   loadLanguages();
   $("preferences").value = prefs.preferences;
   memoryProvider = null;
@@ -1078,6 +1097,8 @@ async function save(listen) {
       language: $("language").value,
       speed: $("speed").value,
       localVoice: chatWhisper(),
+      liveVideo: videoSelected(),
+      liveKey: videoSelected() ? $("liveKey").value.trim() : "",
       key: cred ? $("key").value.trim() : "",
       remove,
       preferences: $("preferences").value,
@@ -1090,6 +1111,7 @@ async function save(listen) {
       shareControls: !$("controlOptions").hidden && $("shareControls").checked,
       autoListen: canSpeak() && $("autoListen").checked && (!first || start),
     });
+    $("liveKey").value = "";
     applyLanguage(prefs);
     $("reviewMode").value = prefs.reviewMode;
     closeSettings();

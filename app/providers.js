@@ -238,6 +238,19 @@ function saveConfig(config, prefs, storage, env = process.env) {
       if (config.customBaseUrl) next.autoListen = false;
     }
   }
+  storeCredential(next, id, key, remove, storage, env);
+  next.liveVideo = id === "chatgpt" && prefs.liveVideo === true;
+  if (next.liveVideo) {
+    next.autoListen = false;
+    next.localVoice = false;
+    if (prefs.liveKey)
+      storeCredential(next, "api", prefs.liveKey, false, storage, env);
+    if (!activeVariable("api", next, env) && !next[slots.api])
+      throw Error("Enter an OpenAI API key for GPT-Live.");
+  }
+  return next;
+}
+function storeCredential(next, id, key, remove, storage, env) {
   if (slots[id]) {
     const slot = slots[id];
     if (remove) delete next[slot];
@@ -290,7 +303,6 @@ function saveConfig(config, prefs, storage, env = process.env) {
       throw Error("Enter your " + names[id] + " API key.");
     if (remove && !key) next.autoListen = false;
   }
-  return next;
 }
 function usableModel(id) {
   return validModel("chatgpt", id) && !/(?:-|:|\/)batch$/i.test(id);
