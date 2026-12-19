@@ -642,3 +642,19 @@ test("Stop cancels adaptive handoff during input", async () => {
     { name: "AbortError" },
   );
 });
+
+test("a missing foreground never hangs the turn or replays input after release", async () => {
+  const { waitForObservation } = require("../app/input-guard");
+  let polls = 0;
+  await assert.rejects(
+    waitForObservation(
+      { active: () => 0 },
+      new AbortController().signal,
+      async () => {
+        if (++polls > 30) throw Error("hung");
+      },
+    ),
+    /Select the intended window/,
+  );
+  assert.equal(polls, 29);
+});

@@ -390,8 +390,15 @@ ipcMain.handle("windows", async (event, id) => {
 });
 ipcMain.handle("activity", (event, op) => {
   if (!fromBar(event)) throw Error("Invalid sender");
-  if (op === "clear")
+  if (op === "clear") {
     journal.entries = journal.entries.filter((task) => task === journal.active);
+    if (!busy && !voice && live) {
+      clearTimeout(idleTimer);
+      live.close();
+      live = null;
+      clearFollowUp();
+    }
+  }
   if (typeof op === "boolean") {
     if (busy || voice || reviewing() || studio.running())
       throw Error("Stop the current task first.");
@@ -1331,19 +1338,38 @@ async function openProgram(name, check) {
   }
   await launch(cua, name, guard.signal, true, browserContext(check));
 }
-let executing;
+let executing, pendingDispatch;
 async function act(steps, localOnly = false) {
   validate(steps);
   return runBatch(steps, localOnly);
 }
 // A workflow resolves names as the desktop changes. Keep ownership of the
 // desktop and the expected pointer for the entire sequence, including waits.
-function runBatch(steps, localOnly, resolveStep) {
-  return guardInput(
-    guard.signal,
+async function runBatch(steps, localOnly, resolveStep) {
+  const signal = guard.signal;
+  if (pendingDispatch) {
+    // A replacement may arrive while the cancelled transport is settling.
+    // Never queue a second mutation or trust the frame it was planned on.
+    if (executing === epoch) throw Error("Paused · Another action is pending.");
+    await pendingDispatch.catch(() => {});
+    signal.throwIfAborted();
+    if (!localOnly && !resolveStep && journal.active?.provider !== "mcp") {
+      guard.requireObservation();
+      return "Previous input just settled. No new input sent. Inspect the current state and continue only unfinished work.";
+    }
+  }
+  signal.throwIfAborted();
+  const work = guardInput(
+    signal,
     () => dispatchBatch(steps, localOnly, resolveStep),
     pauseTask,
   );
+  pendingDispatch = work;
+  try {
+    return await work;
+  } finally {
+    if (pendingDispatch === work) pendingDispatch = undefined;
+  }
 }
 async function waitForUser(signal) {
   const session = live;
@@ -2121,9 +2147,11 @@ function connect() {
     workflow: (text) =>
       !bound && isWorkflow(text) ? runWorkflow(text, true) : undefined,
     observe: async (frame, share = true) => {
+      const token = epoch;
       const hint = bound
         ? workspace.instructions(bound)
         : await guard.observe(frame, share && config.shareControls === true);
+      if (token !== epoch) return "";
       const recent =
         voice && share && interruption && Date.now() - interruption.at < 30000
           ? "Previous request interrupted. Only use this to avoid duplicate input, never to resume without instructions. " +
@@ -2192,9 +2220,12 @@ function connect() {
       } else status(text);
     },
     frame: async (background = false) => {
-      if (bound) return scopedImage();
       const token = epoch;
+      if (pendingDispatch && executing !== token && !background) {
+        await pendingDispatch.catch(() => {});
+      }
       if (token !== epoch || reviewing()) return "";
+      if (bound) return scopedImage();
       const count = reviewCount();
       const frame =
         background === true
