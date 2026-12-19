@@ -1676,6 +1676,9 @@ app
         };
         await remote.setRemoteDescription({type:"offer",sdp:${JSON.stringify(sdp)}});
         await remote.setLocalDescription(await remote.createAnswer());
+        if(remote.iceGatheringState!=="complete") await new Promise(resolve=>{
+          remote.onicegatheringstatechange=()=>{if(remote.iceGatheringState==="complete")resolve()};
+        });
         return remote.localDescription.sdp;
       })()`);
     });
@@ -1688,6 +1691,7 @@ app
         window.qaDisplay=canvas.captureStream(10);
         return qaDisplay;
       };
+      void 0;
     }`);
     await run("beginVoice()");
     await check(
