@@ -189,8 +189,11 @@ function unpack(result, name) {
           ),
           { code: "CUA_NO_MOUSE_INPUT" },
         );
-      throw Error(
-        "Paused · Windows could not confirm focus. Check the result before continuing.",
+      throw Object.assign(
+        Error(
+          "Windows could not confirm focus. Check the result before continuing.",
+        ),
+        { code: "CUA_TOOL_ERROR" },
       );
     }
     throw Object.assign(Error("Cua Driver · " + text.slice(0, 600)), {

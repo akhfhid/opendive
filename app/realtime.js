@@ -516,7 +516,7 @@ class Live {
             await this.started.work;
           else await this.perform(call, g, skip, rejection);
           if (this.closed || g !== this.generation) return;
-          skip ||= !!this.needsScreen?.();
+          skip ||= !!this.needsScreen?.() || !!this.needsPlan?.();
         }
         await this.respond(g);
       }

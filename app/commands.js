@@ -269,7 +269,7 @@ const maxSteps = 8;
 const tool = {
   type: "function",
   name: "desktop",
-  description: `Perform 1–${maxSteps} ordered actions per call, including waits. All positions and dimensions use 0 to 1000 on each axis. Specify both x and y for clicks and scrolling. Never rely on the user pointer. Inspect the new screen before the next batch.`,
+  description: `Perform 1–${maxSteps} ordered actions per call, including waits. End a desktop plan after clicking, dragging, scrolling, pressing a key, opening an app or waiting. Inspect the resulting screen first. For predictable multi-action work in a known window prefer run_steps when available. All positions and dimensions use 0 to 1000 on each axis. Specify both x and y for clicks and scrolling. Never rely on the user pointer. Inspect the new screen before the next batch.`,
   parameters: {
     type: "object",
     required: ["steps"],

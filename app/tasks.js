@@ -266,6 +266,7 @@ async function waitForIdle({ sample, check, signal, sleep = delay, active }) {
 const reasons = {
   window: "Active window changed",
   focus: "No active window",
+  display: "No keyboard target on the shared display",
   field: "Focused field changed",
   control: "Control changed",
   pixels: "Target appearance changed",
@@ -410,6 +411,9 @@ class Recovery {
         : "") +
       "Skipped the remaining inputs before dispatch. " +
       error.reason +
+      (error.reason === reasons.display
+        ? ". The image covers the primary display only. Focus the intended visible window or inspect the intended window through Cua before typing. Do not retry global keys or move other windows"
+        : "") +
       ". Inspect the new screen. Locate the intended window and control again. Do not replay sent input or use stale coordinates."
     );
   }

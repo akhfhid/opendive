@@ -78,6 +78,7 @@ class Guard {
     delay = wait,
     reviewMode = () => "all",
     active = () => undefined,
+    windowTarget,
     diagnostic = () => {},
   }) {
     Object.assign(this, {
@@ -90,6 +91,7 @@ class Guard {
       delay,
       reviewMode,
       active,
+      windowTarget,
       diagnostic,
     });
     this.reset();
@@ -134,6 +136,8 @@ class Guard {
     this.unverified = false;
     this.unverifiedClick = false;
     this.observedFocus = this.focusClick = null;
+    this.preview = this.observedWindow = null;
+    this.newPlan = false;
     this.awaitingScreen = false;
   }
   get signal() {
@@ -179,6 +183,17 @@ class Guard {
     });
     return true;
   }
+  // Idle video has no control map. Remember the window at capture time,
+  // not whichever window happens to be active when the first call arrives.
+  async capturePreview(read) {
+    const { signal } = this;
+    const focus = this.active();
+    const target = this.windowTarget?.(focus);
+    const frame = await read();
+    if (signal.aborted || !frame || focus !== this.active()) return "";
+    this.preview = { frame, focus, target };
+    return frame;
+  }
   // Capture and accessibility belong to one observation. Begin both before
   // waiting on either, and discard a read spanning a window transition.
   async capture(read, onTransition) {
@@ -186,6 +201,7 @@ class Guard {
     for (let attempt = 0; ; attempt++) {
       signal.throwIfAborted();
       const current = { focus: this.active() };
+      current.target = this.windowTarget?.(current.focus);
       this.preparing = current;
       current.map = this.map(current);
       // Capture can fail or be superseded before observe consumes this.
@@ -208,15 +224,18 @@ class Guard {
   // Start a read only for a command, never for idle live video. Without
   // permission to share labels, model inference starts without waiting for it.
   async observe(frame, share = false) {
-    const prepared = this.preparing;
-    this.preparing = null;
+    const prepared =
+      this.preparing?.frame === frame ? this.preparing : this.preview;
+    this.preparing = this.preview = null;
     if (!frame) {
-      this.observation = null;
+      this.requireObservation();
       this.access.close();
       return "";
     }
+    this.newPlan = false;
     const matching = prepared?.frame === frame;
     this.observedFocus = matching ? prepared.focus : this.active();
+    this.observedWindow = matching ? prepared.target : undefined;
     this.awaitingScreen = false;
     const current = (this.observation = matching ? prepared : { frame });
     current.map ??= this.map(current);
@@ -229,6 +248,16 @@ class Guard {
       return "";
     return hints(controls, current.keyboard?.editable);
   }
+  keyboardTarget() {
+    if (!this.windowTarget) return;
+    const target = this.observedWindow;
+    const current = this.windowTarget(this.active());
+    if (!current || !target)
+      throw beforeInput("No shared keyboard target.", "display");
+    if (current.pid !== target.pid || current.window_id !== target.window_id)
+      throw beforeInput("The active window changed.", "window");
+    return target;
+  }
   takeFrame() {
     const cached = this.cached;
     this.cached = null;
@@ -239,7 +268,8 @@ class Guard {
       : null;
   }
   requireObservation() {
-    this.observation = this.cached = this.preparing = null;
+    this.observation = this.cached = this.preparing = this.preview = null;
+    this.observedWindow = null;
     this.awaitingScreen = true;
   }
   invalidate() {
@@ -591,6 +621,7 @@ class Guard {
   // A model wait sends no input. A window transition ends the old batch
   // without spending an input retry or assuming a previous click succeeded.
   async waitForScreen() {
+    this.cached = null;
     const { signal } = this;
     signal.throwIfAborted();
     const focus = this.observedFocus ?? this.active();
@@ -650,6 +681,23 @@ class Guard {
       sameField(field, current?.keyboard)
     )
       return field;
+  }
+  // Screen coordinates belong to the view the model actually received.
+  // Never authorize another target from a local post-action image. Keep
+  // same-field typing together. Cua handles longer, named run_steps plans.
+  finishPlan(step, following) {
+    if (!mutates(step)) return false;
+    this.newPlan = true;
+    if (following?.action === "wait") return false;
+    if (step.action === "type" && ["type", "press"].includes(following?.action))
+      return false;
+    if (
+      step.action === "click" &&
+      following?.action === "type" &&
+      this.observation?.pinnedField
+    )
+      return false;
+    return true;
   }
   async after(step, more, fresh = false, target, following) {
     this.confirmedChange = false;

@@ -692,7 +692,9 @@ class Gemini {
         // Never let one spill into a new window or an unverified result.
         if (
           !skip &&
-          (input.some((s) => s.action === "visit") || this.needsScreen?.())
+          (input.some((s) => s.action === "visit") ||
+            this.needsScreen?.() ||
+            this.needsPlan?.())
         )
           needsObservation = true;
         results.push({
