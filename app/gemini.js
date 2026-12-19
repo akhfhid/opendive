@@ -11,7 +11,7 @@ const WebSocket = require("ws");
 const { setTimeout: delay } = require("node:timers/promises");
 const {
   validate,
-  shortcutFeedback,
+  planFeedback,
   modelSteps,
   local,
   trimSentence,
@@ -599,10 +599,10 @@ class Gemini {
       feedback;
     for (const [i, steps] of batches.entries()) {
       try {
-        batches[i] = modelSteps(steps);
+        batches[i] = modelSteps(steps, single);
       } catch (e) {
         if (e.code === "INVALID_DESTINATION") invalid = true;
-        else feedback = shortcutFeedback(e);
+        else feedback = planFeedback(e);
       }
     }
     if (invalid || feedback) {

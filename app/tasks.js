@@ -157,9 +157,16 @@ class Journal {
       "Replanning",
       "Duplicate skipped",
     ].includes(entries.at(-1)?.state);
-    const tail = plan.slice(entries.length - Number(refused));
+    // A discarded wait is not outstanding input. Never let it mask the
+    // model's next reply, displace a pending edit or suppress live audio.
+    const tail = plan
+      .slice(entries.length - Number(refused))
+      .filter((s) => s.action !== "wait");
     if (tail.length) {
       task.discarded = (task.discarded || 0) + tail.length;
+      task.remainingReason = refused
+        ? entries.at(-1).reason || entries.at(-1).state
+        : undefined;
       task.remaining = tail.map((s) =>
         s.action === "cua" ? toolName(s) : s.action,
       );
@@ -167,6 +174,7 @@ class Journal {
       // The next plan can have a different shape. Never try to match it by
       // coordinates or arguments. The goal stays available on every round.
       delete task.remaining;
+      delete task.remainingReason;
     }
   }
   usage(value) {

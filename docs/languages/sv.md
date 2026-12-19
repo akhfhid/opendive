@@ -90,7 +90,7 @@ Längre förfrågningar beror på modellen. För offline tal använd flerspråki
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.9.9](https://github.com/elreco/opendive/releases/tag/v1.9.9) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.9.10](https://github.com/elreco/opendive/releases/tag/v1.9.10) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Dessa skärmbilder visar exempel på macOS. Tillståndskontrollen varierar beroende på operativsystem. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

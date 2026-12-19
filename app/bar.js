@@ -226,6 +226,7 @@ function status(text, whisperHelp = false, streaming = false) {
   )
     foldBar(false);
   $("voiceNotice").hidden = true;
+  $("resultNotice").hidden = true;
   whisperAttempt++;
   $("whisperHelp").hidden = !whisperHelp;
   $("whisperCheck").disabled = false;
@@ -641,6 +642,11 @@ dive.on("ui", async (name, data) => {
     case "previewReply":
       $("sun").setAttribute("data-phase", "answer");
       status(data, false, true);
+      break;
+    case "resultNotice":
+      $("resultNotice").textContent = data;
+      $("resultNotice").hidden = false;
+      resizeBar();
       break;
     case "status":
       $("sun").setAttribute("data-phase", busy ? "thinking" : "");

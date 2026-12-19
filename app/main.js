@@ -1132,22 +1132,29 @@ function listeningTip() {
 const { uncertainResult, reminder, turnOutcome } = require("./turn-result");
 function finish(message, replyProvider, outcome) {
   const result = turnOutcome(journal.active, guard.resultPending, outcome);
-  const { uncertain, skipped, accepted } = result;
+  const { uncertain, accepted } = result;
+  let notice = uncertain;
   if (guard.awaitingScreen)
-    message = tr(
+    notice = tr(
       guard.focusClick
         ? "Click sent. Check the new window before continuing."
         : "Check the new window before continuing.",
     );
   else if (guard.unverifiedClick)
-    message = tr(
+    notice = tr(
       "No visible change near the click. Check the result before continuing.",
     );
   else if (guard.unverified)
-    message = tr("No visible change. Check the result before continuing.");
-  else if (uncertain) message = uncertain;
-  else if (skipped && outcome !== "Check result")
-    message = "Part of the plan was skipped. Check the result.";
+    notice = tr("No visible change. Check the result before continuing.");
+  // Keep the model's explanation or question visible. Execution evidence
+  // is a separate, trusted UI line outside the model's Markdown.
+  notice = [notice, workspace.planNotice(journal.active)]
+    .filter(Boolean)
+    .join(" ");
+  if (notice && !message) {
+    message = notice;
+    notice = "";
+  }
   // Only an explicit correction in the same live Whisper session may
   // consume this context. Never retain audio, target IDs or approvals.
   if (
@@ -1169,6 +1176,7 @@ function finish(message, replyProvider, outcome) {
   disarm();
   busy = false;
   status(message);
+  if (notice) ui("resultNotice", notice);
   if (accepted && replyProvider) readAnswer(message, replyProvider);
   ui("busy", false);
   if (!voice) {

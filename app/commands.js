@@ -265,11 +265,13 @@ const actions = [
   "wait",
 ];
 const number = { type: "number", minimum: 0, maximum: 1000 };
+// Keep the internal limit for existing workflows and defensive validation.
+// A model gets one visual decision per image. Named sequences use run_steps.
 const maxSteps = 8;
 const tool = {
   type: "function",
   name: "desktop",
-  description: `Perform 1–${maxSteps} ordered actions per call, including waits. End a desktop plan after clicking, dragging, scrolling, pressing a key, opening an app or waiting. Inspect the resulting screen first. For predictable multi-action work in a known window prefer run_steps when available. All positions and dimensions use 0 to 1000 on each axis. Specify both x and y for clicks and scrolling. Never rely on the user pointer. Inspect the new screen before the next batch.`,
+  description: `Send exactly one desktop step per call. Wait for the returned screen before choosing the next action. Continue the same request until the requested effect is visible or you need the user's help. For predictable multi-action work in a known window prefer run_steps when available. All positions and dimensions use 0 to 1000 on each axis. Specify both x and y for clicks and scrolling. Never rely on the user pointer. Inspect the new screen before the next batch.`,
   parameters: {
     type: "object",
     required: ["steps"],
@@ -277,7 +279,7 @@ const tool = {
       steps: {
         type: "array",
         minItems: 1,
-        maxItems: maxSteps,
+        maxItems: 1,
         items: {
           type: "object",
           required: ["action"],
@@ -396,9 +398,9 @@ function validate(steps) {
 }
 // Model adapters sometimes use open or launch for a web destination.
 // Keep the command validator for saved workflows and local aliases strict.
-function modelSteps(steps) {
+function modelSteps(steps, singleCommand = false) {
   if (!Array.isArray(steps) || steps.length > maxSteps) return validate(steps);
-  return validate(
+  const plan = validate(
     steps.map((step) => {
       if (
         !["open", "launch"].includes(step?.action) ||
@@ -413,15 +415,29 @@ function modelSteps(steps) {
       return step;
     }),
   );
+  // A constrained voice shortcut has its own exact one-action target.
+  // Some providers ignore maxItems. Fail before any side effect and return
+  // a tool result, so the existing provider loop can correct the proposal.
+  if (singleCommand) return plan.slice(0, 1);
+  // A trailing wait from a legacy client needs only the new observation
+  // already returned by this call. Never skip a wait before an action.
+  while (plan.length > 1 && plan.at(-1).action === "wait") plan.pop();
+  if (plan.length > 1)
+    throw Object.assign(Error("Expected one desktop step"), {
+      code: "MULTIPLE_DESKTOP_STEPS",
+    });
+  return plan;
 }
 // This failure happens during validation of the whole call, before dispatch.
 // Never feed the model raw exception text or the rejected key sequence.
-function shortcutFeedback(error) {
+function planFeedback(error) {
+  if (error.code === "MULTIPLE_DESKTOP_STEPS")
+    return "No actions ran in this call. Send exactly one desktop step now. Inspect its result before planning the next step. For a known window use run_steps with named controls when available. Do not replay earlier calls.";
   if (error.code !== "INVALID_SHORTCUT") throw error;
   return "No actions ran in this call. Invalid press shortcut. Use one key or modifiers joined with + (primary, ctrl, alt, shift, meta), then one letter, digit, F1-F12 or named key such as enter, tab, escape, space, left, right, up or down. Use separate steps for a sequence, type for literal text, or a visible control. Do not retry the same shortcut or replay previous calls.";
 }
 module.exports = {
-  shortcutFeedback,
+  planFeedback,
   modelSteps,
   chineseCommands,
   spoken,
