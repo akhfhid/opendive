@@ -258,3 +258,27 @@ The last JSON line reports the OS build, architecture, project version, pinned d
 - These runs do not measure interrupt latency or real-world model reliability. Do not compare the fixture timings to a voice assistant.
 
 Windows x64, build 10.0.26300, development tree based on 1.9.5 with Cua 0.77.1 pinned. First correct dispatch p50/p95 was 78/82 ms across 50 standard cases and 80/155 ms across six stress cases. All 56 passed with no false successes or duplicate effects.
+
+### Same workload on three platforms
+
+[Desktop CI run 50520611853](https://github.com/elreco/opendive/actions/runs/50520611853) used the commands above on x64, development version 1.9.5, driver pin 0.77.1. All 168 fixture attempts passed. No missing samples, false successes or duplicate effects. Each pair is p50 / p95 in milliseconds. With six stress samples, p95 is the slowest attempt.
+
+| Runner and OS build | Suite | Passed | First correct dispatch | Change to effect | Whole task |
+| --- | --- | ---: | ---: | ---: | ---: |
+| macOS 15 (Darwin 24.6.0) | Standard | 50/50 | 71 / 94 | 122 / 154 | 323 / 428 |
+| macOS 15 (Darwin 24.6.0) | Stress | 6/6 | 74 / 260 | 126 / 223 | 459 / 923 |
+| Windows 10.0.26100 | Standard | 50/50 | 62 / 77 | 117 / 127 | 312 / 322 |
+| Windows 10.0.26100 | Stress | 6/6 | 69 / 123 | 118 / 161 | 436 / 709 |
+| Ubuntu 22.04 (6.8.0-1077-azure) | Standard | 50/50 | 63 / 63 | 117 / 119 | 299 / 301 |
+| Ubuntu 22.04 (6.8.0-1077-azure) | Stress | 6/6 | 63 / 125 | 118 / 173 | 418 / 704 |
+
+### Native Cua comparison
+
+On Windows x64 build 10.0.26300, run `npm run driver`, then `node scripts/start.js scripts/check-native-batch.js --compare --force-renderer-accessibility --disable-gpu`. This uses a warm driver (0.77.1) and a prepared two-click plan in a private window with a delayed second effect. Each attempt starts after window setup and ends at the checked driver result. Independent renderer counters and the visible button label verify the outcome. Both routes made zero model calls.
+
+| Same plan | list_windows | run_steps | Samples in ms | Median | Verified once |
+| --- | ---: | ---: | --- | ---: | ---: |
+| One sequence | 1 | 1 | 410, 441, 425 | 425 | 3/3 |
+| Two separate calls | 2 | 2 | 475, 482, 478 | 478 | 3/3 |
+
+A sequence avoided one target check and one execution call in this small sample. It still checked the first result before the second click. Keep separate calls when the target changes or a decision depends on new information. A failed expectation stops the sequence, even if the click already took effect.

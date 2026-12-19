@@ -85,6 +85,43 @@ async function checkDraft(driver, win, target) {
   }
 }
 
+async function compare(driver, win, fixture, tools, target, binding, steps) {
+  // Alternate order. Exclude fixture loading and initial binding from timings.
+  for (const split of [false, true, true, false, false, true]) {
+    await win.loadURL("data:text/html," + encodeURIComponent(fixture));
+    win.showInactive();
+    await wait(320);
+    const calls = {};
+    const counted = Object.create(driver);
+    counted.call = (tool, ...args) => {
+      calls[tool] = (calls[tool] || 0) + 1;
+      return driver.call(tool, ...args);
+    };
+    const start = performance.now();
+    for (const group of split ? steps.map((step) => [step]) : [steps]) {
+      const [input] = actions(tools, "run_steps", { ...target, steps: group });
+      let verified = false;
+      await modelTool(
+        counted,
+        restricted(input, binding),
+        AbortSignal.timeout(15000),
+        () => confirmTarget(counted, binding, AbortSignal.timeout(3000)),
+        (ok, report) => {
+          verified = ok && report.checked;
+        },
+        false,
+      );
+      assert.equal(verified, true);
+    }
+    const elapsedMs = Math.round(performance.now() - start);
+    const result = await win.webContents.executeJavaScript(
+      "[window.first,window.second,document.querySelectorAll('button')[1].textContent]",
+    );
+    assert.deepEqual(result, [1, 1, "Complete"]);
+    console.log(JSON.stringify({ split, calls, elapsedMs, result }));
+  }
+}
+
 async function run() {
   assert.equal(process.platform, "win32");
   app.setAccessibilitySupportEnabled(true);
@@ -257,6 +294,16 @@ async function run() {
         partial ? "stopped at failed check" : "finished",
         counts,
       );
+      if (!foreground && !partial && process.argv.includes("--compare"))
+        await compare(
+          driver,
+          win,
+          fixture,
+          tools,
+          target,
+          binding,
+          JSON.parse(step.text).arguments.steps,
+        );
     }
   } finally {
     await driver.close();
