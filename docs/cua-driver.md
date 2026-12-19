@@ -58,7 +58,9 @@ If two tool requests overlap, OpenDive can tell the model which call it skipped 
 
 For regular Windows model input, OpenDive takes the foreground window handle and process ID alongside the frame. It rechecks both and the primary monitor before typing or pressing a shortcut. [Cua's exact window target](https://github.com/trycua/cua/blob/cua-driver-rs-v0.77.1/libs/cua-driver/rust/Skills/cua-driver/WORKFLOW.md) receives foreground delivery. A refusal never falls back to global typing. If the intended window is on another display, bring it to the primary display or select it in window mode. A window that spans monitors is associated with its largest visible portion. This check alone does not establish which field inside the window is focused.
 
-Across providers, a model must see a new view after a visual interaction before using new coordinates. OpenDive returns any unsent steps to the model as context. It can still type and press a key in sequence, or use a previously verified writable field. For longer predictable sequences use Cua's named controls and `run_steps` with its end observation. Local commands and saved workflows keep their separate behavior.
+The model can make many calls for one request. Each `desktop` call takes one step and returns a fresh view for the next decision. If a provider proposes multiple desktop inputs together, the model gets a correction before any of those inputs run. The new observation covers redundant trailing waits. For predictable sequences in one window, Cua's `run_steps` can still execute up to 64 steps and return its final observation. Local commands and saved workflows keep their separate behavior.
+
+If input is withheld, the bar shows the action name separately from the assistant's explanation or question. An unconfirmed reply is excluded from spoken playback and local conversation history. A discarded wait alone does not count as a missed edit.
 
 ## What happens when a click changes windows?
 

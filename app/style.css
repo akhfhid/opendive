@@ -332,6 +332,17 @@ svg {
   justify-content: space-between;
   padding: 10px 1px 14px;
 }
+#resultNotice {
+  flex: 1 0 100%;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  max-height: 5.6em;
+  overflow: auto;
+  margin-bottom: 6px;
+}
 #answer {
   flex: 1;
   min-width: 0;

@@ -15,7 +15,7 @@ const {
   tool,
   validate,
   modelSteps,
-  shortcutFeedback,
+  planFeedback,
   maxSteps,
   LocalCommands,
 } = require("./commands");
@@ -455,7 +455,7 @@ class Subscription {
             contentItems: [
               {
                 type: "inputText",
-                text: `No actions ran. Send at most ${maxSteps} actions including waits, then inspect the screen before continuing.`,
+                text: "No actions ran. Send exactly one desktop step, then inspect the screen before continuing.",
               },
             ],
           },
@@ -466,7 +466,7 @@ class Subscription {
       try {
         checked = modelSteps(steps);
       } catch (e) {
-        const text = shortcutFeedback(e);
+        const text = planFeedback(e);
         this.server.send({
           id,
           result: {

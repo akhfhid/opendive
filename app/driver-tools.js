@@ -1,6 +1,6 @@
 // Adapt the installed MCP catalog to providers' function declarations.
 // Cua owns the action schemas, selectors, preconditions and execution.
-const { tool, modelSteps, shortcutFeedback } = require("./commands");
+const { tool, modelSteps, planFeedback } = require("./commands");
 const tokenTools = [
   "click",
   "right_click",
@@ -265,7 +265,7 @@ function plan(tools, name, args) {
   try {
     return { steps: actions(tools, name, args) };
   } catch (e) {
-    return { feedback: shortcutFeedback(e) };
+    return { feedback: planFeedback(e) };
   }
 }
 module.exports = {

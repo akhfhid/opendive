@@ -128,3 +128,63 @@ test("progress extends the shared budget once per batch and only within the curr
   journal.start("custom");
   assert.equal(toolLimit(client), 20);
 });
+
+test("the desktop schema agrees with dispatch and keeps Cua sequences intact", () => {
+  const { tool, modelSteps } = require("../app/commands");
+  const { plan } = require("../app/driver-tools");
+  const steps = tool.parameters.properties.steps;
+  assert.equal(steps.minItems, 1);
+  assert.equal(steps.maxItems, 1);
+  const click = { action: "click", x: 300, y: 400 };
+  const type = { action: "type", text: "private" };
+  const wait = { action: "wait" };
+  assert.deepEqual(modelSteps([click, wait, wait]), [click]);
+  for (const proposal of [
+    [wait, click],
+    [click, type],
+    [type, click],
+  ]) {
+    const { steps, feedback } = plan([tool], "desktop", { steps: proposal });
+    assert.equal(steps, undefined);
+    assert.match(feedback, /No actions ran.*exactly one desktop step/);
+    assert.doesNotMatch(feedback, /private/);
+  }
+  const native = {
+    pid: 100,
+    window_id: 42,
+    steps: [
+      { tool: "click", args: { name: "Edit" } },
+      { tool: "type_text", args: { text: "Hello" } },
+    ],
+  };
+  const result = plan([{ name: "run_steps" }], "run_steps", native);
+  assert.deepEqual(JSON.parse(result.steps[0].text).arguments, native);
+});
+
+test("a discarded wait cannot silence an answer or erase a blocked edit", () => {
+  const { Journal } = require("../app/tasks");
+  const journal = new Journal();
+  const task = journal.start("gemini");
+  const visit = { action: "visit", text: "https://example.org/" };
+  const wait = { action: "wait" };
+  journal.step(visit).state = "Unconfirmed";
+  journal.checkpoint(task, 0, [visit, wait]);
+  assert.equal(task.remaining, undefined);
+  assert.equal(workspace.planNotice(task), "");
+  assert.equal(turnOutcome(task, false).accepted, true);
+  const type = { action: "type", text: "private" };
+  Object.assign(journal.step(type), {
+    state: "Replanning",
+    reason: "Focused field changed",
+  });
+  journal.checkpoint(task, 1, [type, wait]);
+  journal.step(wait).state = "Waited";
+  journal.checkpoint(task, 2, [wait, wait]);
+  assert.equal(turnOutcome(task, false).accepted, false);
+  assert.match(workspace.planNotice(task), /Focused field changed.*type/);
+  assert.doesNotMatch(workspace.planNotice(task), /private|wait|example.org/);
+  journal.step(type).state = "Sent";
+  journal.checkpoint(task, 3, [type]);
+  assert.equal(workspace.planNotice(task), "");
+  assert.equal(task.remainingReason, undefined);
+});

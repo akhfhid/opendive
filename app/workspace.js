@@ -151,11 +151,23 @@ function nextStep(steps, remaining, nativeDesktop = false) {
         : "Check the outcome before continuing. A sent action is not proof of success.")
   );
 }
+function planNotice(task) {
+  if (!task?.remaining?.length) return "";
+  const names = task.remaining
+    .map((name) => name.replaceAll("_", " "))
+    .join(", ");
+  const why = ["Skipped", "Replanning"].includes(task.remainingReason)
+    ? ""
+    : task.remainingReason;
+  return [why, "Not executed in that plan · " + names]
+    .filter(Boolean)
+    .join(" · ");
+}
 function diagnostic(task) {
   if (task.status === "Stopped · Action limit")
     return "The tool budget was exhausted. Check the last effect before requesting any remaining work.";
   if (task.remaining?.length && task.status === "Check result")
-    return "Part of the previous plan was skipped. Check the current screen before continuing.";
+    return planNotice(task);
   const last = task.steps.at(-1);
   if (
     last?.state === "Unconfirmed" ||
@@ -180,6 +192,7 @@ function diagnostic(task) {
   );
 }
 module.exports = {
+  planNotice,
   summary,
   choices,
   restricted,

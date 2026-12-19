@@ -4,7 +4,7 @@ const { conversation, remember } = require("./conversation");
 const {
   LocalCommands,
   validate,
-  shortcutFeedback,
+  planFeedback,
   modelSteps,
   tool,
 } = require("./commands");
@@ -298,8 +298,8 @@ class LocalVision {
         } catch (e) {
           // Small local models often misname an app or a key. Nothing ran yet,
           // so say why once and let the model correct the batch.
-          if (e.code === "INVALID_SHORTCUT") {
-            retry = shortcutFeedback(e);
+          if (["INVALID_SHORTCUT", "MULTIPLE_DESKTOP_STEPS"].includes(e.code)) {
+            retry = planFeedback(e);
             continue;
           }
           if (rejected) throw e;

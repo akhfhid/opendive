@@ -177,7 +177,7 @@ test("ChatGPT shows a changed screen again on the first unchanged wait only", as
     [3, [wait, wait], red],
     [4, [wait], null],
     [5, [wait], blue],
-    [6, [wait, ...tool.params.arguments.steps], null],
+    [6, tool.params.arguments.steps, null],
     [7, [wait], null],
   ]) {
     await bot.receive(desktopCall(id, ...steps));
@@ -467,18 +467,26 @@ test("ChatGPT can correct an oversized batch once before any actions run", async
   const { id, result } = bot.server.messages.at(-1);
   assert.equal(id, oversized.id);
   assert.equal(result.success, false);
-  assert.match(
-    result.contentItems[0].text,
-    /at most 8 actions including waits/,
-  );
+  assert.match(result.contentItems[0].text, /exactly one desktop step/);
   await bot.receive({
     ...tool,
     id: 2,
     params: { ...tool.params, arguments: { steps: moves } },
   });
-  assert.deepEqual(events, ["frame", moves, "frame"]);
-  await assert.rejects(bot.receive({ ...oversized, id: 3 }), /Expected 1–8/);
-  assert.deepEqual(events, ["frame", moves, "frame"]);
+  assert.deepEqual(events, ["frame"]);
+  assert.match(
+    bot.server.messages.at(-1).result.contentItems[0].text,
+    /No actions ran.*exactly one desktop step/,
+  );
+  const next = moves.slice(0, 1);
+  await bot.receive({
+    ...tool,
+    id: 3,
+    params: { ...tool.params, arguments: { steps: next } },
+  });
+  assert.deepEqual(events, ["frame", next, "frame"]);
+  await assert.rejects(bot.receive({ ...oversized, id: 4 }), /Expected 1–8/);
+  assert.deepEqual(events, ["frame", next, "frame"]);
 });
 test("local speech segmentation rejects short noises and sends a WAV after pause", () => {
   const clips = [];
