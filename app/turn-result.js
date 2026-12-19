@@ -23,7 +23,8 @@ function reminder(goal) {
 // into a successful one. No raw target data is retained in the journal.
 function uncertainResult(task) {
   const last = task?.steps?.findLast(
-    (s) => s.action === "verify_state" || s.sequence,
+    (s) =>
+      s.action === "verify_state" || s.action === "run_steps" || s.sequence,
   );
   if (!last) return;
   if (last.action === "verify_state") {
@@ -31,6 +32,8 @@ function uncertainResult(task) {
       return "The requested check did not confirm the result. Inspect the window before repeating any action.";
     return;
   }
+  if (!last.sequence || last.state === "Dispatching")
+    return "No final step report. Check the app before repeating any action.";
   if (
     last.state === "Unconfirmed" ||
     (last.sequence.limited && !last.sequence.checked)
@@ -44,4 +47,23 @@ function uncertainResult(task) {
     );
   }
 }
-module.exports = { unconfirmed, skipped, reminder, uncertainResult };
+// Transport completion can be a question, a refusal, or a partial answer.
+// Even a verified predicate only establishes that individual step. Never
+// classify free-form prose by language or punctuation.
+function turnOutcome(task, pending, outcome) {
+  const uncertain = uncertainResult(task);
+  const skipped = Boolean(task?.remaining?.length);
+  const accepted =
+    !pending && !skipped && !uncertain && outcome !== "Check result";
+  const status = !accepted
+    ? "Check result"
+    : outcome || (task?.provider === "local" ? "Finished" : "Reply received");
+  return { accepted, status, uncertain, skipped };
+}
+module.exports = {
+  unconfirmed,
+  skipped,
+  reminder,
+  uncertainResult,
+  turnOutcome,
+};

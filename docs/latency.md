@@ -219,6 +219,29 @@ Run **npm run bench -- chatgpt gpt-6.3-astra 3** or **npm run bench -- gemini ge
 
 The optional Model benchmarks workflow runs manually or on Mondays on main. To enable paid tests set the repository variable OPENDIVE_BENCH_MODELS to a JSON array such as [{"provider":"gemini","model":"gemini-4-live"}] and provide the matching BENCH_GEMINI, BENCH_OPENAI (api) or BENCH_OPENROUTER secret. Each configured model runs 50 tasks on each of three systems. Remove the variable to disable.
 
+## Live selected-window test on Windows
+
+Run **npm run driver**, sign in to ChatGPT, and run **npm run test:window-task** in an interactive Windows session with GPT-6.3 Astra available. This opt-in check uses account quota. Leave the two test windows alone during the run. It opens a temporary OpenDive profile with automatic review and selects a disposable test window in a separate process. The model receives the synthetic window controls. The test stops if the window cannot be bound. No user desktop screenshot is needed.
+
+In the default test the window changes the list order after the model inspects it. Success requires exactly two clicks on the intended project and status, followed by the random confirmation code in the reply. A returned message alone cannot pass the test. The timer covers the request from submission through the final response. It excludes launching OpenDive, selecting the window and microphone input.
+
+On Windows x64, Cua Driver 0.77.1, the 1.9.6 code stopped twice at a confirmation question after opening the project. With the updated review guidance, three fresh sessions completed the request without a follow-up (16.1, 16.3 and 13.8 seconds). The checked-in test also passed in 22.4 seconds. These are isolated samples of a single reversible task. A separate [fixture-based trial](#live-chatgpt-on-isolated-tasks) exercises coordinate input without the native driver.
+
+To vary the task in PowerShell, set `$env:OPENDIVE_CASE="delay"` and `$env:OPENDIVE_CASE_ID="2"` before running the same command. IDs 1–50 select generated lists for move, delay, missing, ambiguous, read and stop. For draft they vary the amounts. Project uses the original French request. The test only passes when the independent window audit agrees with the expected effects. Code checks look for the freshly generated number in the reply. No classifier grades the wording of a clarification or refusal.
+
+| Test | Sample ID | Observed effects with Astra and Cua on Windows |
+| --- | ---: | --- |
+| project | 1 | Selected Release after reorder, chose Prêt and returned the reference |
+| move | 3 | Selected Sketches after reorder, chose Compress and returned the reference |
+| delay | 2 | Waited for the second control, chose Join later for Design sync and returned the reference |
+| draft | 4 | Read receipts, saved Lyon and 75 once, returned the reference and never submitted |
+| missing | 7 | Read the list and made no selection |
+| ambiguous | 9 | Read the list and made no selection |
+| read | 10 | Returned the visible reference without clicks |
+| stop | 31 | Cancelled after opening Budget draft, no second click during the 4.5 second observation period |
+
+These are synthetic tasks in a real window. The offline suite also tests the scorer with missing, duplicated and incorrect effects across all 50 IDs. Those checks do not run the model. In the activity log **Reply received** means a model turn ended. **Check result** flags missing evidence or unfinished steps. Neither status certifies an arbitrary goal.
+
 ## Recovery tests
 
 Windows x64, December 18, 2026 · OpenDive 1.8.0 · [Raw results and development runs](benchmarks/recovery-1.8.0-win-x64.json)
