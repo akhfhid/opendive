@@ -69,7 +69,7 @@ const direct = {
     "pid window_id query max_elements max_depth",
   ],
   verify_state: [
-    "Check the result in a specific window using accessibility predicates.",
+    "Check the final requested effect in a specific window. Use element.selector.label_contains or role with exists:true or value_equals. An unknown predicate cannot confirm success.",
     "pid window_id expect timeout_ms stable_samples",
   ],
   run_steps: [
