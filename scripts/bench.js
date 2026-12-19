@@ -7,6 +7,7 @@ const { Journal } = require("../app/tasks");
 const { hints } = require("../app/controls/map");
 const { nextStep } = require("../app/workspace");
 const { reminder } = require("../app/turn-result");
+const { score, summarize } = require("./bench-results");
 const { cases, challenges } = require("./bench-tasks");
 const { createAgent } = require("../app/agent");
 const { readKey, defaults } = require("../app/providers");
@@ -28,7 +29,10 @@ function install({ app, names, controls, code, stages, delayed }) {
   const panel = document.querySelector("main"),
     heading = document.querySelector("h1");
   window.chosen = [];
+  window.changes = [];
+  let changed;
   function advance(name) {
+    window.changes.push(Math.round(performance.now() - changed));
     window.chosen.push(name);
     if (!stages) {
       if (window.chosen.length === 1) show(app + " · " + name, controls);
@@ -44,6 +48,7 @@ function install({ app, names, controls, code, stages, delayed }) {
   }
   clearTimeout(window.loading);
   function show(title, buttons) {
+    changed = performance.now();
     heading.textContent = title;
     panel.replaceChildren();
     if (
@@ -69,8 +74,7 @@ function install({ app, names, controls, code, stages, delayed }) {
   show(app, stages ? stages[0].slice(1) : names);
 }
 async function run(win, t, provider, model, key) {
-  const started = performance.now(),
-    code = String(randomInt(10000, 100000)),
+  const code = String(randomInt(10000, 100000)),
     web = win.webContents;
   await web.executeJavaScript(
     "(" + install.toString() + ")(" + JSON.stringify({ ...t, code }) + ")",
@@ -109,6 +113,8 @@ async function run(win, t, provider, model, key) {
     closed = false,
     frames = 0;
   const timer = setTimeout(() => result.resolve("timeout"), 60000);
+  const started = performance.now();
+  let firstCorrectMs;
   const elapsed = () => Math.round(performance.now() - started);
   const chosen = () => web.executeJavaScript("window.chosen");
   const frame = async () => {
@@ -155,12 +161,15 @@ async function run(win, t, provider, model, key) {
           s.text === expected[index] &&
           ++count <= 8
         ) {
+          const dispatched = elapsed();
+          firstMs ??= dispatched;
           await web.insertText(expected[index]);
           await wait(55);
           if ((await chosen())[index] !== expected[index]) {
             result.resolve("wrong-field");
             throw Error("No field");
           }
+          firstCorrectMs ??= dispatched;
           journal.step(s).state = "Sent";
           return "Field updated. Check the new screen.";
         }
@@ -173,7 +182,8 @@ async function run(win, t, provider, model, key) {
           result.resolve("unsupported-action");
           throw Error("Only clicks");
         }
-        firstMs ??= elapsed();
+        const dispatched = elapsed();
+        firstMs ??= dispatched;
         const pos = {
           x: Math.round(s.x * 0.9),
           y: Math.round(s.y * 0.6),
@@ -203,6 +213,7 @@ async function run(win, t, provider, model, key) {
           journal.step(s).state = "Unconfirmed";
           return "No visible effect. Inspect the next screen. Do not repeat this input.";
         }
+        if (actions.length > index) firstCorrectMs ??= dispatched;
         journal.step(s).state = "Sent";
         if (t.stages) break;
       }
@@ -270,26 +281,25 @@ async function run(win, t, provider, model, key) {
       );
       client.ask(t.request).catch(() => result.resolve("provider-error"));
     }
-    let outcome = await result.promise;
-    if (
-      outcome === "passed" &&
-      JSON.stringify(await chosen()) !== JSON.stringify(expected)
-    )
-      outcome = "incomplete";
-    if (outcome === "wrong-result" && (await chosen()).length < expected.length)
-      outcome = "incomplete";
+    const outcome = await result.promise;
+    const elapsedMs = elapsed();
+    closed = true;
+    const [observed, changes, heading] = await web.executeJavaScript(
+      "[window.chosen,window.changes,document.querySelector('h1').textContent]",
+    );
     return {
       id: t.id,
-      outcome,
+      ...score(expected, observed, heading === "Confirmation " + code, outcome),
       frames,
       firstMs,
-      elapsedMs: elapsed(),
+      firstCorrectMs,
+      elapsedMs,
+      changes: expected.map((x, i) => (observed[i] === x ? changes[i] : null)),
       missed,
       replans: Number(moved),
       selectedModel,
       labels,
-      completed: (await chosen()).filter((value, i) => value === expected[i])
-        .length,
+      completed: observed.filter((value, i) => value === expected[i]).length,
       required: expected.length,
       actions: task.steps.map((s) => s.action),
     };
@@ -330,14 +340,11 @@ async function benchmark(
       console.log(JSON.stringify(row));
       rows.push(row);
     }
-    const passed = rows.filter((r) => r.outcome === "passed").length;
     const summary = {
-      os: process.platform,
-      arch: process.arch,
+      ...summarize(rows),
       provider: provider || "fixture-only",
-      model,
-      passed,
-      total: rows.length,
+      model: model || null,
+      suite: stress ? "stress" : "standard",
     };
     console.log(JSON.stringify(summary));
     return summary;

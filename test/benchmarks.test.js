@@ -155,3 +155,33 @@ test("performance charts compare matching IDs and include failed attempts in med
   short.rows[0].id = 1;
   assert.throws(() => compare(runs), /Duplicate task/);
 });
+
+test("fixture scoring rejects false success and records missing and duplicate effects", () => {
+  const { score, summarize } = require("../scripts/bench-results");
+  const expected = ["Edit", "Save"];
+  const rows = [["Edit"], ["Edit", "Save", "Save"], expected].map(
+    (actions, i) => ({
+      id: i + 1,
+      ...score(expected, actions, i !== 0, "passed"),
+      firstCorrectMs: i ? i * 50 : null,
+      changes: [],
+      elapsedMs: i * 100,
+    }),
+  );
+  const report = summarize(rows);
+  assert.equal(report.passed, 1);
+  assert.equal(report.falseSuccesses, 2);
+  assert.equal(report.duplicateEffects, 1);
+  assert.deepEqual(report.firstCorrectMs, {
+    n: 2,
+    missing: 1,
+    p50: 50,
+    p95: 100,
+  });
+  assert.equal(report.failures.length, 2);
+  assert.equal(
+    score(expected, expected, false, "passed").outcome,
+    "incomplete",
+  );
+  assert.equal(score(expected, expected, true, "timeout").outcome, "timeout");
+});

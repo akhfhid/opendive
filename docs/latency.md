@@ -245,3 +245,16 @@ Run **npm run bench:stress** for the six offline fixtures. Run **npm run bench:s
 A Windows x64 microbenchmark with Node 22.16 compared the 1.7.1 and 1.8.0 modules on the same machine. Each version ran 15 alternating blocks of 10,000 iterations per case. The first three blocks warmed up the code. The median time per iteration covers creating a journal entry, running the post-action guard with immediate simulated reads, recording the result and preparing the next execution summary. The changed-frame click went from 1.32 to 1.47 microseconds and the immediately confirmed checkbox from 1.15 to 1.35 microseconds. Neither requested a timer. The local speech onset check for a silent 20 ms block went from 0.54 to 0.62 microseconds.
 
 These measurements exclude native input, actual screen capture, network latency and model generation. A binary control that still reports its old state can trigger one extra read after 120 ms. A connection failure before sending a model request can incur a 250 ms backoff before one retry.
+
+## Reproduce the 1.x reliability baseline
+
+Run `npm ci`, then `npm run bench` and `npm run bench:stress` in a graphical session (prefix each benchmark with `xvfb-run -a` on headless Linux). The desktop CI matrix runs the same commands. No account is needed. Passing a provider on the command line opts into model calls and possible charges. Use an isolated test profile.
+
+The last JSON line reports the OS build, architecture, project version, pinned driver, model, number of attempts, failures, duplicate effects and false successes. The default fixture-only path uses Electron events in a sandbox and **does not run Cua or a model**. It includes a 55 ms wait per capture. Zero warm-ups. Missing timings are counted separately. p50 and p95 use nearest rank.
+
+- `firstInputMs` measures from fixture setup completion to the first submitted input. `firstCorrectMs` counts only input later matched to a correct state transition.
+- `changeToEffectMs` measures from the renderer updating its controls to the corresponding event handler. It excludes any preceding loading state and is not a physical display measurement.
+- `elapsedMs` includes the full attempt. Success requires both the exact effect sequence and a visible confirmation code. A claimed pass without both counts as a false success. Additional occurrences of an expected effect count as duplicates. Run `node --test test/benchmarks.test.js` for two intentionally false successes (an edit without saving and a repeated save).
+- These runs do not measure interrupt latency or real-world model reliability. Do not compare the fixture timings to a voice assistant.
+
+Windows x64, build 10.0.26300, development tree based on 1.9.5 with Cua 0.77.1 pinned. First correct dispatch p50/p95 was 78/82 ms across 50 standard cases and 80/155 ms across six stress cases. All 56 passed with no false successes or duplicate effects.
