@@ -1128,11 +1128,10 @@ function listeningTip() {
     ? tr("OpenDive · Sharing screen and microphone")
     : tr("OpenDive · Listening");
 }
-const { uncertainResult, reminder } = require("./turn-result");
+const { uncertainResult, reminder, turnOutcome } = require("./turn-result");
 function finish(message, replyProvider, outcome) {
-  const skipped = journal.active?.remaining?.length;
-  const uncertain = uncertainResult(journal.active);
-  const verified = !guard.resultPending && !skipped && !uncertain;
+  const result = turnOutcome(journal.active, guard.resultPending, outcome);
+  const { uncertain, skipped, accepted } = result;
   if (guard.awaitingScreen)
     message = tr(
       guard.focusClick
@@ -1162,14 +1161,14 @@ function finish(message, replyProvider, outcome) {
     followUpTimer = setTimeout(clearFollowUp, 30000);
     followUpTimer.unref();
   }
-  endTask(verified ? outcome || "Finished" : "Check result");
+  endTask(result.status);
   guard.reset(numbers.active);
   visibility?.restore();
   tray?.setToolTip(voice ? listeningTip() : "OpenDive");
   disarm();
   busy = false;
   status(message);
-  if (verified && replyProvider) readAnswer(message, replyProvider);
+  if (accepted && replyProvider) readAnswer(message, replyProvider);
   ui("busy", false);
   if (!voice) {
     if (!numbers.active) globalShortcut.unregister("Escape");
@@ -1181,7 +1180,7 @@ function finish(message, replyProvider, outcome) {
       live = null;
     }, 90000);
   }
-  return verified && outcome !== "Check result";
+  return accepted;
 }
 // Only monitor physical input while a model is deciding what to do.
 const cursor = () =>
@@ -2119,7 +2118,9 @@ function connect() {
           }
         : undefined,
     preferences: [
-      bound ? workspace.instructions(bound) : guideFor(config.reviewMode),
+      bound
+        ? workspace.instructions(bound, config.reviewMode)
+        : guideFor(config.reviewMode),
       languageInstructions(config.language),
       config.preferences,
       config.memories?.[mode] &&
@@ -2149,7 +2150,7 @@ function connect() {
     observe: async (frame, share = true) => {
       const token = epoch;
       const hint = bound
-        ? workspace.instructions(bound)
+        ? workspace.instructions(bound, config.reviewMode)
         : await guard.observe(frame, share && config.shareControls === true);
       if (token !== epoch) return "";
       const recent =
