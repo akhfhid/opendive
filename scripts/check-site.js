@@ -209,16 +209,18 @@ assert.equal(play?.nodeName, "button", "Demo play control must be a button");
 assert.equal(attr(play, "type"), "button");
 const tabindex = attr(play, "tabindex");
 assert(
-  !attr(play, "disabled") &&
-    attr(play, "aria-hidden") !== "true" &&
-    !(tabindex && Number(tabindex) < 0),
+  attr(play, "disabled") === undefined &&
+    attr(play, "hidden") === undefined &&
+    attr(play, "inert") === undefined &&
+    attr(play, "aria-hidden")?.trim().toLowerCase() !== "true" &&
+    !(tabindex && Number.parseInt(tabindex, 10) < 0),
   "Demo play control must stay focusable",
 );
 const labels = players.match(/const labels = \{([\s\S]*?)\};/)?.[1];
 assert(labels, "Demo player labels are missing");
 const playNames = {
   en: /button\(play, "Play"/.test(players) && "Play",
-  fr: labels.match(/Play:\s*"([^"]+)"/)?.[1],
+  fr: labels.match(/Play:\s*"([^"]+)"/)?.[1]?.trim(),
 };
 assert(
   /setAttribute\(\s*"aria-label",\s*name\s*\)/.test(players) &&
