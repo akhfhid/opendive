@@ -51,8 +51,8 @@ const home = original("")
 const data = JSON.parse(
   home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
 )["@graph"];
-const [product, music] = data;
-const movies = { orders: product.video, mix: music };
+const [product, music, funnel] = data;
+const movies = { orders: product.video, mix: music, funnel };
 const videoHTML = (key, rel) =>
   [...home.matchAll(/<video\b[\s\S]*?<\/video>/g)]
     .find(([v]) => v.includes("demo/" + key + ".mp4"))[0]
@@ -348,9 +348,11 @@ for (const key of Object.keys(movies)) {
     .replace(
       /aria-label="[^"]+"/,
       'aria-label="' +
-        (key === "mix"
-          ? "Démo illustrée : contrôler la musique"
-          : "Démo illustrée : préparer une note de frais") +
+        (key === "funnel"
+          ? "D’un export Google Sheets à Excalidraw par la voix"
+          : key === "mix"
+            ? "Démo illustrée : contrôler la musique"
+            : "Démo illustrée : préparer une note de frais") +
         '"',
     )
     .replace("Watch the MP4", "Voir la vidéo");
@@ -488,9 +490,11 @@ for (const [id, movie] of Object.entries(movies)) {
     transcript: segments.map((c) => c.line).join(" "),
   };
   const notes =
-    id === "orders"
-      ? "This example uses fictional purchases and simulated windows. A task spanning a browser, a spreadsheet and email requires a model that can interpret your screen. Check delivery status, currency, totals and recipient before approving any action."
-      : "This example uses a simulated player with Space for play or pause and Right for the next track. Check the shortcuts in your own player and focus it before trying the commands. You can type the same instructions without connecting a model.";
+    id === "funnel"
+      ? 'This is an edited replay. We used a synthetic user voice and a rendered view of the sample sheet. We passed the GPT-Live transcript to OpenDive with instructions for a local test form. ChatGPT and Cua filled in the Mermaid source and checked the save confirmation. We rendered it separately with Excalidraw. <a href="../activation.excalidraw" download>Download the editable diagram</a> and open it in Excalidraw. <a href="../../guides/voice/">GPT-Live setup</a> requires separate API billing.'
+      : id === "orders"
+        ? "This example uses fictional purchases and simulated windows. A task spanning a browser, a spreadsheet and email requires a model that can interpret your screen. Check delivery status, currency, totals and recipient before approving any action."
+        : "This example uses a simulated player with Space for play or pause and Right for the next track. Check the shortcuts in your own player and focus it before trying the commands. You can type the same instructions without connecting a model.";
   const other = id === "orders" ? "mix" : "orders";
   render(
     slug,
