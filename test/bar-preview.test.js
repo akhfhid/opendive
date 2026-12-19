@@ -33,7 +33,12 @@ function loadBar(options = {}) {
       contains(node) {
         return node === this;
       },
-      setAttribute() {},
+      setAttribute(name, value) {
+        this[name] = value;
+      },
+      removeAttribute(name) {
+        delete this[name];
+      },
       addEventListener() {},
       focus() {},
       ...extra,
@@ -123,6 +128,7 @@ function loadBar(options = {}) {
         getDisplayMedia: options.getDisplayMedia || (async () => stream),
       },
     },
+    modelMode: require("../app/model-mode").modelMode,
     ReplyAudio: require("../app/speaker"),
     AudioContext,
     AudioWorkletNode,
@@ -192,9 +198,16 @@ test("the bar distinguishes live sharing from snapshots while speaking and stops
       elements.get("sharingMode").textContent,
       ["chatgpt", "api"].includes(provider) ? /Snapshots/ : /Live screen/,
     );
+    const description = elements.get("go")["aria-description"];
+    assert.match(
+      description,
+      provider === "chatgpt" ? /Audio clips/ : /Streaming microphone/,
+    );
+    assert.equal(description, elements.get("sharing").title);
     escape();
     assert.equal(sent.at(-1)[0], "stop");
     await ui("reset");
+    assert.equal(elements.get("go")["aria-description"], undefined);
     assert.equal(elements.get("sharing").hidden, true);
   }
 });
