@@ -540,3 +540,40 @@ test("only definite MCP failures before input are recoverable and do not echo pr
   };
   await assert.rejects(c.request("get_window_state"), /transport closed/);
 });
+
+test("an interrupted sequence can end only its own direct driver session", async (t) => {
+  const { Cua } = require("../app/cua");
+  const {
+    StdioClientTransport,
+  } = require("@modelcontextprotocol/sdk/client/stdio.js");
+  const killed = [];
+  t.mock.method(process, "kill", (pid) => killed.push(pid));
+  for (const kind of ["replacement", "embedded", "closed", "read", "direct"]) {
+    const driver = new Cua(".");
+    const abort = new AbortController();
+    const tool = kind === "read" ? "get_window_state" : "run_steps";
+    driver.tools = new Map([[tool, { inputSchema: {} }]]);
+    const transport = Object.create(StdioClientTransport.prototype, {
+      pid: { value: kind === "closed" ? null : 3210 },
+    });
+    if (kind === "embedded") driver.host = {};
+    const replacement = {};
+    const client = (driver.client = {
+      transport,
+      async callTool() {
+        if (kind === "replacement") driver.client = replacement;
+        abort.abort();
+        throw abort.signal.reason;
+      },
+    });
+    let closed;
+    driver.close = () => {
+      closed = driver.client;
+    };
+    await assert.rejects(driver.request(tool, {}, abort.signal), {
+      name: "AbortError",
+    });
+    assert.equal(closed, kind === "replacement" ? undefined : client);
+    assert.deepEqual(killed, kind === "direct" ? [3210] : []);
+  }
+});

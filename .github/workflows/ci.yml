@@ -90,3 +90,6 @@ jobs:
       - name: Verify native sequences and partial failure on hosted Windows
         if: runner.os == 'Windows'
         run: node scripts/start.js scripts/check-native-batch.js --force-renderer-accessibility --disable-gpu
+      - name: Verify native Stop prevents delayed input on hosted Windows
+        if: runner.os == 'Windows'
+        run: node scripts/start.js scripts/check-native-batch.js --interrupt --force-renderer-accessibility --disable-gpu
