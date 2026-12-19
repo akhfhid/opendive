@@ -59,6 +59,12 @@ A reviewed `run_steps` call can send up to 64 actions to one named target or win
 
 The website action accepts HTTPS homepages. It rejects credentials, explicit ports, paths, query strings and fragments. Model-inferred destinations require approval unless you explicitly select **Never ask**. Check the destination before allowing it. The browser can still follow redirects and use existing signed-in sessions. Cua Driver handles the Windows URL request. The system HTTPS handler opens links on macOS and Linux.
 
+### Browser access
+
+[Automatic connection](docs/cua-driver.md#work-in-a-browser) is off by default. Enabling it authorizes Cua to enable remote debugging and approve a recognized browser connection prompt during web tasks. The debugging interface can expose the whole signed-in profile, including cookies and storage, to local processes. Use it only on a trusted machine. Closing the session can leave the browser setting enabled. Disable it in the browser's Inspect → Remote debugging page. Changing providers resets the OpenDive permission.
+
+Window and tab titles, URLs, page text and field values may reach the chosen model. Connected browser navigation also supports HTTPS paths and queries. Page content may be misleading. **Never ask** skips built-in action review, including browser edits. File tools still require local selection. External MCP clients and Apps & tools do not inherit this session.
+
 On Windows, the command bar is excluded from supported screen captures by default. In **Settings → Preferences**, you can show it in the taskbar and Alt + Tab independently. Enabling **Allow screenshots of the bar** can expose prompts, replies and settings in recordings, remote support and screen sharing. Turn it off again before working with private content. Approval panels keep their own capture protection.
 
 The optional [MCP launcher](docs/mcp.md) starts a separate stdio session. Only use it with a trusted client. Each approved observation sends a full primary screen image and, when available, the current app name to that client. It may send them to a remote model. Each click, scroll, text entry or launch requires approval, even under **Never ask**. Review the intended destination before accepting. A Stop cannot undo a dispatched action.

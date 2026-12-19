@@ -239,6 +239,8 @@ class Cua {
     this.available = fs.existsSync(this.exe);
   }
   async connect() {
+    if (this.retired)
+      throw Error("Browser disconnected. Reconnect in Preferences.");
     if (!this.available)
       throw Error(
         "Cua Driver missing. Run npm run driver or reinstall OpenDive.",
@@ -272,11 +274,18 @@ class Cua {
     // require the full catalog, as provided by the embedded macOS host.
     let config = {
       command: this.exe,
-      args: ["mcp", "--direct", "--legacy-mcp"],
+      args: [
+        "mcp",
+        "--direct",
+        "--legacy-mcp",
+        ...(this.browserMode === "existing"
+          ? ["--grant", "existing-profile"]
+          : []),
+      ],
       env,
     };
     // macOS overlays require the driver's AppKit service on the main thread.
-    if (process.platform === "darwin") {
+    if (process.platform === "darwin" && !this.browserMode) {
       const { EmbeddedCuaDriverHost } = await import(embeddedEntry());
       if (this.client !== client) throw Error("Session ended");
       const host = (this.host = new EmbeddedCuaDriverHost(
@@ -388,7 +397,15 @@ class Cua {
       const result = await client.callTool(
         { name, arguments: params },
         undefined,
-        { signal, timeout: name === "check_permissions" ? 90000 : 30000 },
+        {
+          signal,
+          timeout:
+            name === "browser_prepare"
+              ? 150000
+              : name === "check_permissions"
+                ? 90000
+                : 30000,
+        },
       );
       signal?.throwIfAborted();
       return raw ? result : unpack(result, name);
@@ -426,6 +443,20 @@ class Cua {
   async apps(signal) {
     return appsFrom(await this.call("list_apps", {}, signal));
   }
+  // Never upgrade the shared desktop runtime. A browser grant must not
+  // survive a transport loss or be reused by Studio or an external agent.
+  browserSession(mode) {
+    const child = new Cua(path.dirname(this.exe), this.themeFile, this.prefs);
+    child.browserMode = mode;
+    return child;
+  }
+  async disconnectBrowser() {
+    if (!this.browserMode) return;
+    this.retired = true;
+    if (this.client && this.tools)
+      await this.request("end_session", {}).catch(() => {});
+    await this.close();
+  }
   async launch(app, signal) {
     await this.connect();
     return this.request(
@@ -435,6 +466,7 @@ class Cua {
     );
   }
   close() {
+    if (this.browserMode) this.retired = true;
     const c = this.client;
     this.ready = this.discovery = null;
     this.client = null;

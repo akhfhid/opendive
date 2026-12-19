@@ -435,6 +435,37 @@
                 foreground fallback. Resets on quit.
               </p>
             </div>
+            <section id="browserOptions" hidden>
+              <label class="row" for="autoBrowser"
+                >Connect my browser automatically<input
+                  type="checkbox"
+                  id="autoBrowser"
+                  aria-describedby="browserHint"
+              /></label>
+              <p id="browserHint">
+                For web tasks, let Cua connect to signed-in Chrome, Edge, Brave
+                or Chromium and accept the browser’s debugging prompt. Page data
+                goes to your model. Use only on a trusted computer.
+              </p>
+              <p id="debugNotice" hidden>
+                Remote debugging exposes open pages, cookies and storage to
+                local processes. It can stay on after disconnecting. Turn it off
+                in the browser’s Inspect → Remote debugging page. Setup may
+                bring the browser forward.
+              </p>
+              <button type="button" id="temporaryBrowser">
+                Open temporary browser
+              </button>
+              <p id="temporaryHint">
+                Work in a separate signed-out tab without sharing desktop
+                images. Closing the session deletes its profile. Requires a
+                model with native tools.
+              </p>
+              <p id="linuxBrowserHint" hidden>
+                On Linux, trusted clicks and dialogs can bring the browser
+                forward.
+              </p>
+            </section>
             <label class="row" for="simulate"
               >Simulate actions<input id="simulate" type="checkbox"
             /></label>

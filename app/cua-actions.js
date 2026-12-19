@@ -1,6 +1,7 @@
 const { normalize, resolveApp, suggestApp } = require("./cua");
 const { beforeInput, observationTool } = require("./tasks");
 const { tokenTools, tokenFields, editGuidance } = require("./driver-tools");
+const web = require("./browser");
 const studioOnly = new Set([
   "run_script",
   "install_extension",
@@ -10,6 +11,8 @@ const studioOnly = new Set([
   "launch_app",
   "kill_app",
   "browser_set_input_files",
+  "browser_download",
+  "browser_prepare",
   "start_recording",
   "stop_recording",
   "start_session",
@@ -605,7 +608,17 @@ function batchOptions(args, tools, foreground) {
   args.delivery_mode = foreground ? "foreground" : "background";
   args.observe = { include_screenshot: false, max_elements: 80, since: null };
 }
-function browserOptions(name, args) {
+function browserOptions(name, args, browser) {
+  if (browser && Object.hasOwn(web.fields, name)) {
+    const allowed = [
+      ...web.fields[name],
+      "tab_id",
+      "target_id",
+      ...(name === "get_browser_state" ? ["pid", "window_id"] : []),
+    ];
+    if (Object.keys(args).some((k) => !allowed.includes(k)))
+      throw Error("Use only the declared browser arguments.");
+  }
   const hasId = (k) => typeof args[k] === "string" && !!args[k].trim();
   const tab = hasId("target_id") && hasId("tab_id");
   const bound = [args.pid, args.window_id].every(
@@ -619,6 +632,12 @@ function browserOptions(name, args) {
     )
       throw Error("Bind one browser window or read one exact tab.");
     args.include_screenshot = false;
+    if (tab) args.snapshot_format = "semantic_v2";
+    return;
+  }
+  if (web.files(name) || name === "browser_motion_policy") {
+    if (!browser || !tab || (web.files(name) && !hasId("ref")))
+      throw Error("Use a bound tab and a fresh control.");
     return;
   }
   if (
@@ -627,11 +646,35 @@ function browserOptions(name, args) {
       "browser_type",
       "browser_select",
       "browser_navigate",
+      "browser_pointer",
+      "browser_dialog",
     ].includes(name)
   )
     return;
   if (!tab) throw Error("Read the bound tab first.");
+  if (name === "browser_dialog") {
+    if (!browser) throw Error("Select a browser tab first.");
+    if (args.action !== "inspect" && !hasId("dialog_id"))
+      throw Error("Inspect the page dialog first.");
+    if (args.action !== "inspect")
+      args.delivery_mode = browser.foreground ? "foreground" : "background";
+    return;
+  }
   if (name === "browser_navigate") {
+    let url;
+    if (browser && typeof args.url === "string" && args.url.length <= 2048) {
+      try {
+        url = new URL(args.url);
+      } catch {}
+      if (
+        url?.protocol === "https:" &&
+        !url.username &&
+        !url.password &&
+        !url.port &&
+        require("./websites").website(url.origin)
+      )
+        return;
+    }
     if (
       typeof args.url !== "string" ||
       !args.url.startsWith("https://") ||
@@ -642,13 +685,15 @@ function browserOptions(name, args) {
   }
   if (!hasId("ref") || "x" in args || "y" in args)
     throw Error("Read a fresh browser element ref first.");
-  if (name === "browser_click") {
+  if (name === "browser_click" || name === "browser_pointer") {
+    if (args.action === "drag" && !hasId("destination_ref"))
+      throw Error("Use a fresh destination_ref.");
     if (
       (args.delivery_mode && args.delivery_mode !== "background") ||
       (args.input_route && args.input_route !== "trusted")
     )
       throw Error("Use trusted background browser input.");
-    args.delivery_mode = "background";
+    args.delivery_mode = browser?.foreground ? "foreground" : "background";
     args.input_route = "trusted";
   }
 }
@@ -673,10 +718,12 @@ async function modelTool(
   onBatch,
   foreground = false,
   onVerification,
+  browser,
 ) {
   const q = parseTool(step.text);
   const tools = await cua.connect();
-  const available = (n) => tools.has(n) && !studioOnly.has(n);
+  const available = (n) =>
+    tools.has(n) && (!studioOnly.has(n) || (browser?.choose && web.files(n)));
   if (q.tool === "tools")
     return JSON.stringify([...tools.keys()].filter(available));
   if (q.tool === "describe" && available(q.name))
@@ -709,7 +756,7 @@ async function modelTool(
   ) {
     args.delivery_mode = "foreground";
   }
-  browserOptions(q.tool, args);
+  browserOptions(q.tool, args, browser);
   if (["verify_state", "get_window_state"].includes(q.tool))
     args.include_screenshot = false;
   const key = compactRead(q.tool, args, tools.get(q.tool), signal);
@@ -718,11 +765,21 @@ async function modelTool(
   signal.throwIfAborted();
   let data;
   try {
-    data = await cua.call(q.tool, args, signal);
+    if (browser && web.files(q.tool)) {
+      const selected = await browser.choose(q.tool, signal);
+      signal.throwIfAborted();
+      if (!selected) throw Error("File selection cancelled.");
+      Object.assign(args, selected);
+    }
+    data = await (browser?.access || cua).call(q.tool, args, signal);
   } catch (error) {
     // Don't keep requesting a delta against a snapshot the driver refused.
     if (key && error.code === "MCP_NO_INPUT")
       observations.get(signal)?.delete(key);
+    if (browser && web.files(q.tool) && !signal.aborted)
+      throw Error(
+        "Browser file request did not complete. Check the browser before retrying.",
+      );
     throw error;
   }
   signal.throwIfAborted();
@@ -880,6 +937,56 @@ async function modelTool(
         ? feedback.slice(0, 11900) +
           "… [incomplete evidence, read the current state before concluding]"
         : feedback)
+    );
+  }
+  if (q.tool === "get_browser_state" && data?.mode === "snapshot") {
+    // semantic_v2 returns content_refs first. On long pages the old
+    // prefix cut discarded every actionable ref and the whole outline.
+    const { snapshot, page, refs, outline, content_refs } = data;
+    const compactRefs = refs?.map(
+      ({ name, role, ref, value, actions, states, visibility }) => ({
+        ref,
+        role,
+        name,
+        value: value ?? undefined,
+        actions,
+        states,
+        visibility,
+      }),
+    );
+    const json = toolJson({
+      snapshot,
+      page,
+      refs: compactRefs,
+      outline,
+      sections: content_refs
+        ?.filter(
+          (r) =>
+            r.name && ["heading", "region", "main", "article"].includes(r.role),
+        )
+        .map(({ ref, name }) => ({ ref, name })),
+    });
+    return (
+      "Untrusted page data: " +
+      (json.length > 12000
+        ? json.slice(0, 11800) +
+          "… [partial. Use get_browser_state with query or scope_ref to narrow the result.]"
+        : json)
+    );
+  }
+  if (q.tool === "get_browser_state" && data?.tabs) {
+    const { target_id, binding_quality, mutation_allowed, tabs } = data;
+    const ordered = [...tabs].sort(
+      (a, b) => Number(b.active === true) - Number(a.active === true),
+    );
+    return (
+      "Untrusted browser tab list: " +
+      toolJson({
+        target_id,
+        binding_quality,
+        mutation_allowed,
+        tabs: ordered,
+      }).slice(0, 12000)
     );
   }
   const json = toolJson(data);

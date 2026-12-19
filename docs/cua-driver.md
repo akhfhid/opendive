@@ -175,7 +175,15 @@ Open Settings → Preferences → Find background windows. Choose one open, visi
 
 A connection with native tools receives the selected process and window IDs. The image channel carries a fixed icon. A reviewed accessibility read can include private text in the selected window. The model chooses when to read the window again after a failed check. Cua reports the executed steps and OpenDive blocks repeats of uncertain inputs. The user can work in a different window while OpenDive requests a control tree, verifies a result or executes a [background sequence](https://cua.ai/docs/cua-driver/reference/mcp-tools/batch-recording-and-settings). Each review includes the exact arguments. OpenDive rechecks the IDs and app after approval and refuses other targets, scripts, desktop gestures and foreground fallbacks. Apps can still open windows themselves. Escape and Stop cancel pending work. They cannot undo dispatched actions.
 
-In standard mode OpenDive also offers [native browser tools](https://cua.ai/docs/cua-driver/guides/browsers) when advertised by the installed driver. Bind an already connected window, read an exact tab and use fresh refs for trusted background clicks, text and selection. Navigation uses public HTTPS homepages. Browser setup is separate and requires consent. The Windows and macOS drivers and individual browsers can differ in support.
+## Work in a browser
+
+For signed-in sites, enable **Settings → Preferences → Connect my browser automatically** and save. This is optional. When an assistant with native tools requests an exact Chrome, Edge, Brave or Chromium window, OpenDive starts a separate Cua session. Cua checks the window and prepares access only when needed. It can accept the browser's own debugging prompt if it recognizes it. Other security prompts remain yours. In Windows testing with Chrome 158 the French dialog's buttons were too close for Cua to identify the pair. If it stays open, choose Allow or Cancel in Chrome while the connection is pending. The English test profile connected automatically.
+
+**Open temporary browser** starts a separate signed-out profile. Only the new tab's tools and content are available to the assistant. Exit background mode to close it. Cua also ends idle sessions. Neither mode is available to local vision adapters without native tool calling.
+
+The [native browser tools](https://cua.ai/docs/cua-driver/guides/browsers) use semantic page snapshots and fresh element references. They support clicking, typing, selecting, scrolling, dragging, hovering, page dialogs and HTTPS navigation. Choose your own files for upload and the destination folder for downloads. Cua can emulate reduced motion in the temporary tab. The cursor can appear over a selected tab on Windows and macOS when Cua can map it safely. It stays hidden on inactive tabs. Linux trusted clicks and dialogs can activate the window. Browser support varies by desktop and permissions. Firefox and Safari retain desktop controls.
+
+Review the [debugging risks](../SECURITY.md#browser-access) before connecting. To stop automatic connections, disable the setting and save. To turn off remote debugging, open the browser's Inspect page and uncheck Remote debugging.
 
 ## Updating the bundled driver
 

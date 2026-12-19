@@ -43,6 +43,7 @@ function createAgent(key, cua, options) {
           ["gemini", "routerlive"].includes(provider),
           undefined,
           options.bound,
+          options.autoBrowser,
         ),
   });
 }

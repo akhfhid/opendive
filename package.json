@@ -14,6 +14,7 @@
     "bench:stress": "node scripts/start.js scripts/bench.js --stress",
     "bench": "node scripts/start.js scripts/bench.js",
     "test:agent": "node scripts/check-agent.js",
+    "test:browser": "node scripts/check-browser.js",
     "test:driver": "node scripts/check-cua.js",
     "driver": "node scripts/cua-package.js",
     "start": "node scripts/start.js",

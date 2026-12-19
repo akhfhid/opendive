@@ -40,6 +40,7 @@ const {
   modelTool,
   windowTool,
   readOnlyTool,
+  parseTool,
   guideFor,
 } = require("./cua-actions");
 const { setTimeout: delay } = require("node:timers/promises");
@@ -210,9 +211,16 @@ const cua = new Cua(
     : path.join(__dirname, "../packaging/cua/sunset.cua-theme"),
   () => config,
 );
+const web = require("./browser");
+const browserAccess = new web.Access(cua, () =>
+  status(
+    "Connecting… If the browser is waiting for debugging permission, choose Allow or Cancel there.",
+  ),
+);
+let temporaryBrowser, preparingBrowser;
 const studio = require("./studio-main")(
   cua,
-  () => busy || voice || reviewing(),
+  () => busy || voice || reviewing() || !!targetWindow || !!preparingBrowser,
 );
 setupHandler("studio", (event) => {
   if (
@@ -280,7 +288,29 @@ function scopedImage() {
       .toString("base64"));
 }
 function targetName() {
+  if (targetWindow?.browser) return "Temporary browser";
   return targetWindow?.app_name || "";
+}
+async function chooseBrowserFiles(name, signal) {
+  const upload = name === "browser_set_input_files";
+  const result = await dialog.showOpenDialog(bar, {
+    title: upload
+      ? "Choose files to upload to this page"
+      : "Choose where to save this download",
+    buttonLabel: upload ? "Upload to page" : "Download here",
+    properties: upload ? ["openFile", "multiSelections"] : ["openDirectory"],
+  });
+  signal.throwIfAborted();
+  if (result.canceled || !result.filePaths.length) return;
+  return upload
+    ? { files: result.filePaths }
+    : { destination_root: fs.realpathSync(result.filePaths[0]) };
+}
+function browserStep(step) {
+  return (
+    step?.action === "cua" &&
+    Object.hasOwn(web.fields, parseTool(step.text).tool)
+  );
 }
 function showStep(entry) {
   // Instant local commands don't need an extra row between two paints.
@@ -371,6 +401,44 @@ function fromBar(event) {
     event.senderFrame === bar.webContents.mainFrame
   );
 }
+ipcMain.handle("temporaryBrowser", async (event) => {
+  if (
+    !fromBar(event) ||
+    waylandOnly ||
+    busy ||
+    voice ||
+    reviewing() ||
+    studio.running() ||
+    editing ||
+    journal.active ||
+    simulation ||
+    preparingBrowser ||
+    targetWindow
+  )
+    throw Error(
+      "Stop the current task and exit background mode or simulation first.",
+    );
+  if (["ollama", "studio", "minicpm"].includes(provider()))
+    throw Error("Choose a connection with native tool support.");
+  stop();
+  const controller = (preparingBrowser = new AbortController());
+  const instance = cua.browserSession("isolated");
+  try {
+    const state = await web.prepare(instance, null, controller.signal);
+    controller.signal.throwIfAborted();
+    if (!fromBar(event) || busy || voice || simulation || targetWindow)
+      throw Error("Session changed.");
+    if (state.tabs.length !== 1)
+      throw Error("Unexpected tabs in temporary browser.");
+    targetWindow = web.bind(state, state.tabs[0], linux);
+    temporaryBrowser = instance;
+    picker.clear();
+    ui("scope", targetName());
+  } finally {
+    if (instance !== temporaryBrowser) await instance.disconnectBrowser();
+    preparingBrowser = null;
+  }
+});
 ipcMain.handle("windows", async (event, id) => {
   if (
     !fromBar(event) ||
@@ -380,7 +448,8 @@ ipcMain.handle("windows", async (event, id) => {
     studio.running() ||
     editing ||
     journal.active ||
-    compositor ||
+    preparingBrowser ||
+    (compositor && !(id === "" && targetWindow?.browser)) ||
     waylandOnly
   )
     throw Error("Stop the current task first.");
@@ -389,11 +458,14 @@ ipcMain.handle("windows", async (event, id) => {
     const next = id === "" ? null : picker.get(id);
     if (next === undefined) throw Error("Refresh the window list first.");
     stop();
+    const oldBrowser = temporaryBrowser;
+    temporaryBrowser = null;
     targetWindow = next
       ? { pid: next.pid, window_id: next.window_id, app_name: next.app_name }
       : null;
     picker.clear();
     ui("scope", targetName());
+    await oldBrowser?.disconnectBrowser();
     return targetName();
   }
   const list = await cua.call("list_windows", { on_screen_only: true });
@@ -440,6 +512,8 @@ ipcMain.handle("activity", (event, op) => {
     entries: journal.entries,
     scope: targetName(),
     windowSupport: !compositor && !waylandOnly && cua.available,
+    temporarySupport: !waylandOnly && cua.available,
+    temporary: !!targetWindow?.browser,
   };
 });
 ipcMain.on("revise", (event) => {
@@ -675,6 +749,8 @@ setupHandler("showCursor", async (_, enabled) => {
   fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
   config = next;
   if (cua.ready) await cua.cursor();
+  if (browserAccess.driver?.ready) await browserAccess.driver.cursor();
+  if (temporaryBrowser?.ready) await temporaryBrowser.cursor();
 });
 setupHandler("driverSetting", async (event, key, value) => {
   if (
@@ -708,7 +784,11 @@ setupHandler("driverSetting", async (event, key, value) => {
   fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
   config = next;
   if (key !== "cuaTheme") stop();
-  else if (cua.ready) await cua.cursor();
+  else {
+    if (cua.ready) await cua.cursor();
+    if (browserAccess.driver?.ready) await browserAccess.driver.cursor();
+    if (temporaryBrowser?.ready) await temporaryBrowser.cursor();
+  }
 });
 setupHandler("pointerMode", (_, mode) => {
   if (mode !== pointerMode(mode)) throw Error("Unknown pointer tolerance.");
@@ -766,6 +846,7 @@ function settings() {
     geminiVoice: replyVoice(config, "gemini"),
     apiVoice: replyVoice(config, "api"),
     driverAvailable: cua.available,
+    autoBrowser: config.autoBrowser === true,
     reviewMode: config.reviewMode || "all",
     shareControls: config.shareControls === true,
     voiceApproval: !!config.voiceApproval,
@@ -1152,6 +1233,7 @@ function cancel() {
   if (!numbers.active) clearOverlay();
 }
 function stop(message = "") {
+  preparingBrowser?.abort();
   sharing.end();
   if (journal.active?.provider === "mcp") mcpStopped?.();
   const reason = stopReason(message);
@@ -1470,9 +1552,10 @@ async function dispatchBatch(steps, localOnly, resolveStep) {
       !resolveStep &&
       steps.length === 1 &&
       task.provider !== "mcp" &&
-      windowTool(steps[0]) &&
-      (readOnlyTool(steps[0]) ||
-        pointerMode(config.pointerMode) === "adaptive");
+      ((config.autoBrowser === true && browserStep(steps[0])) ||
+        (windowTool(steps[0]) &&
+          (readOnlyTool(steps[0]) ||
+            pointerMode(config.pointerMode) === "adaptive")));
     if (
       !targetWindow &&
       !localOnly &&
@@ -1640,7 +1723,16 @@ async function dispatchBatch(steps, localOnly, resolveStep) {
 async function executeNative(step, batch, signal, target, desktopReview) {
   signal.throwIfAborted();
   if (target) step = workspace.restricted(step, target);
-  const directInput = !target && !desktopReview && !readOnlyTool(step);
+  const browser = target?.browser
+    ? { ...target.browser, choose: chooseBrowserFiles }
+    : !target &&
+        config.autoBrowser === true &&
+        journal.active?.provider !== "mcp" &&
+        browserStep(step)
+      ? { access: browserAccess, foreground: linux, choose: chooseBrowserFiles }
+      : undefined;
+  const directInput =
+    !browser && !target && !desktopReview && !readOnlyTool(step);
   if (directInput && guard.awaitingScreen)
     return "Skipped. Inspect the next screen before continuing.";
   if (!desktopReview) {
@@ -1653,7 +1745,7 @@ async function executeNative(step, batch, signal, target, desktopReview) {
   }
   const entry = batch.entry;
   const result = await modelTool(
-    cua,
+    target?.browser ? temporaryBrowser : cua,
     step,
     signal,
     async (text) => {
@@ -1669,7 +1761,8 @@ async function executeNative(step, batch, signal, target, desktopReview) {
       )
         throw Error("Action cancelled");
       signal.throwIfAborted();
-      if (target) await workspace.confirmTarget(cua, target, signal);
+      if (target && !target.browser)
+        await workspace.confirmTarget(cua, target, signal);
       // An identified Cua target needs no desktop cursor or focus handoff.
       // Foreground input must still yield to physical keys and drags.
       if (directInput) {
@@ -1693,6 +1786,7 @@ async function executeNative(step, batch, signal, target, desktopReview) {
     (verified) => {
       entry.state = verified ? "Verified" : "Unconfirmed";
     },
+    browser,
   );
   signal.throwIfAborted();
   if (entry.state === "Dispatching") entry.state = "Sent";
@@ -2184,10 +2278,15 @@ function connect() {
     throw Error(
       tr("Add an OpenAI API key in Settings for voice and screen requests."),
     );
-  return (live = createAgent(key, cua, {
+  const autoBrowser =
+    !bound &&
+    config.autoBrowser === true &&
+    !["ollama", "studio", "minicpm"].includes(mode);
+  return (live = createAgent(key, bound?.browser ? temporaryBrowser : cua, {
     tr,
     provider: mode,
-    bound: !!bound,
+    bound: bound?.browser ? "browser" : !!bound,
+    autoBrowser,
     canReconnect: () =>
       voice && !busy && !reviewing() && !journal.active && !guard.resultPending,
     connectionStatus: (text) => status(tr(text)),
@@ -2222,6 +2321,7 @@ function connect() {
       bound
         ? workspace.instructions(bound, config.reviewMode)
         : guideFor(config.reviewMode),
+      autoBrowser && web.guidance,
       languageInstructions(config.language),
       config.preferences,
       config.memories?.[mode] &&
@@ -2418,7 +2518,8 @@ setupHandler("getKey", (_, id) => {
   if (id === "api")
     return shell.openExternal("https://platform.openai.com/api-keys");
 });
-setupHandler("save", (_, prefs) => {
+setupHandler("save", (event, prefs) => {
+  if (!fromBar(event)) throw Error("Invalid sender");
   const next = saveConfig(config, prefs, safeStorage, providerEnv);
   if (prefs.provider === "openrouter") {
     const entry = routerList?.find((m) => m.id === prefs.model);
@@ -2433,6 +2534,7 @@ setupHandler("save", (_, prefs) => {
   fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
   config = next;
   stop();
+  if (!config.autoBrowser) void browserAccess.close();
   return settings();
 });
 ipcMain.on("resize", (event, height, settings, folded = false) => {
@@ -2470,6 +2572,7 @@ ipcMain.on("audio", (event, bytes) => {
   else live?.audio(bytes);
 });
 ipcMain.handle("voice", async (_, automatic = false) => {
+  if (preparingBrowser) throw Error("Opening temporary browser…");
   if (journal.active?.provider === "mcp")
     throw Error("Stop the MCP request first.");
   if (studio.running()) throw Error("Apps & tools is busy.");
@@ -2684,6 +2787,7 @@ ipcMain.on("command", (event, input) => {
   if (fromBar(event)) return submit(event, input);
 });
 async function submit(event, input, previous) {
+  if (preparingBrowser) return status("Opening temporary browser…");
   if (journal.active?.provider === "mcp") stop();
   if (typeof input !== "string" || !input.trim()) return;
   if (editing && editing.provider === provider() && !isWorkflow(input)) {
@@ -2839,6 +2943,7 @@ function mcpDesktop() {
   const owns = () => journal.active?.provider === "mcp";
   const begin = () => {
     if (
+      preparingBrowser ||
       waylandOnly ||
       voice ||
       busy ||
@@ -2945,6 +3050,9 @@ function mcpDesktop() {
   };
 }
 function cleanup() {
+  preparingBrowser?.abort();
+  void browserAccess.close();
+  void temporaryBrowser?.disconnectBrowser();
   cua.close();
   numbers.clear();
   guard.reset();

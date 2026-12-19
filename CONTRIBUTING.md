@@ -32,7 +32,9 @@ The smoke test opens real windows in an isolated profile. It uses a simulated sc
 
 On GNOME with Wayland, also run `npm run test:gnome` after changing screen sharing. It opens the real app, asks for GNOME’s permission once and checks that sharing ends on Stop, after the permission check and when you stop while GNOME is still opening. It only draws a label and makes no model calls.
 
-Two optional tests contact providers. `npm run test:chatgpt` sends a fixed question and the bundled icon through your signed-in Codex account and uses some of your allowance. The [Gemini Live test](docs/latency.md#run-it-yourself) sends a changing test image, simulates desktop actions and may incur API charges.
+Optional tests contact providers. `npm run test:chatgpt` sends a fixed question and the bundled icon through your signed-in Codex account and uses some of your allowance. The [Gemini Live test](docs/latency.md#run-it-yourself) sends a changing test image, simulates desktop actions and may incur API charges.
+
+`npm run test:browser -- chatgpt` uses Codex quota and a real isolated Cua browser. A local server verifies a single draft, its fields and an unpredictable receipt. On Windows with system Chrome installed, append `--test-attach` to exercise profile connection on a fresh English-language test profile. The test only exposes that process to the agent. This exercises the model adapter and driver independently of the Electron UI.
 
 ## Find your way around
 

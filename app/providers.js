@@ -191,6 +191,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
     provider: id,
     models: { ...config.models, [id]: model },
     slow: !!prefs.slow,
+    autoBrowser: !connectionChanged && prefs.autoBrowser === true,
     reviewMode: reviewModes.includes(prefs.reviewMode)
       ? prefs.reviewMode
       : reviewModes.includes(config.reviewMode)
