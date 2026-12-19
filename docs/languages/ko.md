@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [소스에서 빌드하기](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-**Settings → Preferences → Check for Updates** 또는 트레이에서 업데이트를 확인하세요. **Check GitHub daily for updates**는 선택 사항입니다. Mac과 Linux AppImage는 앱에서 업데이트를 설치할 수 있습니다. `tar.gz`는 수동으로 업데이트하세요.
+**Settings → General → Check for Updates** 또는 트레이에서 업데이트를 확인하세요. **Check GitHub daily for updates**는 선택 사항입니다. Mac과 Linux AppImage는 앱에서 업데이트를 설치할 수 있습니다. `tar.gz`는 수동으로 업데이트하세요.
 
 표준 모드에서는 로컬 명령과 AI가 제안한 작업 모두 [Cua Driver](../cua-driver.md)만 사용해 앱을 실행하고 마우스와 키보드를 제어합니다.
 
@@ -73,7 +73,7 @@ macOS에서 예시 데이터로 촬영한 화면입니다. 권한 검사는 운�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

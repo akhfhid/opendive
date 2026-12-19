@@ -61,11 +61,11 @@ OpenDive stores names and step templates as plain text in `workflows.json` in it
 
 ## Preview and correct a request
 
-Enable **Simulate actions** in **Settings → Preferences** to see a first batch without acting. A simulation cannot show later steps that depend on the result of a real action. Disable simulation before running the request. The setting resets on quit. A remote model may receive your prompt, microphone input or screenshots and charge for processing.
+Enable **Simulate actions** in **Settings → Workspace** to see a first batch without acting. A simulation cannot show later steps that depend on the result of a real action. Disable simulation before running the request. The setting resets on quit. A remote model may receive your prompt, microphone input or screenshots and charge for processing.
 
 Use **Change request** while a model is working from text or an available transcript. It cancels pending work. Submit the revised instruction with the previous goal and kinds of input already sent. This does not undo actions. For a live voice request with no transcript, use **Stop** and ask again.
 
-**Session activity** in Preferences keeps up to 50 entries in memory, including step durations and any reported token counts or costs. Missing usage is unknown. Use **Clear** or quit to discard the list. This does not clear provider logs.
+**Session activity** in History keeps up to 50 entries in memory, including step durations and any reported token counts or costs. Missing usage is unknown. Use **Clear** or quit to discard the list. This does not clear provider logs.
 
 ## Open an app or a folder
 
@@ -74,7 +74,7 @@ Try a display name even if spacing or accents differ, such as `ouvre Whats App`.
 | Type | Result |
 | --- | --- |
 | `open chrome` · `open calculator` · `open notes` | Ask Cua Driver to launch a known application on your system. |
-| `open Firefox` · `ouvre Firefox` | Use an installed application's display name. Find the name in **Settings → Preferences → Apps & tools → Applications**. |
+| `open Firefox` · `ouvre Firefox` | Use an installed application's display name. Find the name in **Settings → Cursor → Apps & tools → Applications**. |
 | `open downloads` · `open my pictures folder` | Open a standard folder in the system file manager. Desktop, Documents and Videos also work. The command accepts only these five folder names. |
 
 ## Move around
@@ -117,13 +117,13 @@ Focus a scratch document before testing. Commands use the active application's k
 
 ## OpenDive cursor
 
-In **Settings → Preferences**, use **Show agent cursor**, **Cursor theme** and **Slower mouse movement**. [Cua Driver](cua-driver.md) draws the cursor and click effects. Visibility depends on your graphical session. The indicator can disappear when idle. Actions may move your system pointer.
+In **Settings → Cursor**, use **Show agent cursor**, **Cursor theme** and **Slower mouse movement**. [Cua Driver](cua-driver.md) draws the cursor and click effects. Visibility depends on your graphical session. The indicator can disappear when idle. Actions may move your system pointer.
 
 On Windows 10 version 2004 and later, OpenDive requests that Windows exclude its bar and annotations from capture. The bar can move aside when an action targets the area underneath it.
 
 ## Gamepads and pointer drift
 
-If OpenDive says “Paused · Pointer moved” while your hands are off the stick, open **Settings → Preferences → Pointer tolerance**. Changes apply immediately, even if you skipped connection setup. This setting is available on all three desktops.
+If OpenDive says “Paused · Pointer moved” while your hands are off the stick, open **Settings → Cursor → Pointer tolerance**. Changes apply immediately, even if you skipped connection setup. This setting is available on all three desktops.
 
 | Setting | When to use it |
 | --- | --- |
@@ -173,7 +173,7 @@ When the model requests a click, OpenDive checks the proposed target before Cua 
 
 If a review appears, check the proposed input and the active app. **Allow once** applies to that action alone. The keyboard shortcut on the panel works only while it is visible. **Cancel**, **Stop** or waiting for the panel to close cancels the proposed action. On desktops that support global shortcuts, **Esc** cancels too. After an uncertain native button press, OpenDive stops to avoid clicking twice.
 
-In **Settings → Preferences → Action approval**, the default is **Ask for sensitive actions**: clicks, typing, recording, copying a screen region and most shortcuts require approval. Built-in app shortcuts, pointer movement, scrolling and safe navigation keys can run without a prompt. Model requests for an installed app by display name and individual Cua tool calls require approval unless you explicitly select **Never ask**. With **Ask for clicks only**, the model can type, use shortcuts, record the screen and replace clipboard contents without asking. **Ask for advanced actions** also lets it click. This preserves the old Never ask setting after upgrades. To skip assistant reviews including native calls, websites, background windows and saved workflows, select **Never ask** and save. Tool output can go to your model without review. [Read the risks](../SECURITY.md) before reducing approval.
+In **Settings → Safety & privacy → Action approval**, the default is **Ask for sensitive actions**: clicks, typing, recording, copying a screen region and most shortcuts require approval. Built-in app shortcuts, pointer movement, scrolling and safe navigation keys can run without a prompt. Model requests for an installed app by display name and individual Cua tool calls require approval unless you explicitly select **Never ask**. With **Ask for clicks only**, the model can type, use shortcuts, record the screen and replace clipboard contents without asking. **Ask for advanced actions** also lets it click. This preserves the old Never ask setting after upgrades. To skip assistant reviews including native calls, websites, background windows and saved workflows, select **Never ask** and save. Tool output can go to your model without review. [Read the risks](../SECURITY.md) before reducing approval.
 
 **Ask for consequential actions** reduces prompts for routine controls and asks about detected payments, deletion, sending and unknown targets. Detection can miss an effect. With **Voice approval** enabled and local Whisper running, say the exact word shown on an eligible review or cancel it. A native sequence still requires manual approval of the entire list.
 
@@ -181,10 +181,10 @@ Numbered selections require approval outside Never ask. External MCP clients alw
 
 After an input that should affect the screen, OpenDive checks for a visible response. For a click with coordinates it checks the area around the click, so an animation elsewhere doesn't count as feedback. If that area stays the same after a second sample, OpenDive skips dependent steps and asks the model to inspect the new image. The click may have worked elsewhere on the screen. A changed image alone cannot prove that a payment, save or other operation succeeded. Check the result in the app.
 
-**Share control names with the model** in **Settings → Preferences** is optional. It can help distinguish similar targets. Check [what gets shared](../SECURITY.md#active-window-controls) before turning it on.
+**Share control names with the model** in **Settings → Safety & privacy** is optional. It can help distinguish similar targets. Check [what gets shared](../SECURITY.md#active-window-controls) before turning it on.
 
 ### Work while another app has focus
 
-In Preferences, select **Find background windows** under **Work area** and choose an open, supported window. The selection lasts until you exit background mode or quit OpenDive. The agent uses controls from that window and will not redirect clicks to the foreground. Stop still cancels work. If the window closes or the app cannot accept background input, OpenDive may need you to intervene.
+In Workspace, select **Find background windows** under **Work area** and choose an open, supported window. The selection lasts until you exit background mode or quit OpenDive. The agent uses controls from that window and will not redirect clicks to the foreground. Stop still cancels work. If the window closes or the app cannot accept background input, OpenDive may need you to intervene.
 
 For foreground work, **Adaptive** with **Never ask** lets a brief key press or mouse button press during planning invalidate the pending plan. OpenDive waits for quiet in the original window and requests a fresh observation. Changing windows, ongoing input, and input during dispatch can still stop the task.

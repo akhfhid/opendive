@@ -30,9 +30,9 @@ Standarta režīmā tikai [Cua Driver](../cua-driver.md) palaiž lietotnes un va
 
 [GNOME / Wayland · Palaišana no pirmkoda](../linux.md#gnome-on-wayland)
 
-Windows, Mac un Linux AppImage versijā izvēlieties **Check for Updates** sistēmas teknē vai sadaļā **Settings → Preferences**. Pēc izvēles pārbaudi GitHub var veikt ik dienu. Arhīvs tar.gz jāatjaunina manuāli.
+Windows, Mac un Linux AppImage versijā izvēlieties **Check for Updates** sistēmas teknē vai sadaļā **Settings → General**. Pēc izvēles pārbaudi GitHub var veikt ik dienu. Arhīvs tar.gz jāatjaunina manuāli.
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Mac datorā izvēlieties **Settings → Permissions → Microphone → Allow**. Ja iepriekš atteicāt piekļuvi, ieslēdziet OpenDive sadaļā **Privacy & Security → Microphone**, aizveriet un atkal atveriet lietotni.
 
@@ -52,7 +52,7 @@ Lai izmēģinātu bez konta, izvēlieties **Skip for now**, ierakstiet `label Sv
 2. **Continue → Check all permissions**. Sadaļā **Permissions** pārbaudiet atļaujas **Desktop control** (Mac datorā **Accessibility**) un **Screen capture**. Atļauja **Microphone** vajadzīga tikai balss komandām. Mākoņpakalpojumu sniedzēji var saņemt ekrānuzņēmumus un mikrofona skaņu. Mac datorā pēc pieprasījuma palaidiet lietotni atkārtoti. Windows vidē nevar vadīt logus ar administratora tiesībām. Linux vidē OpenDive pārbauda nepieciešamos rīkus.
 3. **Start listening** / **Use text only**. Izvēlieties balsi vai tekstu. Teksta modelim nospiediet **Save changes**. Pakalpojuma sniedzējs un modelis redzami zem ievades lauka.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **Preferences**. Atveriet joslu ar īsinājumtaustiņiem vai sistēmas teknē. Darbības laikā josla paiet malā. Pārbaudiet īsinājumtaustiņus iestatījumos.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **General**. Atveriet joslu ar īsinājumtaustiņiem vai sistēmas teknē. Darbības laikā josla paiet malā. Pārbaudiet īsinājumtaustiņus iestatījumos.
 
 > [!IMPORTANT]
 > Poga **Stop** beidz sesiju. Ja darbojas globālie īsinājumtaustiņi, divreiz nospiežot <kbd>Esc</kbd> vienas sekundes laikā, paslēpsiet arī joslu.
@@ -72,9 +72,9 @@ Sadaļā **Settings → Connection → Language** izvēlieties latviešu valodu 
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Language](../screenshots/languages.png) · [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+[Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="commands"></a>
 

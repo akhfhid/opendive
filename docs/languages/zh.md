@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [从源码构建](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-通过 **Settings → Preferences → Check for Updates** 或托盘检查更新。可选启用 **Check GitHub daily for updates**。Mac 和 Linux AppImage 可在应用内安装更新，`tar.gz` 需要手动更新。
+通过 **Settings → General → Check for Updates** 或托盘检查更新。可选启用 **Check GitHub daily for updates**。Mac 和 Linux AppImage 可在应用内安装更新，`tar.gz` 需要手动更新。
 
 在标准模式下，无论是本地命令还是 AI 建议的操作，只有 [Cua Driver](../cua-driver.md) 负责启动应用和控制鼠标、键盘。
 
@@ -73,7 +73,7 @@
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

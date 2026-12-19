@@ -248,6 +248,15 @@ class Guard {
       return "";
     return hints(controls, current.keyboard?.editable);
   }
+  async bindInsertion() {
+    const signal = this.signal;
+    const frame = await this.capturePreview(() => this.read(true));
+    signal.throwIfAborted();
+    if (!frame) throw Error("Select the field again. Nothing was typed.");
+    await this.observe(frame, false);
+    signal.throwIfAborted();
+    this.keyboardTarget();
+  }
   keyboardTarget() {
     if (!this.windowTarget) return;
     const target = this.observedWindow;

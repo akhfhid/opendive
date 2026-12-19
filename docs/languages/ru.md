@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Сборка из исходников](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Проверяйте обновления в **Settings → Preferences → Check for Updates** или через значок в трее. При желании включите **Check GitHub daily for updates**. На Mac и в Linux AppImage обновления устанавливаются из приложения. Для `tar.gz` обновление выполняется вручную.
+Проверяйте обновления в **Settings → General → Check for Updates** или через значок в трее. При желании включите **Check GitHub daily for updates**. На Mac и в Linux AppImage обновления устанавливаются из приложения. Для `tar.gz` обновление выполняется вручную.
 
 В стандартном режиме только [Cua Driver](../cua-driver.md) запускает приложения и управляет мышью и клавиатурой как для локальных команд, так и для действий, предложенных ИИ.
 
@@ -73,7 +73,7 @@
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

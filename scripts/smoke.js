@@ -1055,7 +1055,27 @@ app
     await check(
       '!simulating && document.querySelector("[data-mode=drive]").getAttribute("aria-pressed")==="true"',
     );
-    await run('$("layoutSwitch").click()');
+    if (await run('dive.invoke("activity").then(d=>d.windowSupport)')) {
+      await run('document.querySelector("[data-mode=window]").click()');
+      await check(
+        '!$("scopePicker").hidden && $("windowChoices").children.length===1',
+      );
+      await run(
+        '$("filterWindow").value="missing";$("filterWindow").oninput()',
+      );
+      await check('!$("windowChoices").children.length');
+      await run(
+        '$("filterWindow").value="editor";$("filterWindow").oninput();$("windowChoices").firstElementChild.click()',
+      );
+      await check(
+        'workScope==="Test Editor" && !$("scopePicker").offsetWidth && document.querySelector("[data-mode=window]").getAttribute("aria-pressed")==="true"',
+      );
+      await run('document.querySelector("[data-mode=drive]").click()');
+      await check("!workScope && !simulating && !guiding");
+    }
+    await run('status("Ready");companion.paint()');
+    assert(await run('$("insertReply").hidden'));
+    await run('status("");$("layoutSwitch").click()');
     await check("innerWidth === 472 && innerHeight <= 86");
     assert.equal(bar.getBounds().width, 472);
     await check(

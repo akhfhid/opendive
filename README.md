@@ -37,7 +37,7 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 ## Quick start
 
-Explore the [desktop companion and its four control modes](docs/desktop-companion.md) in the development build.
+Explore the [desktop companion and its four control modes](docs/desktop-companion.md).
 
 **Already use ChatGPT?** [Connect your account](https://elreco.github.io/opendive/#chatgpt) in **Settings → Connection → ChatGPT subscription · Codex**. You need [Codex CLI](https://developers.openai.com/codex/cli/) and a plan with Codex access. No API key is required. Your plan’s Codex usage limits apply.
 
@@ -45,7 +45,7 @@ Explore the [desktop companion and its four control modes](docs/desktop-companio
 
 1. **Try the bar.** Choose **Skip for now**, enter `label Hello` and press Enter. Try `open downloads`. Both work without an account.
 2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking.
-3. **Preview an action.** Turn on **Settings → Preferences → Simulate actions** and ask for a change. OpenDive shows the first group of proposed actions without executing them. Turn simulation off to run a task.
+3. **Preview an action.** Select **Dry run** in the companion and ask for a change. OpenDive shows the first group of proposed actions without executing them. Switch to **Drive** for foreground control or **Guide** for visual instructions.
 
 ![Preview a proposed action in the OpenDive bar](docs/screenshots/simulation.png)
 
@@ -57,15 +57,15 @@ Explore the [desktop companion and its four control modes](docs/desktop-companio
 
 | While you work | What happens |
 | --- | --- |
-| **Background work** | In Settings → Preferences, choose **Find background windows** and select an open window on any display. Review each proposed call. OpenDive stops if the app cannot accept background input. [Supported connections and limits](docs/cua-driver.md#background-windows) |
-| **Browser tasks** | In Preferences, open a temporary browser or opt in to connecting your signed-in browser for web tasks. [Browser controls and permission limits](docs/cua-driver.md#work-in-a-browser) |
+| **Background work** | Choose **Background** in the companion and select an open window on any display. Review each proposed call. OpenDive stops if the app cannot accept background input. [Supported connections and limits](docs/cua-driver.md#background-windows) |
+| **Browser tasks** | In Settings → Workspace, open a temporary browser or opt in to connecting your signed-in browser for web tasks. [Browser controls and permission limits](docs/cua-driver.md#work-in-a-browser) |
 | **Action review** | Review predictable steps together in a [native Cua sequence](docs/cua-driver.md#native-sequences). With local Whisper, you can optionally answer routine prompts by voice. [Review settings and limits](SECURITY.md) |
 | **Change request** | Edit a running request or interrupt by voice. OpenDive stops pending work and includes the prior goal and action types in the next request. Completed actions stay in place. |
 | **A window changes** | Before sending input, OpenDive can wait for focus to settle or ask the model to look again. It drops stale coordinates. An uncertain click or changed text field can still stop the task. |
 | **An app name is approximate** | OpenDive asks you to confirm a unique inferred match. If several apps fit, use a more specific name. |
-| **Session activity** | Inspect up to 50 recent requests in Preferences. Check steps, durations and any usage or costs returned by the provider. Clear the list or quit to discard it. |
+| **Session activity** | Inspect up to 50 recent requests in History. Check steps, durations and any usage or costs returned by the provider. Clear the list or quit to discard it. |
 
-<img width="49%" src="docs/screenshots/steer.png" alt="Correct an instruction in progress"> <img width="49%" src="docs/screenshots/compact.png" alt="Compact voice controls">
+<img width="49%" src="docs/screenshots/companion.png" alt="Correct an instruction in progress"> <img width="49%" src="docs/screenshots/compact.png" alt="Compact voice controls">
 
 <details>
 <summary>Explore the bar, connections, permissions and session history</summary>
@@ -80,7 +80,7 @@ Explore the [desktop companion and its four control modes](docs/desktop-companio
 <tr><td><img src="docs/screenshots/studio.png" alt="MonstarX Studio with its local Qwen4 model and Whisper ready"></td><td><img src="docs/screenshots/minicpm.png" alt="MiniCPM Live showing the local server and screen sharing notice"></td></tr>
 <tr><td align="center">Use a model loaded in Studio</td><td align="center">Ask MiniCPM about your screen offline</td></tr></table>
 
-<img width="49%" src="docs/screenshots/preferences.png" alt="OpenDive preferences"> <img width="49%" src="docs/screenshots/activity.png" alt="Session activity and step timing">
+<img width="49%" src="docs/screenshots/settings-voice.png" alt="Voice and language settings"> <img width="49%" src="docs/screenshots/activity.png" alt="Session activity and step timing">
 
 [Model picker](docs/screenshots/choose.png) · [Custom connection](docs/screenshots/custom.png) · [Languages](docs/screenshots/languages.png) · [Suggestion](docs/screenshots/suggestion.png) · [Vercel](docs/screenshots/vercel.png)
 
@@ -88,7 +88,7 @@ Explore the [desktop companion and its four control modes](docs/desktop-companio
 
 ## Choose a connection
 
-In **Settings → Connection**, start with the suggested models. You can save a separate preference note for each provider in **Settings → Preferences**. **All compatible** expands a long list and keeps your selection when you collapse it. Suggestions use provider capabilities and your saved choice. They are not speed benchmarks. **Voice input** means the model can receive speech. It does not imply continuous video or spoken replies.
+In **Settings → Connection**, start with the suggested models. You can save a separate preference note for each provider in **Settings → Memory**. **All compatible** expands a long list and keeps your selection when you collapse it. Suggestions use provider capabilities and your saved choice. They are not speed benchmarks. **Voice input** means the model can receive speech. It does not imply continuous video or spoken replies.
 
 | Goal | Start here |
 | --- | --- |

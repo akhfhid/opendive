@@ -30,9 +30,9 @@ Tavarežiimis käivitab rakendusi ning juhib hiirt ja klaviatuuri ainult [Cua Dr
 
 [GNOME / Wayland · Käivitamine lähtekoodist](../linux.md#gnome-on-wayland)
 
-Windowsis, Macis ja Linuxi AppImage’is vali süsteemisalvest või menüüst **Settings → Preferences** valik **Check for Updates**. Soovi korral kontrollib OpenDive GitHubi iga päev. Arhiivi tar.gz uuenda käsitsi.
+Windowsis, Macis ja Linuxi AppImage’is vali süsteemisalvest või menüüst **Settings → General** valik **Check for Updates**. Soovi korral kontrollib OpenDive GitHubi iga päev. Arhiivi tar.gz uuenda käsitsi.
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Macis vali **Settings → Permissions → Microphone → Allow**. Kui oled loa juba keelanud, luba OpenDive menüüs **Privacy & Security → Microphone**, sulge rakendus ja ava see uuesti.
 
@@ -52,7 +52,7 @@ Kontota proovimiseks vali **Skip for now**, kirjuta `label Tere` ja vajuta klahv
 2. **Continue → Check all permissions**. Kontrolli jaotises **Permissions** õigusi **Desktop control** (Macis **Accessibility**) ja **Screen capture**. Valikut **Microphone** vajad ainult hääljuhtimiseks. Pilveteenused võivad saada ekraanipilte ja mikrofonist heli. Macis ava rakendus vajaduse korral uuesti. Windowsis ei saa juhtida administraatori õigustega aknaid. Linuxis kontrollib rakendus vajalikke tööriistu.
 3. **Start listening** / **Use text only**. Vali hääl või tekst. Tekstimudeli puhul vajuta **Save changes**. Teenusepakkuja ja mudel kuvatakse sisestusvälja all.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **Preferences**. Ava käsuriba kiirklahviga või süsteemisalvest. Toimingu ajaks liigub riba eest ära. Kiirklahvi näed eelistustes.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **General**. Ava käsuriba kiirklahviga või süsteemisalvest. Toimingu ajaks liigub riba eest ära. Kiirklahvi näed eelistustes.
 
 > [!IMPORTANT]
 > Nupp **Stop** lõpetab seansi. Kui süsteemiülesed kiirklahvid toimivad, peidab kaks vajutust klahvile <kbd>Esc</kbd> ühe sekundi jooksul ka käsuriba.
@@ -72,9 +72,9 @@ Vali menüüs **Settings → Connection → Language** eesti keel ja proovi käs
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Language](../screenshots/languages.png) · [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+[Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="commands"></a>
 

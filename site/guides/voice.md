@@ -10,7 +10,13 @@ Changing voice providers changes how speech is processed. In standard mode [Cua 
 
 Under **Connection → ChatGPT**, enable **GPT-Live 1.2** and enter an OpenAI API key. Live requires separate API billing. This preview shares the key slot with OpenAI Realtime. Start voice manually to stream your microphone and full main screen to OpenAI over [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live). Muting keeps video on. Stop or Esc ends sharing. Background windows and portal capture are unavailable in this mode.
 
-The AI voice can answer questions about the screen. [Delegated requests](https://developers.openai.com/api/docs/guides/live-delegation) send transcribed instructions to your ChatGPT desktop agent. It can take its own screenshots. Confirm reviews on screen. Wait for the current task to finish before starting another.
+The AI voice can answer questions about the screen. [Delegated requests](https://developers.openai.com/api/docs/guides/live-delegation) send transcribed instructions to your ChatGPT desktop agent. It can take its own screenshots. Confirm reviews on screen. If you speak during a delegated request, the new words can interrupt pending work. Previously dispatched input can still take effect. ChatGPT can receive the previous exchange for up to 30 seconds to help resolve follow-up questions.
+
+**Remember what I point to** is off by default. When enabled, ChatGPT may also receive one earlier image from the existing video, near the first spoken words. The agent checks the current screen before acting.
+
+## How do I talk from another app?
+
+Hold **Hold to talk** in the companion or enable **Ctrl + Shift + Space** in **Settings → Voice & language** on Windows or macOS. Release to mute the microphone. Screen sharing continues until you press **Stop**.
 
 ## How do I choose a model?
 

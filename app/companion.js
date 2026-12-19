@@ -150,7 +150,7 @@ const companion = (() => {
       current !== "drive" ||
       locked() ||
       !state ||
-      previousReply.length > 8000;
+      previousReply.length > 5000;
     $("openHistory").disabled = busy || voice || waiting;
     $("talkKey").disabled =
       !held && (waiting || changing || busy || (voice && !muted) || switching);

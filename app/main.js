@@ -260,7 +260,15 @@ const progressLabels = {
   "Thinking locally…": "Waiting for the model…",
   "Checking…": "Checking the result…",
 };
+let insertableReply;
 const ui = (name, data) => {
+  if (
+    name === "reset" ||
+    name === "status" ||
+    name === "previewReply" ||
+    name === "cancel"
+  )
+    insertableReply = undefined;
   if (bar && !bar.isDestroyed()) bar.webContents.send("ui", name, data);
   if (name === "busy") trayBusy = Boolean(data);
   if (name === "status") trayProgress = progressLabels[data] || "";
@@ -583,14 +591,23 @@ ipcMain.handle("activity", async (event, op) => {
       if (oldBrowser) await oldBrowser.disconnectBrowser();
     }
   }
+  const compatible = !["ollama", "studio", "minicpm"].includes(provider());
   return {
     simulation,
     guide,
     guideSupport,
     entries: op === "recent" ? journal.entries.slice(0, 2) : journal.entries,
     scope: targetName(),
-    windowSupport: !compositor && !waylandOnly && cua.available,
-    temporarySupport: !guide && !waylandOnly && cua.available,
+    windowSupport:
+      !compositor &&
+      !waylandOnly &&
+      cua.available &&
+      (compatible || !!targetWindow),
+    temporarySupport:
+      !guide &&
+      !waylandOnly &&
+      cua.available &&
+      (compatible || !!targetWindow?.browser),
     temporary: !!targetWindow?.browser,
   };
 });
@@ -1430,7 +1447,21 @@ function finish(message, replyProvider, outcome) {
   disarm();
   busy = false;
   status(message);
-  if (accepted && message && replyProvider && !notice) ui("answerReady");
+  if (
+    accepted &&
+    typeof message === "string" &&
+    message.trim() &&
+    message.length <= 5000 &&
+    replyProvider &&
+    !notice &&
+    !voice &&
+    !targetWindow &&
+    !guide &&
+    !simulation
+  ) {
+    insertableReply = message;
+    ui("answerReady");
+  }
   if (notice) ui("resultNotice", notice);
   continuation.offer(previous);
   if (broadcast?.task) {
@@ -3054,9 +3085,10 @@ ipcMain.on("insertReply", (event, text) => {
     waylandOnly ||
     typeof text !== "string" ||
     !text.trim() ||
-    text.length > 8000
+    text !== insertableReply
   )
     return;
+  insertableReply = undefined;
   return submit(event, text, undefined, true);
 });
 async function submit(event, input, previous, inserting = false, reference) {
@@ -3150,6 +3182,12 @@ async function submit(event, input, previous, inserting = false, reference) {
       const result = await runWorkflow(input, false);
       if (token === epoch && !signal.aborted) finish(result);
     } else if (step) {
+      // The reply may have been produced minutes ago in another application.
+      // Anchor input to a fresh local observation after restoring focus.
+      if (inserting) {
+        await guard.bindInsertion();
+        if (token !== epoch) return;
+      }
       if (!["label", "open", "launch", "visit", "record"].includes(step.action))
         await delay(35);
       if (token !== epoch) return;

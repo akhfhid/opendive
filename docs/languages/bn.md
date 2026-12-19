@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [সোর্স কোড থেকে তৈরি](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-**Settings → Preferences → Check for Updates** বা ট্রে থেকে আপডেট দেখুন। চাইলে **Check GitHub daily for updates** চালু করুন। Mac ও Linux AppImage-এ অ্যাপ থেকেই ইনস্টল করা যায়। `tar.gz` হাতে আপডেট করুন।
+**Settings → General → Check for Updates** বা ট্রে থেকে আপডেট দেখুন। চাইলে **Check GitHub daily for updates** চালু করুন। Mac ও Linux AppImage-এ অ্যাপ থেকেই ইনস্টল করা যায়। `tar.gz` হাতে আপডেট করুন।
 
 সাধারণ মোডে কেবল [Cua Driver](../cua-driver.md) অ্যাপ চালু করে এবং মাউস ও কিবোর্ড নিয়ন্ত্রণ করে।
 
@@ -73,7 +73,7 @@ Mac-এ **Settings → Permissions → Microphone → Allow** চাপুন।
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

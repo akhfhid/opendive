@@ -30,9 +30,9 @@ Na ndenge ya momeseno, kaka [Cua Driver](../cua-driver.md) nde efungolaka baapli
 
 [GNOME / Wayland · Kotonga na code](../linux.md#gnome-on-wayland)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Luká mbongwana na **Settings → Preferences → Check for Updates** to na esika ya bilembo ya sistɛmɛ. Soki olingi, pelisá **Check GitHub daily for updates**. Na Mac mpe Linux AppImage, okoki kotya mbongwana na kati ya programɛ. Bongisá pake tar.gz na mabɔkɔ.
+Luká mbongwana na **Settings → General → Check for Updates** to na esika ya bilembo ya sistɛmɛ. Soki olingi, pelisá **Check GitHub daily for updates**. Na Mac mpe Linux AppImage, okoki kotya mbongwana na kati ya programɛ. Bongisá pake tar.gz na mabɔkɔ.
 
 <a id="quick-start"></a>
 
@@ -84,7 +84,7 @@ Finá **Stop** na barre to esika ya bilembo mpo na kokata bokaboli liboso ya kok
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

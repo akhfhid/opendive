@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Компилиране от изходния код](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Проверете за обновявания от **Settings → Preferences → Check for Updates** или от менюто в системната област. Можете да включите ежедневна проверка в GitHub. Вграденото инсталиране работи на macOS и с Linux AppImage. За архив `tar.gz` обновете ръчно.
+Проверете за обновявания от **Settings → General → Check for Updates** или от менюто в системната област. Можете да включите ежедневна проверка в GitHub. Вграденото инсталиране работи на macOS и с Linux AppImage. За архив `tar.gz` обновете ръчно.
 
 В стандартен режим само [Cua Driver](../cua-driver.md) стартира приложенията и управлява мишката и клавиатурата.
 
@@ -90,9 +90,9 @@
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-Тези скриншоти показват примерни данни за macOS. Проверките на разрешенията варират в зависимост от операционната система. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+Тези скриншоти показват примерни данни за macOS. Проверките на разрешенията варират в зависимост от операционната система. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="compare"></a>
 

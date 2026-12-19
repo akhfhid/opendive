@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Compilazione da codice sorgente](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Controlla gli aggiornamenti in **Settings → Preferences → Check for Updates** o dall’area di notifica. Puoi attivare un controllo giornaliero su GitHub. L’app installa gli aggiornamenti su macOS e con AppImage su Linux. Aggiorna manualmente il pacchetto `tar.gz`.
+Controlla gli aggiornamenti in **Settings → General → Check for Updates** o dall’area di notifica. Puoi attivare un controllo giornaliero su GitHub. L’app installa gli aggiornamenti su macOS e con AppImage su Linux. Aggiorna manualmente il pacchetto `tar.gz`.
 
 In modalità standard, solo [Cua Driver](../cua-driver.md) avvia le app e controlla mouse e tastiera, sia per i comandi locali sia per le azioni proposte dall’IA.
 
@@ -90,9 +90,9 @@ Le richieste più lunghe dipendono dal modello. Per il discorso offline utilizza
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-Questi screenshot mostrano esempi di dati su macOS. I controlli delle autorizzazioni variano a seconda del sistema operativo. [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+Questi screenshot mostrano esempi di dati su macOS. I controlli delle autorizzazioni variano a seconda del sistema operativo. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="compare"></a>
 

@@ -24,9 +24,9 @@
 
 [↓ OpenDive · Windows / macOS / Linux](https://elreco.github.io/opendive/download/) · [GitHub · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [सोर्स कोड से बनाएँ](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-**Settings → Preferences → Check for Updates** या ट्रे से अपडेट देखें। चाहें तो **Check GitHub daily for updates** चालू करें। Mac और Linux AppImage पर ऐप से इंस्टॉल करें। `tar.gz` को मैन्युअल रूप से अपडेट करें।
+**Settings → General → Check for Updates** या ट्रे से अपडेट देखें। चाहें तो **Check GitHub daily for updates** चालू करें। Mac और Linux AppImage पर ऐप से इंस्टॉल करें। `tar.gz` को मैन्युअल रूप से अपडेट करें।
 
 सामान्य मोड में स्थानीय कमांड और AI के सुझाए गए कामों के लिए सिर्फ़ [Cua Driver](../cua-driver.md) ऐप खोलता है और माउस व कीबोर्ड को नियंत्रित करता है।
 
@@ -73,7 +73,7 @@ Mac पर **Settings → Permissions → Microphone → Allow** चुनें
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 

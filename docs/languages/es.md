@@ -30,9 +30,9 @@ En el modo estándar, solo [Cua Driver](../cua-driver.md) abre aplicaciones y co
 
 [GNOME / Wayland · Ejecutar desde el código fuente](../linux.md#gnome-on-wayland)
 
-En Windows, Mac y la AppImage de Linux, elige **Check for Updates** en la bandeja o en **Settings → Preferences**. Puedes activar las comprobaciones diarias en GitHub. El archivo tar.gz se actualiza a mano.
+En Windows, Mac y la AppImage de Linux, elige **Check for Updates** en la bandeja o en **Settings → General**. Puedes activar las comprobaciones diarias en GitHub. El archivo tar.gz se actualiza a mano.
 
-**Windows** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows** · [Settings → Cursor → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 En Mac abre **Settings → Permissions → Microphone** y pulsa **Allow**. Si ya denegaste el permiso, activa OpenDive en **Privacy & Security → Microphone**, sal de la aplicación y vuelve a abrirla.
 
@@ -52,7 +52,7 @@ Sin cuenta, elige **Skip for now**, escribe `label Hola` y pulsa <kbd>Enter</kbd
 2. **Continue → Check all permissions**. En **Permissions**, revisa **Desktop control** (**Accessibility** en Mac) y **Screen capture**. **Microphone** es opcional. Los servicios en la nube pueden recibir capturas de pantalla y audio. Reinicia la aplicación en Mac si se te pide. Windows impide controlar ventanas con privilegios de administrador. Linux comprueba las herramientas instaladas.
 3. **Start listening** / **Use text only**. Elige voz o texto. Para modelos de texto pulsa **Save changes**. El proveedor y el modelo aparecen debajo del campo de entrada.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **Preferences**. Abre la barra con el atajo o desde la bandeja del sistema. La barra se aparta durante la tarea. Puedes cambiar el atajo en las preferencias.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **General**. Abre la barra con el atajo o desde la bandeja del sistema. La barra se aparta durante la tarea. Puedes cambiar el atajo en las preferencias.
 
 > [!IMPORTANT]
 > **Stop** termina la sesión. Con atajos globales, dos pulsaciones de <kbd>Esc</kbd> en un segundo también ocultan la barra.
@@ -72,9 +72,9 @@ En **Settings → Connection → Language**, elige español y prueba `Desplázat
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.10.0](https://github.com/elreco/opendive/releases/tag/v1.10.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Language](../screenshots/languages.png) · [Preferences](../screenshots/preferences.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
+[Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 
 <a id="commands"></a>
 
