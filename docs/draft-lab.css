@@ -1,0 +1,124 @@
+.draft-lab {
+  margin-block: 1.8rem;
+  background: #2b192a;
+  color: #fffaf2;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 16px 38px #5623021c;
+}
+.lab-top,
+.lab-editor > div:first-child,
+.lab-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab-top,
+.lab-editor > div:first-child {
+  justify-content: space-between;
+}
+.lab-top {
+  background:
+    linear-gradient(90deg, #261526eb, #27132466),
+    url(skyline.svg) center 76% / cover;
+  padding: 26px clamp(18px, 4vw, 36px);
+}
+.lab-top strong {
+  font-size: 1.6rem;
+  letter-spacing: -0.05em;
+}
+.lab-top span,
+.lab-panel label {
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+.lab-panel {
+  padding: clamp(18px, 4vw, 36px);
+}
+.lab-panel label {
+  display: block;
+  color: #ffceaa;
+}
+.lab-panel select,
+.lab-editor,
+.lab-panel button {
+  border-radius: 12px;
+}
+.lab-panel select {
+  display: block;
+  width: 100%;
+  padding: 12px 10px;
+  background: #422c40;
+  color: inherit;
+  border: 1px solid #906079;
+  font: inherit;
+  font-size: 0.93rem;
+  margin-block: 6px 20px;
+}
+.lab-editor {
+  padding: 20px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.lab-editor > div:first-child {
+  margin-bottom: 12px;
+}
+.lab-editor mark {
+  background: #ffc9a9;
+  padding: 0 4px;
+  color: inherit;
+}
+.lab-editor s {
+  color: #715765;
+}
+#badge {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--red);
+}
+.lab-actions {
+  margin-top: 20px;
+}
+.lab-panel button {
+  padding: 11px 16px;
+  background: #fff4e8;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 0;
+}
+#write-draft {
+  background: #ffad75;
+}
+#reset-draft {
+  color: #ffd7b6;
+  background: transparent;
+}
+.lab-panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.lab-panel button:enabled:hover {
+  text-decoration: underline;
+}
+.lab-panel :focus-visible {
+  outline: 3px solid #ffd7b6;
+  outline-offset: 3px;
+}
+#draft-report {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff36;
+  color: #ffe0c5;
+  min-height: 4.2em;
+  font-size: 0.94rem;
+}
+@media (max-width: 520px) {
+  .lab-actions button {
+    width: 100%;
+  }
+  .lab-panel select {
+    font-size: 0.85rem;
+  }
+}

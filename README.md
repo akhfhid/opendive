@@ -12,7 +12,7 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 > **Help build an open-source alternative to OpenAI Skydive.** Can you help an agent tell when a task is really finished? We welcome JavaScript tests, accessibility fixes and reports from macOS and Linux. You can start without an API key.
 >
-> [Watch a real Windows test (21s)](https://elreco.github.io/opendive/demo/draft-check.mp4) · [Help verify saves in Electron](https://github.com/elreco/opendive/issues/47)
+> [Try a broken Save button in your browser](https://elreco.github.io/opendive/guides/vibe-coding/#draft-lab) · [Watch a Windows test (21s)](https://elreco.github.io/opendive/demo/draft-check.mp4) · [How to verify the result](https://elreco.github.io/opendive/guides/verify-ai-actions/)
 >
 > [Good first issues](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Help wanted](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Roadmap](https://github.com/elreco/opendive/milestone/1) · [Meet the community](https://github.com/elreco/opendive/discussions/51)
 
@@ -45,7 +45,7 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 ## Connect a coding agent
 
-Use the [local MCP server](docs/mcp.md) with a stdio client. Each screen image and desktop action requires a separate approval. This feature is available from source and in builds that include the launcher.
+[Connect your coding assistant to the desktop](https://elreco.github.io/opendive/guides/desktop-mcp/) with OpenDive’s [local MCP server](docs/mcp.md) over stdio. Each screen image and desktop action requires a separate approval. This feature is available from source and in builds that include the launcher.
 
 ## Inside OpenDive
 

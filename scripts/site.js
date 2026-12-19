@@ -119,7 +119,13 @@ function publish(
   );
   meta("og:site_name", "OpenDive");
   meta("og:locale", lang === "fr" ? "fr_FR" : "en_US");
-  meta("og:type", video ? "video.other" : "website");
+  const article = extra.find((item) => item["@type"] === "TechArticle");
+  meta("og:type", video ? "video.other" : article ? "article" : "website");
+  tags.push(
+    '<link rel="alternate" type="application/rss+xml" title="OpenDive developer guides" href="' +
+      rel +
+      'guides/feed.xml">',
+  );
   meta("og:url", url);
   meta("og:title", title);
   meta("og:description", description);
@@ -271,10 +277,13 @@ function render(slug, title, description, body, options = {}) {
       )
       .replace(/href="#(demo|latency|questions)"/g, 'href="' + rel + '#$1"');
   const styles = ["site.css?v=6", "navigation.css", "guides.css"];
+  const lab = slug === "guides/vibe-coding/";
+  if (lab) styles.push("draft-lab.css");
   if (fr) styles.push("stage.css?v=3", "performance.css");
   if (fr || options.video) styles.push("players.css");
   const scripts = [
     "navigation.js",
+    ...(lab ? ["draft-lab.js"] : []),
     ...(fr ? ["site.js?v=6", "stage.js?v=3"] : []),
     ...(fr || options.video ? ["players.js?v=2"] : []),
   ];
@@ -354,13 +363,38 @@ render(
   french,
   { lang: "fr" },
 );
-const guides = ["commands", "voice", "offline", "desktop-control", "linux"].map(
-  (key) => {
-    const [name, title, description, , ...lines] = read(
-      "site/guides/" + key + ".md",
-    ).split("\n");
-    return { key, name, title, description, content: lines.join("\n") };
-  },
+const developerGuides = ["vibe-coding", "desktop-mcp", "verify-ai-actions"];
+const guides = [
+  ...developerGuides,
+  "commands",
+  "voice",
+  "offline",
+  "desktop-control",
+  "linux",
+].map((key) => {
+  const [name, title, description, , ...lines] = read(
+    "site/guides/" + key + ".md",
+  ).split("\n");
+  return { key, name, title, description, content: lines.join("\n") };
+});
+const published = "2026-12-19";
+save(
+  "guides/feed.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>OpenDive developer guides</title>
+<link>${base}guides/</link>
+<atom:link href="${base}guides/feed.xml" rel="self" type="application/rss+xml" />
+<description>Practical guides to desktop AI, MCP and testing apps built with coding agents.</description>
+<language>en</language>
+${guides
+  .map(({ key, name, description }) => {
+    const url = base + "guides/" + key + "/";
+    return `<item><title>${esc(name)}</title><link>${url}</link><guid>${url}</guid><description>${esc(description)}</description></item>`;
+  })
+  .join("\n")}
+</channel></rss>
+`,
 );
 const linksToGuides = (prefix, skip) =>
   guides
@@ -373,20 +407,21 @@ const linksToGuides = (prefix, skip) =>
 const parent = ["Guides", "guides/"];
 render(
   "guides/",
-  "OpenDive setup guides | Voice, offline AI and desktop control",
-  "Get started with OpenDive. Try commands without a model, choose a voice provider, check desktop permissions and set up offline speech recognition.",
+  "OpenDive guides | MCP, AI app testing and desktop control",
+  "Test a vibe-coded app, connect your coding assistant over MCP or set up OpenDive for voice and offline desktop control.",
   `
 <header class="guide-head"><div class="wrap"><div class="eyebrow">OpenDive · Documentation</div>
-<h1>Setup <em>guides.</em></h1>
-<p>Start with a typed command. The bundled <a href="desktop-control/">Cua Driver</a> handles app launches, clicks and typing. Add voice or vision when you need it.</p>
+<h1>OpenDive <em>guides.</em></h1>
+<p>Try a broken Save button in your browser, set up a coding assistant or learn how <a href="desktop-control/">Cua Driver</a> controls the desktop.</p>
 <a class="button" href="../download/">Download OpenDive ↓</a></div></header>
 <div class="wrap guide-list">${linksToGuides("")}
 <a href="../openai-skydive-alternative/"><strong>OpenDive vs OpenAI Skydive <span aria-hidden="true">↗</span></strong><span>Compare operating systems, account requirements and model choices.</span></a>
 </div>
-<div class="wrap further"><a href="../fr/" lang="fr">OpenDive en français</a><a href="${repo}/blob/main/docs/languages/README.md">Documentation in 74 languages ↗</a></div>`,
+<div class="wrap further"><a href="feed.xml">RSS feed ↗</a><a href="../fr/" lang="fr">OpenDive en français</a><a href="${repo}/blob/main/docs/languages/README.md">Documentation in 74 languages ↗</a></div>`,
   { kind: "CollectionPage", crumb: [parent] },
 );
 for (const { key, name, title, description, content } of guides) {
+  const developer = developerGuides.includes(key);
   const slug = "guides/" + key + "/",
     sections = [];
   const text = marked
@@ -414,7 +449,7 @@ for (const { key, name, title, description, content } of guides) {
     `<div class="wrap guide-body"><aside><nav aria-label="On this page">
 <a class="eyebrow" href="../">← All guides</a>${sections.join("\n")}<a href="../../download/">Download OpenDive ↓</a>
 </nav></aside>
-<article><div class="eyebrow"><a href="../">OpenDive guides</a> &nbsp; / &nbsp; ${esc(key.replaceAll("-", " "))}</div><h1>${esc(name)}</h1>${text}
+<article><div class="eyebrow"><a href="../">OpenDive guides</a> &nbsp; / &nbsp; ${esc(key.replaceAll("-", " "))}</div><h1>${esc(name)}</h1>${developer ? `<div class="guide-byline">OpenDive contributors · <time datetime="${published}">December 19, 2026</time> · Written with AI assistance</div>` : ""}${text}
 <a href="../../download/" class="button">Download OpenDive ↓</a></article></div>`,
     {
       kind: "WebPage",
@@ -423,6 +458,10 @@ for (const { key, name, title, description, content } of guides) {
         {
           "@type": "TechArticle",
           headline: name,
+          image: base + "social.png",
+          ...(developer
+            ? { datePublished: published, dateModified: published }
+            : {}),
           description,
           mainEntityOfPage: base + slug,
           about: app,

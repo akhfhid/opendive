@@ -8,6 +8,7 @@
 <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:site_name" content="OpenDive">
 <meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="OpenDive developer guides" href="../guides/feed.xml">
 <meta name="twitter:title" content="Where the milliseconds go in OpenDive · Engineering">
 <meta name="twitter:description" content="How OpenDive routes commands to Cua Driver, shares screen updates and checks targets. Explore earlier latency measurements with Whisper, Gemini Live and local models.">
 <meta name="twitter:image" content="https://elreco.github.io/opendive/inside-opendive/cover.png">
@@ -287,6 +288,7 @@
 <p>I want a small test app that opens a menu at a random moment during a sentence, moves a button and records when the right click lands. I’d count late clicks and wrong clicks, including every time I take over. That would give me a clock that starts with a visible change and ends inside the receiving app.</p>
 <p>Until then, my favorite result is still the recipe. I can say “scroll down,” get to the next step in a fraction of a second, and keep the whole page on my computer.</p>
 <h3>Try it on your machine</h3>
+<p>Try the <a href="../guides/vibe-coding/#draft-lab">interactive draft lab</a> or see <a href="../guides/verify-ai-actions/">what happens when a click succeeds and the check fails</a>.</p>
 <p><a href="https://github.com/elreco/opendive#build-from-source">Build OpenDive</a> · <a href="https://github.com/elreco/opendive/blob/main/docs/local.md">Set up a local model</a> · <a href="https://github.com/elreco/opendive/blob/main/docs/latency.md">Read the test methods</a></p>
 <p>From a checkout with Node.js 24, the first three commands below work without a model. The fourth needs a graphical session. The remaining commands need their respective local servers. The speech fixtures use macOS <code>say</code> and <code>afconvert</code>.</p>
 <pre><code class="language-sh">npm ci
