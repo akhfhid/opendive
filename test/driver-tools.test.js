@@ -357,3 +357,68 @@ test("only token inputs without conflicting selectors are independent of desktop
   ])
     assert(!windowTool(tool({ ...native, ...extra })));
 });
+test("bound edits distinguish replacement from typing without implicit fallback", async () => {
+  const schema = structuredClone(tools);
+  const batch = schema.get("run_steps").inputSchema.properties;
+  batch.delivery_mode = { enum: ["foreground", "background"] };
+  batch.steps.items.properties.tool.enum.push("type_text", "set_value");
+  schema.set(...entry("type_text", { text: { type: "string" } }));
+  const description = (live) =>
+    definitions(schema, live, true).find((t) => t.name === "run_steps")
+      .description;
+  assert.doesNotMatch(description(true), /set_value/);
+  schema.set(...entry("set_value", { value: { type: "string" } }));
+  for (const live of [true, false]) {
+    assert.match(description(live), /whole-field replacement/);
+    assert.match(description(live), /Never use it to insert or append/);
+  }
+  const typing = {
+    tool: "type_text",
+    args: { role: "Edit", name: "Reference", text: "more" },
+  };
+  for (const [foreground, phase] of [
+    [false, "action"],
+    [true, "action"],
+    [false, "expect"],
+  ]) {
+    const calls = [];
+    const output = await modelTool(
+      {
+        connect: async () => schema,
+        call: async (name, args) => {
+          calls.push({ name, args });
+          return {
+            ok: false,
+            executed: 2,
+            failed_step: 1,
+            steps: [
+              { index: 0, ok: true },
+              { index: 1, ok: false, phase, code: "background_unavailable" },
+            ],
+            observation: {
+              state: { tree_markdown: 'Edit "Reference" value="original"' },
+            },
+          };
+        },
+      },
+      request({ pid: 42, window_id: 7, steps: [click, typing] }),
+      new AbortController().signal,
+      async () => {},
+      undefined,
+      foreground,
+    );
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].name, "run_steps");
+    assert.deepEqual(calls[0].args.steps, [click, typing]);
+    assert.equal(
+      calls[0].args.delivery_mode,
+      foreground ? "foreground" : "background",
+    );
+    assert.equal(
+      output.includes("whole-field replacement"),
+      !foreground && phase === "action",
+    );
+    assert.match(output, /original/);
+    assert.match(output, /Never replay/);
+  }
+});

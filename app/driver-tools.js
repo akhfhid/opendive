@@ -84,6 +84,19 @@ for (const name of tokenTools)
       " on a fresh element_token from get_window_state. Use desktop for normalized coordinates.",
     tokenFields.join(" "),
   ];
+// Do not rewrite an insertion into a whole-field replacement. The model
+// knows which effect was requested, the driver knows which tools exist.
+function editGuidance(tools) {
+  const names =
+    tools.get("run_steps")?.inputSchema?.properties?.steps?.items?.properties
+      ?.tool?.enum;
+  if (
+    !names?.includes("set_value") ||
+    !tools.get("set_value")?.inputSchema?.properties?.value
+  )
+    return "";
+  return " For an explicit whole-field replacement on a control offering set_value, use set_value with args.value directly, without a focus click. Verify the resulting value. Never use it to insert or append text.";
+}
 function definitions(tools, live = false, bound = false) {
   const result = bound ? [] : [tool];
   for (const [name, [description, keys]] of Object.entries(direct)) {
@@ -197,7 +210,8 @@ function definitions(tools, live = false, bound = false) {
       name,
       description:
         bound && name === "run_steps"
-          ? "Run background steps in the selected window only. Inspect it first. Use a fresh element_token or a role and name. Stop before a decision. Omit expect when the next state is uncertain. Inspect the returned observation to determine the result."
+          ? "Run background steps in the selected window only. Inspect it first. Use a fresh element_token or a role and name. Stop before a decision. Omit expect when the next state is uncertain. Inspect the returned observation to determine the result." +
+            editGuidance(tools)
           : description,
       parameters: {
         type: "object",
@@ -257,6 +271,7 @@ function plan(tools, name, args) {
 module.exports = {
   tokenTools,
   tokenFields,
+  editGuidance,
   plan,
   catalog,
   definitions,
