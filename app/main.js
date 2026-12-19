@@ -1121,10 +1121,10 @@ function listeningTip() {
     ? tr("OpenDive · Sharing screen and microphone")
     : tr("OpenDive · Listening");
 }
+const { uncertainResult, reminder } = require("./turn-result");
 function finish(message, replyProvider, outcome) {
   const skipped = journal.active?.remaining?.length;
-  const last = journal.active?.steps.at(-1);
-  const uncertain = last?.sequence && last.state === "Unconfirmed";
+  const uncertain = uncertainResult(journal.active);
   const verified = !guard.resultPending && !skipped && !uncertain;
   if (guard.awaitingScreen)
     message = tr(
@@ -1138,17 +1138,9 @@ function finish(message, replyProvider, outcome) {
     );
   else if (guard.unverified)
     message = tr("No visible change. Check the result before continuing.");
-  else if (uncertain)
-    message = [
-      message,
-      "Check the last change in the app before retrying. It may have already run.",
-    ]
-      .filter(Boolean)
-      .join("\n");
+  else if (uncertain) message = uncertain;
   else if (skipped && outcome !== "Check result")
-    message = [message, "Part of the plan was skipped. Check the result."]
-      .filter(Boolean)
-      .join("\n");
+    message = "Part of the plan was skipped. Check the result.";
   // Only an explicit correction in the same live Whisper session may
   // consume this context. Never retain audio, target IDs or approvals.
   if (
@@ -1596,6 +1588,9 @@ async function executeNative(step, batch, signal, target, desktopReview) {
       } else if (report.checked) entry.state = "Verified";
     },
     !target && journal.active?.provider !== "mcp",
+    (verified) => {
+      entry.state = verified ? "Verified" : "Unconfirmed";
+    },
   );
   signal.throwIfAborted();
   if (entry.state === "Dispatching") entry.state = "Sent";
@@ -2088,7 +2083,12 @@ function connect() {
       ["api", "gemini", "routerlive"].includes(mode)
         ? (data) => {
             // Live audio can arrive before finish() corrects an unverified claim.
-            if (!data || (!guard.resultPending && !journal.active?.remaining))
+            if (
+              !data ||
+              (!guard.resultPending &&
+                !journal.active?.remaining &&
+                !uncertainResult(journal.active))
+            )
               ui("speaker", data);
           }
         : undefined,
@@ -2132,10 +2132,7 @@ function connect() {
       if (share) interruption = null;
       const steps = journal.active?.steps;
       // Gemini Live already includes the current request in the tool result.
-      const current =
-        steps?.length &&
-        !liveModels[mode] &&
-        require("./turn-result").reminder(goal);
+      const current = steps?.length && !liveModels[mode] && reminder(goal);
       return [
         hint,
         recent,
@@ -2186,7 +2183,11 @@ function connect() {
         watchEscape();
       }
       if (streaming) {
-        if (!guard.resultPending && !journal.active?.remaining)
+        if (
+          !guard.resultPending &&
+          !journal.active?.remaining &&
+          !uncertainResult(journal.active)
+        )
           replies.preview(text);
       } else status(text);
     },

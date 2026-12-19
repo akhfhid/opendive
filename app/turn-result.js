@@ -19,4 +19,29 @@ function reminder(goal) {
     : "";
 }
 
-module.exports = { unconfirmed, skipped, reminder };
+// An unrelated read or a wait cannot turn an inconclusive native check
+// into a successful one. No raw target data is retained in the journal.
+function uncertainResult(task) {
+  const last = task?.steps?.findLast(
+    (s) => s.action === "verify_state" || s.sequence,
+  );
+  if (!last) return;
+  if (last.action === "verify_state") {
+    if (last.state !== "Verified")
+      return "The requested check did not confirm the result. Inspect the window before repeating any action.";
+    return;
+  }
+  if (
+    last.state === "Unconfirmed" ||
+    (last.sequence.limited && !last.sequence.checked)
+  ) {
+    const { sent, total } = last.sequence;
+    return (
+      (sent == null
+        ? "Dispatch count unknown."
+        : sent + " of " + total + " steps sent.") +
+      " The final result is unconfirmed. Check the app before repeating any action."
+    );
+  }
+}
+module.exports = { unconfirmed, skipped, reminder, uncertainResult };
