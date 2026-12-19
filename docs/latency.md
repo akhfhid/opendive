@@ -287,7 +287,7 @@ A sequence avoided one target check and one execution call in this small sample.
 
 On Windows x64 10.0.26300 with Cua 0.77.1, run `node scripts/start.js scripts/check-native-batch.js --interrupt --force-renderer-accessibility --disable-gpu`. A control run delivers two clicks. A second button becomes ready 400 ms after the first click. Ten runs abort the native request after the first handler fires. The window records actual click times through the second step's timeout. Residual time is zero when no click arrives after cancellation.
 
-Before the fix, the request rejected in 1 ms but a second click arrived **479 ms after cancellation** (one failed run). After the fix, 10/10 runs delivered exactly one click with no later input. Residual time p50/p95 was 0/0 ms. Request rejection took 1/2 ms. This measures the abort signal at the driver boundary. It excludes speech detection, key handling, UI latency and gestures already delivered to the OS. The macOS embedded host was not tested here.
+Before the fix, the request rejected in 1 ms but a second click arrived **479 ms after cancellation** (one failed run). After the fix, 10/10 runs delivered exactly one click with no later input. Residual time p50/p95 was 0/0 ms. The first local run measured 1/2 ms to request rejection. Repeating the test with click times and the cancellation marker on the same renderer clock gave 0/1 ms to rejection (rounded) and again zero trailing clicks. This measures the abort signal at the driver boundary. It excludes speech detection, key handling, UI latency and gestures already delivered to the OS. The macOS embedded host was not tested here.
 
 ### Live ChatGPT on isolated tasks
 

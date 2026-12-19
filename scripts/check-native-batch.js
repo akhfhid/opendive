@@ -159,9 +159,9 @@ async function checkStop(driver, win, target) {
   // A second button becomes available only after the first click. Compare
   // a complete control run with interruptions of the very same native plan.
   const source = `<title>Interrupt fixture</title><button onclick="
-    window.events.push(Date.now());
+    window.events.push(performance.now());
     setTimeout(() => document.querySelectorAll('button')[1].textContent='Continue', 400)
-  ">Begin</button><button onclick="window.events.push(Date.now())">Pending</button>
+  ">Begin</button><button onclick="window.events.push(performance.now())">Pending</button>
   <script>window.events=[]</script>`;
   const events = () =>
     win.webContents.executeJavaScript("window.events.slice()");
@@ -213,18 +213,24 @@ async function checkStop(driver, win, target) {
     const deadline = performance.now() + 3000;
     while (!(await events()).length && performance.now() < deadline)
       await wait(8);
-    const stop = Date.now();
+    // Mark the boundary on the same monotonic clock as the handlers.
+    // The marker precedes abort, so even a click in transit counts.
+    const marker = await win.webContents.executeJavaScript(
+      "({at:performance.now(),count:window.events.length})",
+    );
+    const stop = performance.now();
     abort.abort();
     assert.equal(await pending, false);
-    const settledMs = Date.now() - stop;
+    const settledMs = Math.round(performance.now() - stop);
+    assert.equal(marker.count, 1);
     await driver.close();
     await wait(1300);
     const hits = await events();
     const row = {
       n,
       hits: hits.length,
-      afterStop: hits.filter((t) => t > stop).length,
-      lastInputMs: Math.max(0, hits.at(-1) - stop),
+      afterStop: hits.length - marker.count,
+      lastInputMs: Math.max(0, hits.at(-1) - marker.at),
       settledMs,
     };
     console.log(JSON.stringify(row));
