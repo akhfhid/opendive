@@ -1493,6 +1493,8 @@ app
     const originalCursor = screen.getCursorScreenPoint;
     const originalTyping = driver.typing;
     const originalWrite = clipboard.write;
+    const originalActive = driver.active;
+    const originalOwnFocus = driver.ownFocus;
     let items;
     const intercept = async (entries) => {
       items = entries;
@@ -1510,6 +1512,13 @@ app
       driver.typing = () => false;
       clipboard.write = intercept;
       assert.equal(clipboard.write, intercept);
+      // The canvas and input are synthetic. A hosted Windows desktop can
+      // briefly keep the hidden bar in the foreground. Real HWND handoff
+      // is exercised independently by check-windows-focus.js.
+      if (process.platform === "win32") {
+        driver.active = () => 1n;
+        driver.ownFocus = () => false;
+      }
       bar.hide();
       await send("screenshot");
       await check('$("answer").textContent==="Screenshot copied"');
@@ -1575,6 +1584,8 @@ app
       screen.getCursorScreenPoint = originalCursor;
       driver.typing = originalTyping;
       clipboard.write = originalWrite;
+      driver.active = originalActive;
+      driver.ownFocus = originalOwnFocus;
       bar.showInactive();
     }
     console.log("Screenshot clipboard item passed");
