@@ -83,7 +83,11 @@ function replyVoice(config, provider) {
 }
 const liveModels = {
   gemini: ["gemini-4-live", "gemini-3.8-live"],
-  routerlive: ["google/gemini-3.8-live"],
+  routerlive: [
+    "google/gemini-3.8-live",
+    "google/gemini-live-1",
+    "openai/gpt-realtime-2.1",
+  ],
 };
 const defaults = {
   api: "gpt-realtime-2.1",

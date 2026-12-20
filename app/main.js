@@ -2896,7 +2896,12 @@ ipcMain.handle("voice", async (event, automatic = false) => {
       provider() === "chatgpt" && !config.localVoice
         ? tr("Connecting to ChatGPT…")
         : liveModels[provider()]
-          ? tr("Connecting to Gemini Live…")
+          ? provider() === "routerlive" &&
+            !modelSettings(config, providerEnv)[provider()]?.startsWith(
+              "google/",
+            )
+            ? tr("Connecting to OpenRouter Live…")
+            : tr("Connecting to Gemini Live…")
           : provider() === "openrouter"
             ? tr("Preparing OpenRouter…")
             : provider() === "minicpm"
