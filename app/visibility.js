@@ -45,13 +45,18 @@ class Visibility {
   }
 }
 
-function watchActiveWindow(win, onActive, intervalMs = 200) {
+function watchActiveWindow(
+  win,
+  onActive,
+  intervalMs = 200,
+  focused = () => win.isFocused(),
+) {
   const timer = setInterval(() => {
     if (win.isDestroyed()) {
       clearInterval(timer);
       return;
     }
-    if (!win.isFocused()) onActive();
+    if (!focused()) onActive();
   }, intervalMs);
   timer.unref?.();
   return () => clearInterval(timer);

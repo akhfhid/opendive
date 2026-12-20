@@ -113,6 +113,7 @@ const {
   usesPointer,
   movedDuringAction,
   watchMovement,
+  barFocused,
   releaseBar,
   releaseMacBar,
   releaseReason,
@@ -734,7 +735,8 @@ const guard = new Guard({
       // A non-input MCP permission can be opened from the bar itself.
       // Keep that focus stable through key-up. Desktop steps still require
       // an external foreground target before dispatch.
-      const focused = proposal.permissionOnly === true && bar.isFocused();
+      const focused =
+        proposal.permissionOnly === true && barFocused(bar, driver);
       await driver.waitForApprovalRelease({
         signal: proposal.signal,
         interrupted: () =>
@@ -1103,7 +1105,7 @@ function position(height) {
 async function show() {
   if (!bar || bar.isDestroyed()) return;
   if (visibility) visibility.parked = false;
-  if (!bar.isFocused()) {
+  if (!barFocused(bar, driver)) {
     if (waylandOnly) {
       if (busy) stop();
       const { signal } = guard;
@@ -1202,7 +1204,7 @@ async function testSharing() {
 async function release(forVoice = false, needsTarget = true, workflow = false) {
   await share();
   if (!bar || bar.isDestroyed()) return;
-  if (!bar.isFocused() && !driver.ownFocus?.()) {
+  if (!barFocused(bar, driver) && !driver.ownFocus?.()) {
     if (driver.gnome) await driver.release();
     return;
   }
@@ -1223,10 +1225,10 @@ async function release(forVoice = false, needsTarget = true, workflow = false) {
     await delay(70);
     if (token !== epoch || bar.isDestroyed()) return;
     // The workflow guard permits labels while focused and refuses mixed input.
-    if (workflow && bar.isFocused()) return;
+    if (workflow && barFocused(bar, driver)) return;
     if (
       needsTarget &&
-      (bar.isFocused() || (target && driver.active() !== target))
+      (barFocused(bar, driver) || (target && driver.active() !== target))
     )
       throw Error(
         forVoice
@@ -1541,7 +1543,12 @@ function arm() {
         bar,
         true,
       );
-      if (reason === focusBusy && goal && bar.isFocused() && !reviewing())
+      if (
+        reason === focusBusy &&
+        goal &&
+        barFocused(bar, driver) &&
+        !reviewing()
+      )
         return;
       if (adaptive && reason) {
         // Keep the turn, but retire this observation before the next input.
@@ -3044,7 +3051,7 @@ async function waylandCommand(event, input) {
 async function waitInputRelease(token, deferMouse) {
   const origin = screen.getCursorScreenPoint();
   const window = driver.active?.();
-  const focused = bar?.isFocused();
+  const focused = barFocused(bar, driver);
   await driver.waitForEnterRelease({
     signal: guard.signal,
     deferMouse,
@@ -3505,10 +3512,12 @@ else
       // can miss the app the user just selected between two timer ticks.
       if (!mac) bar.hookWindowMessage(0x0021, remember);
       remember();
-      stopActiveWatch = watchActiveWindow(bar, remember);
+      stopActiveWatch = watchActiveWindow(bar, remember, 200, () =>
+        barFocused(bar, driver),
+      );
     }
     const toggle = () => {
-      if (bar.isFocused()) {
+      if (barFocused(bar, driver)) {
         stop();
         bar.hide();
       } else show();

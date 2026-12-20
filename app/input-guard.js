@@ -229,14 +229,24 @@ function waitForEnterRelease(held, options) {
   return waitForRelease(held, [13], options);
 }
 
+// On Windows Electron can retain focus within its own thread after another
+// process has already taken the foreground. Match the HWND used for dispatch.
+function barFocused(bar, driver, platform = process.platform) {
+  if (platform === "win32" && bar?.getNativeWindowHandle && driver.active) {
+    const active = driver.active();
+    if (active) return active === bar.getNativeWindowHandle().readBigUInt64LE();
+  }
+  return bar?.isFocused();
+}
+
 // Only during the initial handoff. Later focus changes must still pause work.
 function releaseBar(bar, driver, previous) {
   // The operating system may refuse activation once the bar has blurred.
   // Request the known window while we still own foreground activation.
   if (previous) driver.focus(previous);
-  if (!bar.isFocused()) return;
+  if (!barFocused(bar, driver)) return;
   bar.blur();
-  if (bar.isFocused() && bar.isVisible()) {
+  if (barFocused(bar, driver) && bar.isVisible()) {
     // Windows can yield activation without changing visibility.
     bar.setFocusable(false);
     try {
@@ -268,7 +278,7 @@ async function releaseMacBar(
 function releaseReason(bar, driver, window, origin, current, mode, focused) {
   if (
     bar?.isDestroyed() ||
-    bar?.isFocused() !== focused ||
+    barFocused(bar, driver) !== focused ||
     !window ||
     driver.active?.() !== window
   )
@@ -307,7 +317,7 @@ function pauseReason(moved, driver, bar, waiting = false) {
   if (moved) return "Paused \u00b7 Pointer moved";
   if (driver.mouseDown?.()) return mouseHeld;
   if (driver.typing(waiting)) return keyboardBusy;
-  if (bar.isFocused() || driver.ownFocus?.()) return focusBusy;
+  if (barFocused(bar, driver) || driver.ownFocus?.()) return focusBusy;
   return null;
 }
 
@@ -315,6 +325,7 @@ module.exports = {
   InputPause,
   guardInput,
   usesPointer,
+  barFocused,
   releaseBar,
   releaseMacBar,
   releaseReason,
