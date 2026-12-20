@@ -8,10 +8,10 @@
 
 **OpenDive ndimbal la bu AI bu ñuy jëfandikoo ci macOS, Windows ak Linux te doo fey dara.** Waxal walla nga bind ngir mu ubbi porogaraam yi, bës ci butoŋ yi te bind ci palanteer yu wuute. Jëfandikool [ChatGPT](#connections) jaarale ko ci Codex walla tànnal [Gemini Live](#connections). Boo amul internet, jëfandikool [Ollama](#local) ak [Whisper](#local).
 
-**[Yebbil OpenDive](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Tàmbali liggéey](#quick-start) · [Wuute gi nekk ci diggante OpenDive ak OpenAI Skydive](#compare)
+**[Yebbil OpenDive](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Tàmbali liggéey](#quick-start) · [Wuute gi nekk ci diggante OpenDive ak OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Seetal yeesal yi ci **Settings → General → Check for Updates** walla ci bér
 
 1. Soo amul kont, tànnal **Skip for now**. Bindal `label Salaam`, bës <kbd>Enter</kbd>. Nuyoo bi dina feeñ. Bindal `open downloads` ngir ubbi wayndare Downloads.
 2. Ngir wax walla laaj lu jëm ci seetu bi, ubbil **Settings → Connection** te tànn **Voice** walla **Live audio + video**. Gemini 4 Live moo jiitu boo amee caabi Google AI Studio. OpenDive mën na gis sa dugg ChatGPT ci Codex. Tànnal **Continue → Check all permissions**. Ci Mac may **Accessibility** ak **Screen Recording**, ubbiwaat su ko laajee. Mayal **Microphone** ngir wax. Windows mënta jiite palanteer yu am sañ-sañu admin. Linux dina seet jumtukaayi biro bi.
-3. Tànnal **Start listening** walla **Use text only**. Ngir model bu bind, tànnal **Save changes**. Joxekat ak model bi dañuy feeñ ci suufu bérabu bind bi. Ubbil barr bi ak <kbd>Ctrl</kbd> + <kbd>Space</kbd> walla **Show OpenDive** ci bérabu màndarga sistem bi. Barr bi dafay nëbbu buy liggéey. Seetal **Preferences** su gàttal yi daje.
+3. Tànnal **Start listening** walla **Use text only**. Ngir model bu bind, tànnal **Save changes**. Joxekat ak model bi dañuy feeñ ci suufu bérabu bind bi. Ubbil barr bi ak <kbd>Ctrl</kbd> + <kbd>Space</kbd> walla **Show OpenDive** ci bérabu màndarga sistem bi. Barr bi dafay nëbbu buy liggéey. Seetal **General** su gàttal yi daje.
 
 Ci Mac, tànnal **Settings → Permissions → Microphone → Allow**. Bu ñu ko teree, may OpenDive sañ-sañ ci **Privacy & Security → Microphone** ci macOS. Tëjal porogaraam bi ba noppi ubbiwaat ko.
 
 ### Jëfandikool sa làkk
 
-Ubbil **Settings → Connection → Language**. Tànnal **Automatic** ngir soppi làkk walla tànn Wolof. Jéemal `Looy gis?` ak model bu dégg Wolof. Ndigeel yi ci suuf dañuy dox te soxlawuñu model.
+Ubbil **Settings → Voice & language → Language**. Tànnal **Automatic** ngir soppi làkk walla tànn Wolof. Jéemal `Looy gis?` ak model bu dégg Wolof. Ndigeel yi ci suuf dañuy dox te soxlawuñu model.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Bësal **Stop** ci barr bi walla ci bérabu màndarga yi ngir taxawal séddoo la
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

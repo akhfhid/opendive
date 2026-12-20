@@ -61,7 +61,7 @@ OpenDive stores names and step templates as plain text in `workflows.json` in it
 
 ## Preview and correct a request
 
-Enable **Simulate actions** in **Settings → Workspace** to see a first batch without acting. A simulation cannot show later steps that depend on the result of a real action. Disable simulation before running the request. The setting resets on quit. A remote model may receive your prompt, microphone input or screenshots and charge for processing.
+Select **Dry run** in the companion to see a first batch without acting. A simulation cannot show later steps that depend on the result of a real action. Switch to **Drive** before running the request in the foreground. The setting resets on quit. A remote model may receive your prompt, microphone input or screenshots and charge for processing.
 
 Use **Change request** while a model is working from text or an available transcript. It cancels pending work. Submit the revised instruction with the previous goal and kinds of input already sent. This does not undo actions. For a live voice request with no transcript, use **Stop** and ask again.
 
@@ -185,6 +185,6 @@ After an input that should affect the screen, OpenDive checks for a visible resp
 
 ### Work while another app has focus
 
-In Workspace, select **Find background windows** under **Work area** and choose an open, supported window. The selection lasts until you exit background mode or quit OpenDive. The agent uses controls from that window and will not redirect clicks to the foreground. Stop still cancels work. If the window closes or the app cannot accept background input, OpenDive may need you to intervene.
+Select **Background** in the companion and choose an open, supported window. The selection lasts until you exit background mode or quit OpenDive. The agent uses controls from that window and will not redirect clicks to the foreground. Stop still cancels work. If the window closes or the app cannot accept background input, OpenDive may need you to intervene.
 
 For foreground work, **Adaptive** with **Never ask** lets a brief key press or mouse button press during planning invalidate the pending plan. OpenDive waits for quiet in the original window and requests a fresh observation. Changing windows, ongoing input, and input during dispatch can still stop the task.

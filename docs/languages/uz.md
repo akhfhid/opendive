@@ -8,10 +8,10 @@
 
 **OpenDive — macOS, Windows va Linux uchun bepul sun’iy intellekt yordamchisi.** Ovoz yoki matn orqali undan ilovalarni ochish, turli oynalarda tugmalarni bosish va matn kiritishni so‘rang. [ChatGPT](#connections)’dan Codex orqali foydalaning yoki [Gemini Live](#connections)’ni tanlang. Internetsiz ishlash uchun [Ollama](#local) va [Whisper](#local)’dan foydalaning.
 
-**[Yuklab olish](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Tez boshlash](#quick-start) · [OpenDive va OpenAI Skydive taqqoslanishi](#compare)
+**[Yuklab olish](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Tez boshlash](#quick-start) · [OpenDive va OpenAI Skydive taqqoslanishi](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@ Hisobsiz sinash uchun **Skip for now** tugmasini bosing, `label Salom` yozing va
 
 1. Ovozli boshqaruv yoki ekran bo‘yicha savollar uchun **Connection** bo‘limini oching. Google AI Studio kaliti bo‘lsa, **Gemini 4 Live** tanlanadi. OpenDive sozlangan xizmatni yoki Codex’dagi ChatGPT seansini ham aniqlaydi. Ovoz ishlatish uchun **Voice** yoki **Live audio + video** belgili modelni tanlang.
 2. **Continue → Check all permissions** tugmasini bosing. Mac’da **Accessibility** va **Screen Recording** ruxsatini bering, so‘ralsa OpenDive’ni qayta oching. Windows administrator huquqida ochilgan oynalarni boshqara olmaydi. Linux’da ish stoli vositalari tekshiriladi. Ovoz uchun **Microphone** ruxsatini bering.
-3. **Start listening** yoki **Use text only** tanlang. Matn modeli uchun **Save changes** tugmasini bosing. Model nomi yozuv maydoni ostida turadi. Uni **Settings → Connection** bo‘limida almashtirish mumkin. Panelni <kbd>Ctrl</kbd> + <kbd>Space</kbd> yoki tizim tepsisidagi **Show OpenDive** orqali oching. Ish paytida panel yo‘ldan chetga chiqadi. Klavishlar to‘qnashsa **Preferences** bo‘limini tekshiring.
+3. **Start listening** yoki **Use text only** tanlang. Matn modeli uchun **Save changes** tugmasini bosing. Model nomi yozuv maydoni ostida turadi. Uni **Settings → Connection** bo‘limida almashtirish mumkin. Panelni <kbd>Ctrl</kbd> + <kbd>Space</kbd> yoki tizim tepsisidagi **Show OpenDive** orqali oching. Ish paytida panel yo‘ldan chetga chiqadi. Klavishlar to‘qnashsa **General** bo‘limini tekshiring.
 
 Mac’da **Settings → Permissions → Microphone → Allow** ni tanlang. Avval ruxsat berilmagan bo‘lsa, macOS’dagi **Privacy & Security → Microphone** bo‘limida OpenDive’ga ruxsat bering, so‘ng ilovani to‘liq yopib qayta oching.
 
@@ -59,13 +59,13 @@ Mac’da **Settings → Permissions → Microphone → Allow** ni tanlang. Avval
 
 ### O‘zbek tilida ishlash
 
-**Settings → Connection → Language** bo‘limiga o‘ting. Til avtomatik aniqlanishi uchun **Automatic**, qisqa ovozli buyruqlar va javoblar uchun o‘zbek tilini tanlang. `Pastga aylantir` · `Yuqoriga aylantir` · `Kalkulyatorni och` · `Brauzerni och` buyruqlari mahalliy bajariladi. Nutq va murakkab so‘rovlarni tushunish modelga bog‘liq.
+**Settings → Voice & language → Language** bo‘limiga o‘ting. Til avtomatik aniqlanishi uchun **Automatic**, qisqa ovozli buyruqlar va javoblar uchun o‘zbek tilini tanlang. `Pastga aylantir` · `Yuqoriga aylantir` · `Kalkulyatorni och` · `Brauzerni och` buyruqlari mahalliy bajariladi. Nutq va murakkab so‘rovlarni tushunish modelga bog‘liq.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## Interfeys
 
-Rasmlarda macOS va namunaviy ma’lumotlar bor. Ruxsat tekshiruvi operatsion tizimga bog‘liq. **Preferences** orqali tugmalar, sichqoncha tezligi va o‘z ko‘rsatmalaringizni sozlaysiz.
+Rasmlarda macOS va namunaviy ma’lumotlar bor. Ruxsat tekshiruvi operatsion tizimga bog‘liq. **General · Cursor · Memory** orqali tugmalar, sichqoncha tezligi va o‘z ko‘rsatmalaringizni sozlaysiz.
 
 | Tez boshlash | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ Rasmlarda macOS va namunaviy ma’lumotlar bor. Ruxsat tekshiruvi operatsion tiz
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

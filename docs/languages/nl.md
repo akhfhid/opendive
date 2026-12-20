@@ -8,10 +8,10 @@
 
 **OpenDive is een gratis AI-assistent voor macOS, Windows en Linux.** Zeg of typ welke apps OpenDive moet openen, waar het moet klikken en wat het in verschillende vensters moet typen. Gebruik [ChatGPT](#connections) via Codex of kies [Gemini Live](#connections). Met [Ollama](#local) en [Whisper](#local) kun je offline werken.
 
-**[Downloaden en installeren](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Eerste keer starten](#quick-start) · [OpenDive en OpenAI Skydive vergeleken](#compare)
+**[Downloaden en installeren](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Eerste keer starten](#quick-start) · [OpenDive en OpenAI Skydive vergeleken](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Kies zonder account **Skip for now**, typ `label Hallo` en druk op <kbd>Enter</k
 
 Kies op de Mac **Settings → Permissions → Microphone → Allow**. Als je de toegang eerder hebt geweigerd, geef OpenDive toestemming in de macOS-instellingen onder **Privacy & Security → Microphone**. Sluit de app helemaal af en open hem opnieuw.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Open de balk met de sneltoets of het systeemvakmenu. Tijdens het werk gaat de balk uit de weg. Pas de sneltoets in **Preferences** aan als deze al in gebruik is.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Open de balk met de sneltoets of het systeemvakmenu. Tijdens het werk gaat de balk uit de weg. Pas de sneltoets in **General** aan als deze al in gebruik is.
 
 > [!IMPORTANT]
 > **Stop** — Beëindig de sessie vanuit de balk of het systeemvak. Gemini Live en MiniCPM Live delen het microfoongeluid en het hoofdscherm ook als je niets zegt. MiniCPM verwerkt de stream lokaal. **Listen automatically on launch** — Met deze instelling begint het delen zodra je OpenDive opent. Sluit privévensters en houd de acties in de gaten. [Privacy en gegevensstromen](../../SECURITY.md)
@@ -61,7 +61,7 @@ Kies op de Mac **Settings → Permissions → Microphone → Allow**. Als je de 
 
 ### Taal en lokale opdrachten
 
-**Settings → Connection → Language** — Kies je taal voor korte stemopdrachten en antwoorden, of gebruik automatische detectie om van taal te wisselen. **Automatic** · [Bouwen vanuit de broncode](#build-from-source) · [Taalverkiezer](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Kies je taal voor korte stemopdrachten en antwoorden, of gebruik automatische detectie om van taal te wisselen. **Automatic** · [Bouwen vanuit de broncode](#build-from-source) · [Taalverkiezer](../screenshots/languages.png)
 
 Typ deze voorbeelden in de balk om ze zonder model uit te voeren. `Scroll omlaag` · `Scroll omhoog` · `Open de rekenmachine` · `Open de browser`
 
@@ -90,7 +90,7 @@ Langere aanvragen zijn afhankelijk van het model. Voor offline spraak gebruik mu
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Deze screenshots tonen voorbeeldgegevens op macOS. Toestemmingscontroles variëren per besturingssysteem. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

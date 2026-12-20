@@ -8,10 +8,10 @@
 
 **OpenDive, macOS, Windows ve Linux için ücretsiz bir yapay zekâ asistanıdır.** Hangi uygulamaları açacağını, nereye tıklayacağını ve farklı pencerelere ne yazacağını sesle veya metinle belirtin. [ChatGPT](#connections)’yi Codex üzerinden kullanın ya da [Gemini Live](#connections)’ı seçin. [Ollama](#local) ve [Whisper](#local) ile çevrimdışı çalışabilirsiniz.
 
-**[İndirme](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [İlk kurulum](#quick-start) · [OpenDive ve OpenAI Skydive karşılaştırması](#compare)
+**[İndirme](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [İlk kurulum](#quick-start) · [OpenDive ve OpenAI Skydive karşılaştırması](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Standart modda hem yerel komutlar hem de yapay zekânın önerdiği işlemler i�
 
 1. Hesap açmadan denemek için **Skip for now** düğmesine tıklayın, `label Merhaba` yazın ve <kbd>Enter</kbd> tuşuna basın. Ekranda bir selamlama belirecek. İndirilenler klasörünü açmak için `open downloads` yazın.
 2. Sesli komut veya ekranla ilgili sorular için **Settings → Connection** bölümünü açın. **Voice** veya **Live audio + video** yazan bir model seçin. Google AI Studio anahtarıyla önerilen model Gemini 4 Live’dır. OpenDive daha önce yapılandırılmış bir sağlayıcıyı veya Codex oturumunu da algılayabilir. **Continue → Check all permissions** ile izinleri denetleyin. Mac’te **Accessibility** ve **Screen Recording** izinlerini verin, istendiğinde uygulamayı yeniden açın. Ses için **Microphone** izni gerekir. Windows’ta yükseltilmiş yetkiyle açılan pencereler denetlenemez. Linux’ta gerekli araçlar denetlenir.
-3. **Start listening** veya **Use text only** seçin. Metin modeli için **Save changes** düğmesini kullanın. Sağlayıcı ile model girişin altında görünür. Çubuğu <kbd>Ctrl</kbd> + <kbd>Space</kbd> ya da sistem tepsisindeki **Show OpenDive** ile açın. İşlem sırasında çubuk gizlenir. Kısayol çakışırsa **Preferences** bölümüne bakın.
+3. **Start listening** veya **Use text only** seçin. Metin modeli için **Save changes** düğmesini kullanın. Sağlayıcı ile model girişin altında görünür. Çubuğu <kbd>Ctrl</kbd> + <kbd>Space</kbd> ya da sistem tepsisindeki **Show OpenDive** ile açın. İşlem sırasında çubuk gizlenir. Kısayol çakışırsa **General** bölümüne bakın.
 
 Mac’te **Settings → Permissions → Microphone → Allow** seçeneğini kullanın. İzin reddedildiyse macOS’ta **Privacy & Security → Microphone** bölümünden OpenDive’a izin verin, uygulamadan tamamen çıkıp yeniden açın.
 
 ### Kendi dilinizde kullanın
 
-**Settings → Connection → Language** bölümünü açın. Birden fazla dil arasında geçiş için **Automatic** seçeneğini kullanın, kısa sesli komut ve yanıtlar için Türkçeyi seçin. `Aşağı kaydır` komutu model kullanmadan sayfayı kaydırır. Daha karmaşık istekler için Türkçeyi anlayan bir model seçin.
+**Settings → Voice & language → Language** bölümünü açın. Birden fazla dil arasında geçiş için **Automatic** seçeneğini kullanın, kısa sesli komut ve yanıtlar için Türkçeyi seçin. `Aşağı kaydır` komutu model kullanmadan sayfayı kaydırır. Daha karmaşık istekler için Türkçeyi anlayan bir model seçin.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Yerel komutları yazmadan önce etkin akışı kapatmak için çubuktan veya sis
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

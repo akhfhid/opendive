@@ -8,10 +8,10 @@
 
 **OpenDive، macOS، Windows اور Linux کے لیے ایک مفت AI ڈیسک ٹاپ اسسٹنٹ ہے۔** اسے بول کر یا لکھ کر ایپس کھولنے، مختلف ونڈوز میں کلک کرنے اور ٹائپ کرنے کو کہیں۔ Codex کے ذریعے [ChatGPT](#connections) استعمال کریں یا [Gemini Live](#connections) منتخب کریں۔ انٹرنیٹ کے بغیر کام کرنے کے لیے [Ollama](#local) اور [Whisper](#local) استعمال کریں۔
 
-**[ڈاؤن لوڈ](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [پہلی بار چلائیں](#quick-start) · [OpenDive اور OpenAI Skydive کا موازنہ](#compare)
+**[ڈاؤن لوڈ](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [پہلی بار چلائیں](#quick-start) · [OpenDive اور OpenAI Skydive کا موازنہ](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@
 
 1. اکاؤنٹ کے بغیر آزمائیں۔ **Skip for now** منتخب کریں، `label سلام` لکھیں اور <kbd>Enter</kbd> دبائیں۔ اسکرین پر «سلام» نظر آئے گا۔ ڈاؤن لوڈز کا فولڈر کھولنے کے لیے `open downloads` لکھیں۔
 2. آواز اور اسکرین سے متعلق سوالات کے لیے **Settings → Connection** میں **Voice** یا **Live audio + video** والا ماڈل منتخب کریں۔ Google AI Studio کلید کے ساتھ پہلا انتخاب Gemini 4 Live ہے۔ محفوظ کنکشن یا Codex کا ChatGPT سائن اِن بھی مل سکتا ہے۔ **Continue → Check all permissions** دبائیں۔ Mac پر **Accessibility** اور **Screen Recording** کی اجازت دیں، اور کہا جائے تو ایپ دوبارہ کھولیں۔ آواز کے لیے **Microphone** کی اجازت دیں۔ Windows پر بلند اختیارات والی ونڈو کنٹرول نہیں ہوتی۔ Linux میں ڈیسک ٹاپ اوزار جانچے جاتے ہیں۔
-3. **Start listening** یا **Use text only** چنیں۔ ٹیکسٹ ماڈل کے لیے **Save changes** دبائیں۔ فراہم کنندہ اور ماڈل ان پٹ کے نیچے نظر آتے ہیں۔ بار <kbd>Ctrl</kbd> + <kbd>Space</kbd> یا سسٹم ٹرے میں **Show OpenDive** سے کھولیں۔ کام کے دوران بار چھپ جاتی ہے۔ شارٹ کٹ ٹکرائے تو **Preferences** دیکھیں۔
+3. **Start listening** یا **Use text only** چنیں۔ ٹیکسٹ ماڈل کے لیے **Save changes** دبائیں۔ فراہم کنندہ اور ماڈل ان پٹ کے نیچے نظر آتے ہیں۔ بار <kbd>Ctrl</kbd> + <kbd>Space</kbd> یا سسٹم ٹرے میں **Show OpenDive** سے کھولیں۔ کام کے دوران بار چھپ جاتی ہے۔ شارٹ کٹ ٹکرائے تو **General** دیکھیں۔
 
 میک پر **Settings → Permissions → Microphone → Allow** منتخب کریں۔ اجازت مسترد ہوئی ہو تو macOS کے **Privacy & Security → Microphone** میں OpenDive کو اجازت دیں اور ایپ مکمل طور پر بند کر کے دوبارہ چلائیں۔
 
 ### اپنی زبان استعمال کریں
 
-**Settings → Connection → Language** کھولیں۔ زبان بدلنے کے لیے **Automatic** یا مختصر احکامات اور جوابات کے لیے اردو چنیں۔ `نیچے اسکرول کرو` مقامی طور پر اسکرول کرتا ہے۔ پیچیدہ درخواستوں کے لیے اردو سمجھنے والا ماڈل درکار ہے۔
+**Settings → Voice & language → Language** کھولیں۔ زبان بدلنے کے لیے **Automatic** یا مختصر احکامات اور جوابات کے لیے اردو چنیں۔ `نیچے اسکرول کرو` مقامی طور پر اسکرول کرتا ہے۔ پیچیدہ درخواستوں کے لیے اردو سمجھنے والا ماڈل درکار ہے۔
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

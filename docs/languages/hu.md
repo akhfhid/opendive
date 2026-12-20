@@ -8,10 +8,10 @@
 
 **Az OpenDive ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
 
-**[Letöltés és telepítés](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Első indítás](#quick-start) · [Az OpenDive és az OpenAI Skydive összehasonlítása](#compare)
+**[Letöltés és telepítés](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Első indítás](#quick-start) · [Az OpenDive és az OpenAI Skydive összehasonlítása](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Fiók nélkül válaszd a **Skip for now** lehetőséget, írd be a `label Szia`
 
 Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetőséget. Ha korábban megtagadtad a hozzáférést, engedélyezd az OpenDivet a macOS **Privacy & Security → Microphone** beállításánál. Lépj ki teljesen az alkalmazásból, majd indítsd újra.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — A sávot billentyűparanccsal vagy az értesítési területről hozhatod elő. Munka közben a sáv félreáll. Ütközés esetén módosítsd a billentyűparancsot a **Preferences** menüben.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — A sávot billentyűparanccsal vagy az értesítési területről hozhatod elő. Munka közben a sáv félreáll. Ütközés esetén módosítsd a billentyűparancsot a **General** menüben.
 
 > [!IMPORTANT]
 > **Stop** — A sávból vagy az értesítési terület menüjéből leállíthatod a munkamenetet. A Gemini Live és a MiniCPM Live csendben is továbbítja a mikrofonhangot és az elsődleges képernyő képét. A MiniCPM helyben dolgozza fel ezeket. **Listen automatically on launch** — Bekapcsolva az OpenDive megnyitásakor rögtön elindul a megosztás. Zárd be a bizalmas tartalmú ablakokat, és figyeld a műveleteket. [A magánélet és az adatáramlás](../../SECURITY.md)
@@ -61,7 +61,7 @@ Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetős�
 
 ### Nyelv és helyi parancsok
 
-**Settings → Connection → Language** — Válassza ki a nyelvét a rövid hangparancsokra és válaszokra, vagy használja az automatikus észlelést a nyelvek cseréjére. **Automatic** · [Fordítás forráskódból](#build-from-source) · [Nyelvválasztó](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Válassza ki a nyelvét a rövid hangparancsokra és válaszokra, vagy használja az automatikus észlelést a nyelvek cseréjére. **Automatic** · [Fordítás forráskódból](#build-from-source) · [Nyelvválasztó](../screenshots/languages.png)
 
 Írd be ezeket a példákat a sávba, ha modell nélkül szeretnéd futtatni őket. `Görgess lefelé` · `Görgess felfelé` · `Nyisd meg a számológépet` · `Nyisd meg a böngészőt`
 
@@ -90,7 +90,7 @@ A hosszabb igények a modelltől függnek. Offline beszédhez használd a többn
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési ellenőrzések az operációs rendszerektől eltérnek. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

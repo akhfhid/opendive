@@ -8,10 +8,10 @@
 
 **OpenDive is ’n gratis KI-assistent vir macOS, Windows en Linux.** Vra dit met jou stem of in teks om programme oop te maak, te klik en in verskillende vensters te tik. Kies [ChatGPT](#connections) via Codex of [Gemini Live](#connections), of werk vanlyn met [Ollama](#local) en [Whisper](#local).
 
-**[Aflaaie](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Begin met OpenDive](#quick-start) · [OpenDive en OpenAI Skydive](#compare)
+**[Aflaaie](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Begin met OpenDive](#quick-start) · [OpenDive en OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Soek opdaterings met **Settings → General → Check for Updates** of die stels
 
 1. Probeer sonder ’n rekening. Kies **Skip for now**, tik `label Hallo` en druk <kbd>Enter</kbd>. “Hallo” verskyn. Tik `open downloads` om jou Downloads-gids oop te maak.
 2. Open **Settings → Connection** vir stem of vrae oor jou skerm. Kies ’n model met **Voice** of **Live audio + video**. Met ’n Google AI Studio-sleutel is Gemini 4 Live die verstek. OpenDive kan ook ’n bestaande verbinding of Codex-aanmelding vind. Kies **Continue → Check all permissions**. Gun **Accessibility** en **Screen Recording** op ’n Mac en heropen OpenDive as dit vra. Laat **Microphone** toe vir stem. Windows kan net vensters met dieselfde of laer regte beheer. Linux kyk of die nodige lessenaargereedskap beskikbaar is.
-3. Kies **Start listening**, **Use text only** of **Save changes** vir ’n teksmodel. Onder die invoerveld staan die aktiewe verskaffer en model. Open dit met <kbd>Ctrl</kbd> + <kbd>Space</kbd> of **Show OpenDive** in die stelselarea. Die balk verdwyn terwyl dit werk. Kyk in **Preferences** as die kortpad bots.
+3. Kies **Start listening**, **Use text only** of **Save changes** vir ’n teksmodel. Onder die invoerveld staan die aktiewe verskaffer en model. Open dit met <kbd>Ctrl</kbd> + <kbd>Space</kbd> of **Show OpenDive** in die stelselarea. Die balk verdwyn terwyl dit werk. Kyk in **General** as die kortpad bots.
 
 Op Mac, kies **Settings → Permissions → Microphone → Allow**. As toestemming geweier is, laat OpenDive toe onder **Privacy & Security → Microphone** in macOS, sluit dit heeltemal af en open dit weer.
 
 ### Gebruik jou taal
 
-Open **Settings → Connection → Language**. Kies **Automatic** om tale af te wissel of kies Afrikaans vir kort stemopdragte en antwoorde. Tik `Blaai af` om plaaslik af te blaai. Vir vollediger vrae het jy ’n model nodig wat jou taal verstaan.
+Open **Settings → Voice & language → Language**. Kies **Automatic** om tale af te wissel of kies Afrikaans vir kort stemopdragte en antwoorde. Tik `Blaai af` om plaaslik af te blaai. Vir vollediger vrae het jy ’n model nodig wat jou taal verstaan.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Kies **Stop** in die balk of stelselarea voordat jy plaaslike opdragte gebruik e
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

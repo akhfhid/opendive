@@ -8,10 +8,10 @@
 
 **OpenDive es un agente de IA gratuito para el escritorio de macOS, Windows y Linux.** Pídele por voz o por escrito que abra aplicaciones, haga clic o escriba en distintas ventanas. Usa [ChatGPT](#models) a través de Codex o elige [Gemini Live](#models). Con [Ollama](#local) y [Whisper](#local) puedes trabajar sin conexión.
 
-**[Descargar](#install)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Primeros pasos](#start) · [OpenDive frente a OpenAI Skydive](#compare)
+**[Descargar](#install)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Primeros pasos](#start) · [OpenDive frente a OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -61,7 +61,7 @@ Sin cuenta, elige **Skip for now**, escribe `label Hola` y pulsa <kbd>Enter</kbd
 
 ### Usar OpenDive en español
 
-En **Settings → Connection → Language**, elige español y prueba `Desplázate hacia abajo`. El reconocimiento de voz depende del modelo. Usa **Automatic** para cambiar de idioma. Para hablar sin conexión, instala la versión multilingüe de Whisper. [Whisper](../benchmarks/whisper.md)
+En **Settings → Voice & language → Language**, elige español y prueba `Desplázate hacia abajo`. El reconocimiento de voz depende del modelo. Usa **Automatic** para cambiar de idioma. Para hablar sin conexión, instala la versión multilingüe de Whisper. [Whisper](../benchmarks/whisper.md)
 
 `Desplázate hacia abajo` · `Desplázate hacia arriba` · `Abre la calculadora` · `Abre el navegador`
 
@@ -72,7 +72,7 @@ En **Settings → Connection → Language**, elige español y prueba `Desplázat
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

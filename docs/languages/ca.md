@@ -8,10 +8,10 @@
 
 **OpenDive és un agent d’IA gratuït per a macOS, Windows i Linux.** Demana-li per veu o per escrit que obri aplicacions, faci clic o escrigui en finestres diferents. Tria [ChatGPT](#connections) a través de Codex o [Gemini Live](#connections), o treballa sense connexió amb [Ollama](#local) i [Whisper](#local).
 
-**[Baixada i instal·lació](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Primera execució](#quick-start) · [Comparativa entre OpenDive i OpenAI Skydive](#compare)
+**[Baixada i instal·lació](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Primera execució](#quick-start) · [Comparativa entre OpenDive i OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Sense compte, tria **Skip for now**, escriu `label Hola` i prem <kbd>Enter</kbd>
 
 Al Mac, ves a **Settings → Permissions → Microphone → Allow**. Si has denegat l’accés, autoritza l’OpenDive a **Privacy & Security → Microphone** a la configuració del macOS. Tanca l’aplicació del tot i torna-la a obrir.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Mostra la barra amb la drecera o des de la safata del sistema. La barra s’aparta mentre l’OpenDive treballa. Si hi ha conflictes, canvia la drecera a **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Mostra la barra amb la drecera o des de la safata del sistema. La barra s’aparta mentre l’OpenDive treballa. Si hi ha conflictes, canvia la drecera a **General**.
 
 > [!IMPORTANT]
 > **Stop** — Acaba la sessió des de la barra o la safata del sistema. Gemini Live i MiniCPM Live comparteixen l’àudio del micròfon i la pantalla principal fins i tot quan calles. MiniCPM processa el flux localment. **Listen automatically on launch** — Si actives aquesta opció, la compartició comença tan bon punt obres l’OpenDive. Tanca les finestres privades i vigila les accions. [Privacitat i fluxos de dades](../../SECURITY.md)
@@ -61,7 +61,7 @@ Al Mac, ves a **Settings → Permissions → Microphone → Allow**. Si has dene
 
 ### Idioma i ordres locals
 
-**Settings → Connection → Language** — Seleccioneu la vostra llengua per a comandes i respostes de veu curtes, o utilitzeu la detecció automàtica per canviar de llengües. **Automatic** · [Compilació des del codi font](#build-from-source) · [Selector de llengües](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Seleccioneu la vostra llengua per a comandes i respostes de veu curtes, o utilitzeu la detecció automàtica per canviar de llengües. **Automatic** · [Compilació des del codi font](#build-from-source) · [Selector de llengües](../screenshots/languages.png)
 
 Escriu aquests exemples a la barra per executar-los sense cap model. `Desplaça’t cap avall` · `Desplaça’t cap amunt` · `Obre la calculadora` · `Obre el navegador`
 
@@ -90,7 +90,7 @@ Les sol·licituds més llargues depenen del model. Per al discurs offline utilit
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Aquestes captures de pantalla mostren dades d'exemples en macOS. Els controls d'autoritats varien segons el sistema operatiu. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

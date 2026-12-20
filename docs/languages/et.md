@@ -8,10 +8,10 @@
 
 **OpenDive on tasuta tehisintellekti abil töötav töölauaabiline macOS-i, Windowsi ja Linuxi jaoks.** Ütle või kirjuta, milliseid rakendusi avada, kuhu klõpsata ja mida eri akendesse sisestada. Kasuta [ChatGPT](#models)-d Codexi kaudu või vali [Gemini Live](#models). Võrguühenduseta saad töötada [Ollama](#local) ja [Whisper](#local)iga.
 
-**[Allalaadimine](#install)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Alustamine](#start) · [OpenDive ja OpenAI Skydive’i võrdlus](#compare)
+**[Allalaadimine](#install)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Alustamine](#start) · [OpenDive ja OpenAI Skydive’i võrdlus](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -61,7 +61,7 @@ Kontota proovimiseks vali **Skip for now**, kirjuta `label Tere` ja vajuta klahv
 
 ### OpenDive eesti keeles
 
-Vali menüüs **Settings → Connection → Language** eesti keel ja proovi käsku `Keri alla`. Häälkäskude keeletugi sõltub mudelist. Keele vahetamiseks kasuta valikut **Automatic**. Võrguühenduseta kõnetuvastuseks paigalda mitmekeelne Whisper. [Whisper](../benchmarks/whisper.md)
+Vali menüüs **Settings → Voice & language → Language** eesti keel ja proovi käsku `Keri alla`. Häälkäskude keeletugi sõltub mudelist. Keele vahetamiseks kasuta valikut **Automatic**. Võrguühenduseta kõnetuvastuseks paigalda mitmekeelne Whisper. [Whisper](../benchmarks/whisper.md)
 
 `Keri alla` · `Keri üles` · `Ava kalkulaator` · `Ava brauser`
 
@@ -72,7 +72,7 @@ Vali menüüs **Settings → Connection → Language** eesti keel ja proovi käs
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

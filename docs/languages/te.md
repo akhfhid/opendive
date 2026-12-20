@@ -8,10 +8,10 @@
 
 **OpenDive అనేది macOS, Windows, Linux కోసం ఉచిత AI డెస్క్‌టాప్ సహాయకం.** యాప్‌లు తెరవమని, వేర్వేరు విండోల్లో క్లిక్ చేయమని, టైప్ చేయమని మాట్లాడి లేదా రాసి అడగండి. Codex ద్వారా [ChatGPT](#connections)ని వాడండి లేదా [Gemini Live](#connections)ని ఎంచుకోండి. ఇంటర్నెట్ లేకుండా పనిచేయడానికి [Ollama](#local), [Whisper](#local) వాడండి.
 
-**[డౌన్‌లోడ్](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [త్వరగా ప్రారంభించండి](#quick-start) · [OpenDive, OpenAI Skydive మధ్య పోలిక](#compare)
+**[డౌన్‌లోడ్](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [త్వరగా ప్రారంభించండి](#quick-start) · [OpenDive, OpenAI Skydive మధ్య పోలిక](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. మాట్లాడటానికి లేదా తెరపై విషయాలు అడగడానికి **Connection** తెరవండి. Google AI Studio కీ ఉంటే **Gemini 4 Live** మొదటి ఎంపిక. ముందే అమర్చిన సేవ, Codexలో ChatGPT లాగిన్ కూడా గుర్తిస్తుంది. మాటల కోసం **Voice** లేదా **Live audio + video** ఉన్న మోడల్ ఎంచుకోండి.
 2. **Continue → Check all permissions** ఎంచుకోండి. Macలో **Accessibility**, **Screen Recording** అనుమతించి, కోరితే యాప్ మళ్లీ తెరవండి. Windowsలో అడ్మిన్ హక్కులతో నడిచే విండోలను నియంత్రించలేదు. Linuxలో డెస్క్‌టాప్ సాధనాలను తనిఖీ చేస్తుంది. మాటల కోసం **Microphone** అనుమతించండి.
-3. **Start listening** లేదా **Use text only** ఎంచుకోండి. టెక్స్ట్ మోడల్‌కు **Save changes** నొక్కండి. ఇన్‌పుట్ కింద మోడల్ కనిపిస్తుంది, **Settings → Connection**లో మార్చవచ్చు. <kbd>Ctrl</kbd> + <kbd>Space</kbd> నొక్కండి లేదా ట్రేలో **Show OpenDive** ఎంచుకోండి. పని జరుగుతున్నప్పుడు బార్ పక్కకు వెళ్తుంది. షార్ట్‌కట్ సమస్య ఉంటే **Preferences** చూడండి.
+3. **Start listening** లేదా **Use text only** ఎంచుకోండి. టెక్స్ట్ మోడల్‌కు **Save changes** నొక్కండి. ఇన్‌పుట్ కింద మోడల్ కనిపిస్తుంది, **Settings → Connection**లో మార్చవచ్చు. <kbd>Ctrl</kbd> + <kbd>Space</kbd> నొక్కండి లేదా ట్రేలో **Show OpenDive** ఎంచుకోండి. పని జరుగుతున్నప్పుడు బార్ పక్కకు వెళ్తుంది. షార్ట్‌కట్ సమస్య ఉంటే **General** చూడండి.
 
 Macలో **Settings → Permissions → Microphone → Allow** ఎంచుకోండి. ఇంతకు ముందు అనుమతి నిరాకరించి ఉంటే macOSలో **Privacy & Security → Microphone**లో OpenDiveకి అనుమతి ఇవ్వండి. యాప్ పూర్తిగా మూసి మళ్లీ తెరవండి.
 
@@ -59,13 +59,13 @@ Macలో **Settings → Permissions → Microphone → Allow** ఎంచుక�
 
 ### తెలుగులో వాడండి
 
-**Settings → Connection → Language** తెరవండి. భాషలు మారితే **Automatic** ఉంచండి లేదా చిన్న మాట ఆదేశాలకు, జవాబులకు తెలుగు ఎంచుకోండి. `కిందికి స్క్రోల్ చేయి` · `పైకి స్క్రోల్ చేయి` · `కాలిక్యులేటర్ తెరువు` · `బ్రౌజర్ తెరువు` టైప్ చేస్తే స్థానికంగా నడుస్తాయి. క్లిష్టమైన అభ్యర్థనలు, మాట్లాడే భాష మోడల్‌పై ఆధారపడతాయి.
+**Settings → Voice & language → Language** తెరవండి. భాషలు మారితే **Automatic** ఉంచండి లేదా చిన్న మాట ఆదేశాలకు, జవాబులకు తెలుగు ఎంచుకోండి. `కిందికి స్క్రోల్ చేయి` · `పైకి స్క్రోల్ చేయి` · `కాలిక్యులేటర్ తెరువు` · `బ్రౌజర్ తెరువు` టైప్ చేస్తే స్థానికంగా నడుస్తాయి. క్లిష్టమైన అభ్యర్థనలు, మాట్లాడే భాష మోడల్‌పై ఆధారపడతాయి.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## తెర చిత్రాలు
 
-తెర చిత్రాలు macOSలో నమూనా డేటాతో తీసినవి. అనుమతి తనిఖీలు సిస్టమ్‌ను బట్టి మారతాయి. షార్ట్‌కట్, మౌస్ వేగం, మీ సూచనలను **Preferences**లో మార్చవచ్చు.
+తెర చిత్రాలు macOSలో నమూనా డేటాతో తీసినవి. అనుమతి తనిఖీలు సిస్టమ్‌ను బట్టి మారతాయి. షార్ట్‌కట్, మౌస్ వేగం, మీ సూచనలను **General · Cursor · Memory**లో మార్చవచ్చు.
 
 | త్వరగా ప్రారంభించండి | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ Macలో **Settings → Permissions → Microphone → Allow** ఎంచుక�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

@@ -8,10 +8,10 @@
 
 **I-OpenDive ingumsizi we-AI wamahhala we-macOS, Windows ne-Linux.** Yicele ngezwi noma ngokubhala ukuthi ivule izinhlelo, ichofoze izinkinobho futhi ithayiphe emafasiteleni ahlukene. Sebenzisa i-[ChatGPT](#connections) nge-Codex noma ukhethe i-[Gemini Live](#connections). Uma ungenayo i-inthanethi, sebenzisa i-[Ollama](#local) ne-[Whisper](#local).
 
-**[Ukulanda](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-OpenDive ne-OpenAI Skydive](#compare)
+**[Ukulanda](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-OpenDive ne-OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Hlola izibuyekezo ku-**Settings → General → Check for Updates** noma kuthrey
 
 1. Ukuze uzame ngaphandle kwe-akhawunti, khetha u-**Skip for now**. Thayipha `label Sawubona` bese ucindezela u-<kbd>Enter</kbd>. Kuzovela igama elithi “Sawubona” esikrinini. Thayipha `open downloads` ukuze uvule ifolda ye-Downloads.
 2. Ngezwi noma ngemibuzo ngesikrini, vula **Settings → Connection**. Khetha **Voice** noma **Live audio + video**. I-Gemini 4 Live iyimodeli yokuqala ngokhiye we-Google AI Studio. Uhlelo lungathola uxhumano olukhona noma ukungena kwe-ChatGPT nge-Codex. Khetha **Continue → Check all permissions**. Ku-Mac vumela **Accessibility** ne-**Screen Recording**, uvule futhi uma ucelwa. Vumela **Microphone** ngezwi. I-Windows ayilawuli amawindi anemvume yomphathi. Ku-Linux kuhlolwa amathuluzi edeskithophu.
-3. Khetha **Start listening** noma **Use text only**. Kumodeli yombhalo cindezela **Save changes**. Umhlinzeki nemodeli kubonakala ngezansi kokufakwayo. Vula ibha ngo-<kbd>Ctrl</kbd> + <kbd>Space</kbd> noma **Show OpenDive** kuthreyi. Ibha iyazifihla uma isebenza. Hlola **Preferences** uma isinqamuleli singasebenzi.
+3. Khetha **Start listening** noma **Use text only**. Kumodeli yombhalo cindezela **Save changes**. Umhlinzeki nemodeli kubonakala ngezansi kokufakwayo. Vula ibha ngo-<kbd>Ctrl</kbd> + <kbd>Space</kbd> noma **Show OpenDive** kuthreyi. Ibha iyazifihla uma isebenza. Hlola **General** uma isinqamuleli singasebenzi.
 
 Ku-Mac khetha **Settings → Permissions → Microphone → Allow**. Uma imvume yenqatshiwe, vumela i-OpenDive ku-**Privacy & Security → Microphone** ku-macOS, uphume ngokuphelele ohlelweni bese uluvula futhi.
 
 ### Sebenzisa ulimi lwakho
 
-Vula **Settings → Connection → Language**. Shiya **Automatic** uma ushintsha izilimi noma ukhethe isiZulu ngemiyalo emifushane nezimpendulo. Thayipha `Skrolela phansi` ukuze uskrole ngaphandle kwemodeli. Imibuzo eyinkimbinkimbi idinga imodeli eqonda isiZulu.
+Vula **Settings → Voice & language → Language**. Shiya **Automatic** uma ushintsha izilimi noma ukhethe isiZulu ngemiyalo emifushane nezimpendulo. Thayipha `Skrolela phansi` ukuze uskrole ngaphandle kwemodeli. Imibuzo eyinkimbinkimbi idinga imodeli eqonda isiZulu.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Cindezela **Stop** kubha noma kuthreyi ukuze uqede ukusakaza ngaphambi kokuthayi
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

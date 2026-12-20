@@ -8,10 +8,10 @@
 
 **OpenDive 係免費嘅 AI 桌面助手，支援 macOS、Windows 同 Linux。** 你可以用把聲或者打字叫佢開程式、撳掣，仲可以喺唔同視窗入面打字。你可以經 Codex 用 [ChatGPT](#connections)，或者揀 [Gemini Live](#connections)。想離線用，就配搭 [Ollama](#local) 同 [Whisper](#local)。
 
-**[下載](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [快速上手](#quick-start) · [OpenDive 同 OpenAI Skydive 有咩分別？](#compare)
+**[下載](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [快速上手](#quick-start) · [OpenDive 同 OpenAI Skydive 有咩分別？](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. 想用把聲指揮，或者問畫面上有乜，就去設定入面嘅 **Connection**。有 Google AI Studio 密鑰就預設用 **Gemini 4 Live**。應用程式亦會睇吓有冇設定好其他供應商，或者 Codex 有冇登入 ChatGPT。揀語音模型嗰陣睇有冇 **Voice** 或 **Live audio + video**。
 2. 揀 **Continue → Check all permissions**。Mac 要畀 **Accessibility** 同 **Screen Recording** 權限，有提示就重新開 OpenDive。Windows 控制唔到用提升權限開嘅視窗。Linux 會檢查所需嘅桌面工具。用把聲要開 **Microphone**。
-3. 揀 **Start listening** 或 **Use text only**，文字模型就揀 **Save changes**。輸入欄下面會顯示模型，可以去 **Settings → Connection** 改。撳 <kbd>Ctrl</kbd> + <kbd>Space</kbd>，或者喺系統匣揀 **Show OpenDive**。做緊嘢嗰陣指令列會讓開。如果撞咗快捷鍵，就睇 **Preferences**。
+3. 揀 **Start listening** 或 **Use text only**，文字模型就揀 **Save changes**。輸入欄下面會顯示模型，可以去 **Settings → Connection** 改。撳 <kbd>Ctrl</kbd> + <kbd>Space</kbd>，或者喺系統匣揀 **Show OpenDive**。做緊嘢嗰陣指令列會讓開。如果撞咗快捷鍵，就睇 **General**。
 
 喺 Mac 度揀 **Settings → Permissions → Microphone → Allow**。如果之前拒絕過，就去 macOS 嘅 **Privacy & Security → Microphone** 畀 OpenDive 權限，再完全退出應用程式同重新打開。
 
@@ -59,13 +59,13 @@
 
 ### 用廣東話
 
-去 **Settings → Connection → Language** 揀廣東話做短語音指令同答覆，用 **Automatic** 就可以轉嚟轉去。打入 `向下碌` · `向上碌` · `打開計數機` · `打開瀏覽器` 就唔使叫模型做。語音同複雜問題要睇個模型識唔識。本機 Whisper 冇廣東話語言代碼，揀廣東話時可以打字，或者用支援廣東話嘅語音供應商。
+去 **Settings → Voice & language → Language** 揀廣東話做短語音指令同答覆，用 **Automatic** 就可以轉嚟轉去。打入 `向下碌` · `向上碌` · `打開計數機` · `打開瀏覽器` 就唔使叫模型做。語音同複雜問題要睇個模型識唔識。本機 Whisper 冇廣東話語言代碼，揀廣東話時可以打字，或者用支援廣東話嘅語音供應商。
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## 介面睇真啲
 
-圖中係 macOS 同範例資料。唔同系統會有唔同嘅權限檢查。去 **Preferences** 可以改快捷鍵、滑鼠速度同自訂指示。
+圖中係 macOS 同範例資料。唔同系統會有唔同嘅權限檢查。去 **General · Cursor · Memory** 可以改快捷鍵、滑鼠速度同自訂指示。
 
 | 快速上手 | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

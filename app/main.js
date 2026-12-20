@@ -1440,6 +1440,15 @@ function finish(message, replyProvider, outcome) {
     followUpTimer.unref();
   }
   const previous = !accepted && currentCheckpoint();
+  const liveFeedback = broadcast?.task
+    ? require("./live-offer").liveResult({
+        accepted,
+        notice,
+        message,
+        guide,
+        steps: journal.active?.steps,
+      })
+    : undefined;
   endTask(result.status);
   guard.reset(numbers.active);
   visibility?.restore();
@@ -1468,10 +1477,7 @@ function finish(message, replyProvider, outcome) {
     ui("liveResult", {
       id: broadcast.task,
       session: broadcast.id,
-      text:
-        [accepted ? "" : "Not verified.", notice, message]
-          .filter(Boolean)
-          .join(" ") || "No confirmed result.",
+      text: liveFeedback,
     });
     broadcast.task = null;
   } else if (accepted && replyProvider) readAnswer(message, replyProvider);

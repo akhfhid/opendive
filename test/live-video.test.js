@@ -1,8 +1,33 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { liveTurns, livePrompt } = require("../app/live-video");
-const { answerOffer } = require("../app/live-offer");
+const { answerOffer, liveResult } = require("../app/live-offer");
 const { saveConfig, readKey } = require("../app/providers");
+
+test("Live reports temporary Guide marks only for the completed delegation", () => {
+  const turn = {
+    guide: true,
+    accepted: true,
+    steps: [{ state: "Shown" }],
+    message: "The result is 624.",
+  };
+  assert.equal(
+    liveResult(turn),
+    "Temporary Guide annotation sent. Document unchanged. The result is 624.",
+  );
+  for (const change of [
+    { guide: false },
+    { steps: undefined },
+    { steps: [{ state: "Preview" }] },
+    { steps: [] },
+  ])
+    assert.equal(liveResult({ ...turn, ...change }), turn.message);
+  assert.equal(
+    liveResult({ ...turn, accepted: false, notice: "Interrupted." }),
+    "Not verified. Interrupted. The result is 624.",
+  );
+  assert.equal(liveResult({ accepted: true }), "No confirmed result.");
+});
 
 test("Live requires an explicit key, never autostarts, and shares encrypted API storage", () => {
   const prefs = {

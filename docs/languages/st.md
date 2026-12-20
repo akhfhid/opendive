@@ -8,10 +8,10 @@
 
 **OpenDive ke mothusi oa AI oa mahala bakeng sa macOS, Windows le Linux.** Mo kope ka lentsoe kapa ka mongolo ho bula mananeo, ho tobetsa likonopo le ho thaepa lifensetereng tse fapaneng. Sebelisa [ChatGPT](#connections) ka Codex kapa khetha [Gemini Live](#connections). Ha u se na inthanete, sebelisa [Ollama](#local) le [Whisper](#local).
 
-**[Khoasolla](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Qala ho sebelisa](#quick-start) · [Papiso ea OpenDive le OpenAI Skydive](#compare)
+**[Khoasolla](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Qala ho sebelisa](#quick-start) · [Papiso ea OpenDive le OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Hlahloba lintlafatso ho **Settings → General → Check for Updates** kapa tere
 
 1. Ntle le ak’haonte, khetha **Skip for now**, ngola `label Lumela` ebe u tobetsa <kbd>Enter</kbd>. “Lumela” e tla hlaha. Ngola `open downloads` ho bula foldara ea Downloads.
 2. Bakeng sa lentsoe kapa lipotso tsa skrine, bula **Settings → Connection**. Khetha **Voice** kapa **Live audio + video**. Ka senotlolo sa Google AI Studio khetho ea pele ke Gemini 4 Live. OpenDive e ka fumana le ho kena ha ChatGPT ka Codex. Khetha **Continue → Check all permissions**. Ho Mac lumella **Accessibility** le **Screen Recording** ’me u bule hape ha ho hlokahala. Lumella **Microphone** bakeng sa lentsoe. Windows ha e laole lifensetere tse nang le tumello ea motsamaisi. Linux e hlahloba lisebelisoa.
-3. Khetha **Start listening** kapa **Use text only**. Bakeng sa mongolo khetha **Save changes**. Mofani le mohlala li hlaha ka tlaase ho sebaka sa ho kenya mongolo. Bula bara ka <kbd>Ctrl</kbd> + <kbd>Space</kbd> kapa **Show OpenDive** tereing. Bara e ipata ha e sebetsa. Sheba **Preferences** bakeng sa tsela e khaoletsang.
+3. Khetha **Start listening** kapa **Use text only**. Bakeng sa mongolo khetha **Save changes**. Mofani le mohlala li hlaha ka tlaase ho sebaka sa ho kenya mongolo. Bula bara ka <kbd>Ctrl</kbd> + <kbd>Space</kbd> kapa **Show OpenDive** tereing. Bara e ipata ha e sebetsa. Sheba **General** bakeng sa tsela e khaoletsang.
 
 Ho Mac khetha **Settings → Permissions → Microphone → Allow**. Ha tumello e hanetsoe, lumella OpenDive ho **Privacy & Security → Microphone** ho macOS, koala lenaneo ka ho feletseng ’me u le qale hape.
 
 ### Sebelisa puo ea hao
 
-Bula **Settings → Connection → Language**. Sebelisa **Automatic** ho fetola lipuo kapa khetha Sesotho bakeng sa litaelo tse khutšoanyane le likarabo. Ngola `Ho bonahala eng?` ka mohlala o utloisisang Sesotho. Litaelo tse ka tlase li sebetsa ntle le mohlala.
+Bula **Settings → Voice & language → Language**. Sebelisa **Automatic** ho fetola lipuo kapa khetha Sesotho bakeng sa litaelo tse khutšoanyane le likarabo. Ngola `Ho bonahala eng?` ka mohlala o utloisisang Sesotho. Litaelo tse ka tlase li sebetsa ntle le mohlala.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Tobetsa **Stop** bareng kapa tereing ho emisa ho arolelana pele u thaepa. <kbd>E
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

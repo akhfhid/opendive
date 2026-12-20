@@ -8,10 +8,10 @@
 
 **OpenDive הוא סוכן בינה מלאכותית חינמי לשולחן העבודה ב־macOS, ב־Windows וב־Linux.** בקשו ממנו בקול או בכתב לפתוח יישומים, ללחוץ על כפתורים ולהקליד בחלונות שונים. אפשר להשתמש ב־[ChatGPT](#connections) דרך Codex או לבחור ב־[Gemini Live](#connections). לעבודה ללא חיבור לאינטרנט השתמשו ב־[Ollama](#local) וב־[Whisper](#local).
 
-**[הורדה](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [הפעלה ראשונה](#quick-start) · [השוואה בין OpenDive ל־OpenAI Skydive](#compare)
+**[הורדה](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [הפעלה ראשונה](#quick-start) · [השוואה בין OpenDive ל־OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@
 
 1. כדי לנסות בלי חשבון, בחרו **Skip for now**, הקלידו `label שלום` ולחצו על <kbd>Enter</kbd>. המילה ״שלום״ תופיע על המסך. הקלידו `open downloads` כדי לפתוח את תיקיית ההורדות.
 2. לפקודות קוליות או לשאלות על המסך פתחו **Settings → Connection** ובחרו מודל עם **Voice** או **Live audio + video**. עם מפתח Google AI Studio תוצע Gemini 4 Live. אפשר לזהות גם חיבור שמור או כניסה ל־ChatGPT דרך Codex. לחצו **Continue → Check all permissions**. ב־Mac אפשרו **Accessibility** ו־**Screen Recording** והפעילו מחדש לפי הצורך. העניקו **Microphone** לקול. ב־Windows אין שליטה בחלונות מוגבהים. בלינוקס נבדקים כלי שולחן העבודה.
-3. בחרו **Start listening** או **Use text only**. למודל טקסט בחרו **Save changes**. הספק והמודל מופיעים מתחת לקלט. פתחו את הסרגל עם <kbd>Ctrl</kbd> + <kbd>Space</kbd> או **Show OpenDive** במגש המערכת. הסרגל מסתתר בזמן הפעולה. בדקו **Preferences** אם הקיצור תפוס.
+3. בחרו **Start listening** או **Use text only**. למודל טקסט בחרו **Save changes**. הספק והמודל מופיעים מתחת לקלט. פתחו את הסרגל עם <kbd>Ctrl</kbd> + <kbd>Space</kbd> או **Show OpenDive** במגש המערכת. הסרגל מסתתר בזמן הפעולה. בדקו **General** אם הקיצור תפוס.
 
 ב־Mac בחרו **Settings → Permissions → Microphone → Allow**. אם הגישה נדחתה, אפשרו אותה ל־OpenDive תחת **Privacy & Security → Microphone** ב־macOS, צאו מהיישום לגמרי והפעילו אותו מחדש.
 
 ### שפה
 
-פתחו **Settings → Connection → Language**. בחרו **Automatic** למעבר בין שפות או עברית לפקודות קצרות ותשובות. נסו `גלול למטה` לגלילה מקומית. לבקשות מורכבות דרוש מודל שמבין עברית.
+פתחו **Settings → Voice & language → Language**. בחרו **Automatic** למעבר בין שפות או עברית לפקודות קצרות ותשובות. נסו `גלול למטה` לגלילה מקומית. לבקשות מורכבות דרוש מודל שמבין עברית.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

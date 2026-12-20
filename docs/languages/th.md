@@ -8,10 +8,10 @@
 
 **OpenDive เป็นผู้ช่วย AI ฟรีสำหรับ macOS, Windows และ Linux** สั่งด้วยเสียงหรือพิมพ์ข้อความให้เปิดแอป คลิกปุ่ม และพิมพ์ในหน้าต่างต่าง ๆ ได้ ใช้ [ChatGPT](#connections) ผ่าน Codex หรือเลือก [Gemini Live](#connections) หากต้องการทำงานแบบออฟไลน์ ให้ใช้ [Ollama](#local) และ [Whisper](#local)
 
-**[ดาวน์โหลด](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [เริ่มต้นใช้งาน](#quick-start) · [เปรียบเทียบ OpenDive กับ OpenAI Skydive](#compare)
+**[ดาวน์โหลด](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [เริ่มต้นใช้งาน](#quick-start) · [เปรียบเทียบ OpenDive กับ OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. ถ้าจะใช้เสียงหรือถามเกี่ยวกับหน้าจอ ให้เปิด **Connection** เมื่อมีคีย์ Google AI Studio แอปจะเริ่มที่ **Gemini 4 Live** นอกจากนี้ยังตรวจหาผู้ให้บริการที่ตั้งค่าไว้หรือบัญชี ChatGPT ที่เข้าสู่ระบบผ่าน Codex เลือก **Voice** หรือ **Live audio + video** เมื่อต้องการใช้เสียง
 2. เลือก **Continue → Check all permissions** บน Mac อนุญาต **Accessibility** และ **Screen Recording** แล้วเปิดแอปใหม่เมื่อระบบแจ้ง Windows ควบคุมหน้าต่างที่ทำงานด้วยสิทธิ์ผู้ดูแลระบบไม่ได้ Linux ตรวจสอบเครื่องมือเดสก์ท็อป อนุญาต **Microphone** สำหรับเสียง
-3. เลือก **Start listening** หรือ **Use text only** สำหรับโมเดลข้อความให้ใช้ **Save changes** ชื่อโมเดลอยู่ใต้ช่องพิมพ์ และเปลี่ยนได้ใน **Settings → Connection** กด <kbd>Ctrl</kbd> + <kbd>Space</kbd> หรือเลือก **Show OpenDive** จากถาดระบบ แถบจะหลบขณะทำงาน หากแป้นลัดซ้ำ ให้ดู **Preferences**
+3. เลือก **Start listening** หรือ **Use text only** สำหรับโมเดลข้อความให้ใช้ **Save changes** ชื่อโมเดลอยู่ใต้ช่องพิมพ์ และเปลี่ยนได้ใน **Settings → Connection** กด <kbd>Ctrl</kbd> + <kbd>Space</kbd> หรือเลือก **Show OpenDive** จากถาดระบบ แถบจะหลบขณะทำงาน หากแป้นลัดซ้ำ ให้ดู **General**
 
 บน Mac ไปที่ **Settings → Permissions → Microphone → Allow** ถ้าเคยปฏิเสธการเข้าถึง ให้เปิดสิทธิ์ OpenDive ใน **Privacy & Security → Microphone** ของ macOS แล้วออกจากแอปและเปิดใหม่
 
@@ -59,13 +59,13 @@
 
 ### ใช้งานภาษาไทย
 
-ไปที่ **Settings → Connection → Language** เลือก **Automatic** เพื่อสลับภาษา หรือเลือกภาษาไทยสำหรับคำสั่งเสียงสั้น ๆ และคำตอบ พิมพ์ `เลื่อนลง` · `เลื่อนขึ้น` · `เปิดเครื่องคิดเลข` · `เปิดเบราว์เซอร์` เพื่อให้ทำงานบนเครื่อง ภาษาเสียงและคำขอซับซ้อนขึ้นอยู่กับโมเดล
+ไปที่ **Settings → Voice & language → Language** เลือก **Automatic** เพื่อสลับภาษา หรือเลือกภาษาไทยสำหรับคำสั่งเสียงสั้น ๆ และคำตอบ พิมพ์ `เลื่อนลง` · `เลื่อนขึ้น` · `เปิดเครื่องคิดเลข` · `เปิดเบราว์เซอร์` เพื่อให้ทำงานบนเครื่อง ภาษาเสียงและคำขอซับซ้อนขึ้นอยู่กับโมเดล
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## ภาพหน้าจอ
 
-ภาพตัวอย่างจาก macOS ใช้ข้อมูลสมมติ การตรวจสอบสิทธิ์ขึ้นอยู่กับระบบ ตั้งแป้นลัด ความเร็วเมาส์ และคำแนะนำเองใน **Preferences**
+ภาพตัวอย่างจาก macOS ใช้ข้อมูลสมมติ การตรวจสอบสิทธิ์ขึ้นอยู่กับระบบ ตั้งแป้นลัด ความเร็วเมาส์ และคำแนะนำเองใน **General · Cursor · Memory**
 
 | เริ่มต้นใช้งาน | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

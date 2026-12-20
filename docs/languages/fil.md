@@ -8,10 +8,10 @@
 
 **Ang OpenDive ay libreng AI assistant para sa macOS, Windows at Linux.** Sabihin o i-type kung aling app ang bubuksan, saan magki-click at ano ang ita-type sa iba’t ibang window. Gamitin ang [ChatGPT](#connections) sa pamamagitan ng Codex o piliin ang [Gemini Live](#connections). Para magamit ito offline, piliin ang [Ollama](#local) at [Whisper](#local).
 
-**[I-download](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Pagsisimula](#quick-start) · [Paghahambing ng OpenDive at OpenAI Skydive](#compare)
+**[I-download](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Pagsisimula](#quick-start) · [Paghahambing ng OpenDive at OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@ Subukan nang walang account. Piliin ang **Skip for now**, i-type ang `label Kumu
 
 1. Para magsalita o magtanong tungkol sa screen, buksan ang **Connection**. Kung may Google AI Studio key, unang gagamitin ang **Gemini 4 Live**. Matutukoy rin ang provider na na-configure na o ang ChatGPT login sa Codex. Para sa boses, hanapin ang modelong may **Voice** o **Live audio + video**.
 2. Piliin ang **Continue → Check all permissions**. Sa Mac, payagan ang **Accessibility** at **Screen Recording** at buksang muli ang app kung kailangan. Sa Windows, hindi nito makokontrol ang mga window na tumatakbo bilang administrator. Sa Linux, sinusuri ang desktop tools. Payagan ang **Microphone** para sa boses.
-3. Piliin ang **Start listening** o **Use text only**. Para sa text model piliin ang **Save changes**. Nasa ilalim ng input ang modelo at mababago ito sa **Settings → Connection**. Pindutin ang <kbd>Ctrl</kbd> + <kbd>Space</kbd> o piliin ang **Show OpenDive** sa system tray. Tumatabi ang bar habang kumikilos ang OpenDive. Tingnan ang **Preferences** kung may kaparehong shortcut.
+3. Piliin ang **Start listening** o **Use text only**. Para sa text model piliin ang **Save changes**. Nasa ilalim ng input ang modelo at mababago ito sa **Settings → Connection**. Pindutin ang <kbd>Ctrl</kbd> + <kbd>Space</kbd> o piliin ang **Show OpenDive** sa system tray. Tumatabi ang bar habang kumikilos ang OpenDive. Tingnan ang **General** kung may kaparehong shortcut.
 
 Sa Mac, piliin ang **Settings → Permissions → Microphone → Allow**. Kung tinanggihan ang access, payagan ang OpenDive sa **Privacy & Security → Microphone** ng macOS, saka isara nang tuluyan at buksang muli ang app.
 
@@ -59,13 +59,13 @@ Sa Mac, piliin ang **Settings → Permissions → Microphone → Allow**. Kung t
 
 ### Gamitin ang sariling wika
 
-Buksan ang **Settings → Connection → Language**. Piliin ang **Automatic** kung nagpapalit-palit ng wika, o Filipino para sa maiikling utos at tugon. I-type ang `Mag-scroll pababa` · `Mag-scroll pataas` · `Buksan ang calculator` · `Buksan ang browser` para patakbuhin ito nang lokal. Nakadepende sa modelo ang mas kumplikadong utos at pagsasalita.
+Buksan ang **Settings → Voice & language → Language**. Piliin ang **Automatic** kung nagpapalit-palit ng wika, o Filipino para sa maiikling utos at tugon. I-type ang `Mag-scroll pababa` · `Mag-scroll pataas` · `Buksan ang calculator` · `Buksan ang browser` para patakbuhin ito nang lokal. Nakadepende sa modelo ang mas kumplikadong utos at pagsasalita.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## Mga screenshot
 
-Galing sa macOS ang mga screenshot at halimbawa lang ang data. Iba-iba ang pagsuri ng permiso sa bawat desktop. Sa **Preferences** puwedeng baguhin ang shortcut, bilis ng mouse, at mga sariling tagubilin.
+Galing sa macOS ang mga screenshot at halimbawa lang ang data. Iba-iba ang pagsuri ng permiso sa bawat desktop. Sa **General · Cursor · Memory** puwedeng baguhin ang shortcut, bilis ng mouse, at mga sariling tagubilin.
 
 | Pagsisimula | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ Galing sa macOS ang mga screenshot at halimbawa lang ang data. Iba-iba ang pagsu
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

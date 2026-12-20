@@ -17,6 +17,14 @@ The companion opens after setup. Switch to the compact toolbar with the rectangl
 
 End the current task and stop voice before switching modes. Switching out of a temporary browser disconnects it. Guide needs an overlay on a supported foreground desktop. It is unavailable on Wayland. For a first look without sharing your screen, use the offline practice in Connection.
 
+## Try Guide with a chart
+
+[Watch the recorded session](https://elreco.github.io/opendive/demo/funnel/) or [download the sample chart](demo/activation.excalidraw). Open it in Excalidraw, select **Guide**, then ask which step loses the most people. The invitation step falls from 960 to 288. Ask what happens if half of the 672 people return. The answer is 624. Guide can mark the chart temporarily. The diagram stays unchanged.
+
+<img width="450" src="screenshots/guide-live.png" alt="Guide answering a spoken question with GPT-Live 1.2 and showing the completed annotation in History">
+
+You can ask the first question in text with a compatible vision model. The recorded voice conversation uses [GPT-Live 1.2](https://elreco.github.io/opendive/guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt) with separate API billing.
+
 ## Talk and correct a request
 
 Hold **Hold to talk** in the panel, or focus it and hold Space. On Windows and macOS, you can also turn on **Ctrl + Shift + Space** in Voice & language. If another app owns the shortcut, use the button. Tap the microphone for hands-free listening.

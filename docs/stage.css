@@ -113,6 +113,66 @@
   height: auto;
   filter: drop-shadow(0 13px 15px #48182738);
 }
+#demo {
+  scroll-margin-top: -36px;
+}
+#funnel {
+  padding-bottom: 36px;
+}
+.control-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding-block: 0 clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--rule);
+}
+.control-modes dt {
+  border-top: 2px solid #e7c2ac;
+  padding-top: 14px;
+  font-size: 1.12em;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+.control-modes div:last-child dt {
+  color: var(--red);
+  border-color: currentColor;
+}
+.control-modes dd {
+  margin: 5px 0 0;
+  line-height: 1.5;
+  color: #594450;
+  font-size: 0.94em;
+}
+@media (min-width: 1050px) {
+  #funnel {
+    grid-template-columns: minmax(0, 1.95fr) minmax(320px, 1fr);
+    gap: 5%;
+  }
+}
+@media (max-width: 1049px) {
+  #funnel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  #funnel > div {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #funnel > video,
+  #funnel > .dive-player {
+    grid-row: 1;
+  }
+  .control-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+}
+@media (max-width: 370px) {
+  .control-modes {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 820px) {
   .account-setup {
     grid-template-columns: 100%;

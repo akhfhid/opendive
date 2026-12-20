@@ -8,10 +8,10 @@
 
 **OpenDive — macOS, Windows және Linux жүйелеріне арналған тегін жасанды интеллект көмекшісі.** Қолданбаларды ашу, әртүрлі терезелерде батырмаларды басу және мәтін теру үшін дауыспен не жазбаша пәрмен беріңіз. [ChatGPT](#connections) қызметін Codex арқылы қолданыңыз немесе [Gemini Live](#connections) таңдаңыз. Интернетсіз жұмыс істеу үшін [Ollama](#local) мен [Whisper](#local) пайдаланыңыз.
 
-**[Жүктеп алу](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Жылдам бастау](#quick-start) · [OpenDive мен OpenAI Skydive салыстыру](#compare)
+**[Жүктеп алу](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Жылдам бастау](#quick-start) · [OpenDive мен OpenAI Skydive салыстыру](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. Дауыспен басқару немесе экран жайында сұрау үшін **Connection** ашыңыз. Google AI Studio кілті болса, әдепкі модель — **Gemini 4 Live**. OpenDive бапталған қызметті немесе Codex ішіндегі ChatGPT сеансын да анықтайды. Дауысты пайдалану үшін **Voice** не **Live audio + video** белгісін іздеңіз.
 2. **Continue → Check all permissions** таңдаңыз. Mac жүйесінде **Accessibility** және **Screen Recording** рұқсаттарын беріп, қажет болса, қолданбаны қайта ашыңыз. Windows жүйесінде әкімші құқығымен ашылған терезелерді басқару мүмкін емес. Linux керек құралдарды тексереді. Дауыс үшін **Microphone** рұқсатын беріңіз.
-3. **Start listening** не **Use text only** таңдаңыз. Мәтіндік модель үшін **Save changes** басыңыз. Модель атауы енгізу өрісінің төменгі жағында көрінеді, оны **Settings → Connection** ішінде өзгертуге болады. <kbd>Ctrl</kbd> + <kbd>Space</kbd> немесе жүйелік науадағы **Show OpenDive** пәрмені жолақты көрсетеді. Әрекет кезінде жолақ экранға бөгет жасамайды. Перне тіркесімі қабаттасса, **Preferences** ашыңыз.
+3. **Start listening** не **Use text only** таңдаңыз. Мәтіндік модель үшін **Save changes** басыңыз. Модель атауы енгізу өрісінің төменгі жағында көрінеді, оны **Settings → Connection** ішінде өзгертуге болады. <kbd>Ctrl</kbd> + <kbd>Space</kbd> немесе жүйелік науадағы **Show OpenDive** пәрмені жолақты көрсетеді. Әрекет кезінде жолақ экранға бөгет жасамайды. Перне тіркесімі қабаттасса, **General** ашыңыз.
 
 Mac жүйесінде **Settings → Permissions → Microphone → Allow** таңдаңыз. Рұқсат берілмеген болса, macOS жүйесіндегі **Privacy & Security → Microphone** бөлімінде OpenDive-ге рұқсат беріңіз де, қолданбадан толық шығып, қайта ашыңыз.
 
@@ -59,13 +59,13 @@ Mac жүйесінде **Settings → Permissions → Microphone → Allow** т�
 
 ### Қазақша пайдалану
 
-**Settings → Connection → Language** ашыңыз. Тіл ауыстырсаңыз **Automatic** қалдырыңыз немесе қысқа дауыстық пәрмен мен жауап үшін қазақ тілін таңдаңыз. `Төмен айналдыр` · `Жоғары айналдыр` · `Калькуляторды аш` · `Браузерді аш` терсеңіз, пәрмен жергілікті орындалады. Күрделі сұраулар мен дауыс тілдері модельге байланысты.
+**Settings → Voice & language → Language** ашыңыз. Тіл ауыстырсаңыз **Automatic** қалдырыңыз немесе қысқа дауыстық пәрмен мен жауап үшін қазақ тілін таңдаңыз. `Төмен айналдыр` · `Жоғары айналдыр` · `Калькуляторды аш` · `Браузерді аш` терсеңіз, пәрмен жергілікті орындалады. Күрделі сұраулар мен дауыс тілдері модельге байланысты.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## Интерфейс
 
-Суреттерде macOS және мысал деректер көрсетілген. Рұқсат тексерістері жүйеге байланысты. **Preferences** бөлімінде пернелерді, тінтуір жылдамдығын және қосымша нұсқауларды баптауға болады.
+Суреттерде macOS және мысал деректер көрсетілген. Рұқсат тексерістері жүйеге байланысты. **General · Cursor · Memory** бөлімінде пернелерді, тінтуір жылдамдығын және қосымша нұсқауларды баптауға болады.
 
 | Жылдам бастау | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ Mac жүйесінде **Settings → Permissions → Microphone → Allow** т�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

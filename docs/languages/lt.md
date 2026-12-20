@@ -8,10 +8,10 @@
 
 **„OpenDive“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
 
-**[Atsisiuntimas ir diegimas](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Pirmasis paleidimas](#quick-start) · [„OpenDive“ ir „OpenAI Skydive“ palyginimas](#compare)
+**[Atsisiuntimas ir diegimas](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Pirmasis paleidimas](#quick-start) · [„OpenDive“ ir „OpenAI Skydive“ palyginimas](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Jei norite išbandyti be paskyros, pasirinkite **Skip for now**, įrašykite `la
 
 „Mac“ kompiuteryje pasirinkite **Settings → Permissions → Microphone → Allow**. Jei anksčiau nesuteikėte prieigos, leiskite naudoti mikrofoną per „macOS“ nuostatas **Privacy & Security → Microphone**. Visiškai užverkite „OpenDive“ ir paleiskite iš naujo.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Juostą atverkite klavišų deriniu arba sistemos dėklo meniu. Kol „OpenDive“ dirba, juosta pasitraukia. Jei derinį naudoja kita programa, pakeiskite jį skiltyje **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Juostą atverkite klavišų deriniu arba sistemos dėklo meniu. Kol „OpenDive“ dirba, juosta pasitraukia. Jei derinį naudoja kita programa, pakeiskite jį skiltyje **General**.
 
 > [!IMPORTANT]
 > **Stop** — Užbaikite seansą iš juostos arba sistemos dėklo meniu. „Gemini Live“ ir „MiniCPM Live“ perduoda mikrofono garsą ir pagrindinio ekrano vaizdą net tylos metu. „MiniCPM“ srautą apdoroja vietoje. **Listen automatically on launch** — Įjungus šį nustatymą bendrinimas prasideda vos paleidus „OpenDive“. Užverkite langus su privačiais duomenimis ir stebėkite veiksmus. [Privatumas ir duomenų srautai](../../SECURITY.md)
@@ -61,7 +61,7 @@ Jei norite išbandyti be paskyros, pasirinkite **Skip for now**, įrašykite `la
 
 ### Kalba ir vietinės komandos
 
-**Settings → Connection → Language** — Pasirinkite savo kalbą, kad galėtumėte gauti trumpus balso nurodymus ir atsakymus, arba pakeiskite automatinį atpažinimą, kad galėtumėte keistis kalbomis. **Automatic** · [Kompiliavimas iš pirminio kodo](#build-from-source) · [Kalbos atrankas](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Pasirinkite savo kalbą, kad galėtumėte gauti trumpus balso nurodymus ir atsakymus, arba pakeiskite automatinį atpažinimą, kad galėtumėte keistis kalbomis. **Automatic** · [Kompiliavimas iš pirminio kodo](#build-from-source) · [Kalbos atrankas](../screenshots/languages.png)
 
 Įrašykite šiuos pavyzdžius į juostą, kad juos įvykdytumėte be modelio. `Slink žemyn` · `Slink aukštyn` · `Atidaryk skaičiuotuvą` · `Atidaryk naršyklę`
 
@@ -90,7 +90,7 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Šie ekraniniai nuotraukos rodo pavyzdinius duomenis apie "macOS". Leidimų patikrinimai skiriasi priklausomai nuo operacinės sistemos. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

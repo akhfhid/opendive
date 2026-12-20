@@ -8,10 +8,10 @@
 
 **OpenDive е безплатен AI агент за macOS, Windows и Linux.** Кажете му или напишете кои приложения да отвори, къде да щракне и какво да въведе в различните прозорци. Изберете [ChatGPT](#connections) чрез Codex или [Gemini Live](#connections). За работа без интернет използвайте [Ollama](#local) и [Whisper](#local).
 
-**[Изтегляне и инсталиране](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Първо стартиране](#quick-start) · [Сравнение на OpenDive и OpenAI Skydive](#compare)
+**[Изтегляне и инсталиране](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Първо стартиране](#quick-start) · [Сравнение на OpenDive и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@
 
 На Mac изберете **Settings → Permissions → Microphone → Allow**. Ако сте отказали достъп, разрешете OpenDive в **Privacy & Security → Microphone** в системните настройки на macOS. Затворете приложението напълно и го отворете отново.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Покажете лентата с клавишната комбинация или от системната област. Лентата се скрива, докато OpenDive изпълнява задачата. При конфликт променете комбинацията в **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Покажете лентата с клавишната комбинация или от системната област. Лентата се скрива, докато OpenDive изпълнява задачата. При конфликт променете комбинацията в **General**.
 
 > [!IMPORTANT]
 > **Stop** — Прекратете сесията от лентата или менюто в системната област. Gemini Live и MiniCPM Live споделят звука от микрофона и основния екран дори в тишина. MiniCPM обработва потока локално. **Listen automatically on launch** — Ако включите тази настройка, споделянето започва при отваряне на OpenDive. Затворете личните прозорци и наблюдавайте действията. [Конфиденциалност и потоци от данни](../../SECURITY.md)
@@ -61,7 +61,7 @@
 
 ### Език и локални команди
 
-**Settings → Connection → Language** — Изберете езика си за кратки гласови команди и отговори или използвайте автоматично откриване, за да смените езика. **Automatic** · [Компилиране от изходния код](#build-from-source) · [Изборник на език](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Изберете езика си за кратки гласови команди и отговори или използвайте автоматично откриване, за да смените езика. **Automatic** · [Компилиране от изходния код](#build-from-source) · [Изборник на език](../screenshots/languages.png)
 
 Въведете тези примери в лентата, за да ги изпълните без модел. `Превърти надолу` · `Превърти нагоре` · `Отвори калкулатора` · `Отвори браузъра`
 
@@ -90,7 +90,7 @@
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Тези скриншоти показват примерни данни за macOS. Проверките на разрешенията варират в зависимост от операционната система. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

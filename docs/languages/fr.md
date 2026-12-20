@@ -8,13 +8,15 @@
 
 **OpenDive est une alternative open source à OpenAI Skydive pour macOS, Windows et Linux.** L’application est gratuite. Demandez-lui à la voix ou par écrit d’ouvrir des applications, de cliquer ou de saisir du texte dans différentes fenêtres. Utilisez [ChatGPT](#models) via Codex ou choisissez [Gemini Live](#models). Avec [Ollama](#local) et [Whisper](#local), vous pouvez travailler hors ligne.
 
-**[Téléchargement](#install)** · [Créer une note de frais depuis Amazon · 28 s](https://elreco.github.io/opendive/#orders) · [Premiers pas](#start) · [OpenDive et OpenAI Skydive](#compare)
+**[Téléchargement](#install)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Premiers pas](#start) · [OpenDive et OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Créer une note de frais depuis Amazon · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
-Dans cette démo illustrée, OpenDive écarte une commande annulée, ajoute deux achats livrés à une note de frais de 348 $ et prépare un courriel sans l’envoyer.
+Dans cette session enregistrée sous Windows, OpenDive entoure la plus forte baisse dans Excalidraw. Quand on demande « Et si la moitié revenait ? », il reprend les chiffres de la première question. Les voix sont synthétiques, les données fictives et les pauses raccourcies. La vidéo en direct avec GPT-Live nécessite une clé API facturée séparément.
+
+[Voir la vidéo sous-titrée en français](https://elreco.github.io/opendive/fr/#demo) · [Essayer le schéma](../demo/activation.excalidraw)
 
 [Commandes locales](#commands) · [Connexions et modèles](#models) · [Utilisation hors ligne](#local) · [Temps de réponse](#latency) · [Coûts](#cost) · [Lancer depuis les sources](#build-from-source)
 
@@ -52,7 +54,7 @@ Sans compte, choisissez **Skip for now**, tapez `label Bonjour` et appuyez sur <
 2. **Continue → Check all permissions**. Dans **Permissions**, vérifiez **Desktop control** (**Accessibility** sur Mac) et **Screen capture**. **Microphone** est facultatif. Les services cloud peuvent recevoir des captures d’écran et du son. Sur Mac, relancez l’application si nécessaire. Sous Windows, les fenêtres lancées en tant qu’administrateur sont inaccessibles. Sous Linux, OpenDive vérifie les outils installés.
 3. **Start listening** / **Use text only**. Choisissez la voix ou le texte. Pour un modèle texte, cliquez sur **Save changes**. Le fournisseur et le modèle s’affichent sous le champ de saisie.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **General**. Utilisez le raccourci ou l’icône de la zone de notification. La barre s’écarte pendant l’action. Vérifiez le raccourci dans les préférences.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show OpenDive** · **General**. Utilisez le raccourci ou l’icône de la zone de notification. Le bas du panneau indique le raccourci disponible. Ouvrez **Settings → General** pour le vérifier.
 
 > [!IMPORTANT]
 > **Stop** termine la session. Avec les raccourcis globaux, deux pressions sur <kbd>Esc</kbd> en une seconde masquent aussi la barre.
@@ -61,14 +63,14 @@ Sans compte, choisissez **Skip for now**, tapez `label Bonjour` et appuyez sur <
 
 ### Garder la main pendant une tâche
 
-- **Simulate actions** dans **Settings → Workspace** montre les premières actions proposées sans les exécuter. Désactivez l’option pour agir. Le modèle distant peut quand même recevoir des captures et facturer la demande.
+- Le mode **Simulation** montre les premières actions proposées sans les exécuter. Passez en **Pilotage** pour agir. Le modèle distant peut quand même recevoir des captures et facturer la demande.
 - **Change request** interrompt les étapes en attente pour permettre de corriger une demande écrite ou transcrite. Les actions déjà effectuées restent en place.
 - Si une fenêtre change avant un clic, OpenDive peut réexaminer l’écran et revoir son plan. Si le clic a pu partir, vérifiez le résultat avant de réessayer.
 - **Session activity** affiche les étapes des 50 dernières demandes, leur durée et les données de consommation que le fournisseur a transmises. L’historique s’efface à la fermeture de l’application.
 
 ### Utiliser OpenDive en français
 
-Dans **Settings → Connection → Language**, choisissez le français et essayez `Fais défiler vers le bas`. La reconnaissance vocale dépend du modèle. Laissez **Automatic** pour alterner entre plusieurs langues. Hors ligne, installez la version multilingue de Whisper. [Whisper](../benchmarks/whisper.md)
+Dans **Settings → Voice & language → Language**, choisissez le français et essayez `Fais défiler vers le bas`. La reconnaissance vocale dépend du modèle. Laissez **Automatic** pour alterner entre plusieurs langues. Hors ligne, installez la version multilingue de Whisper. [Whisper](../benchmarks/whisper.md)
 
 `Défile vers le bas` · `Défile vers le haut` · `Ouvre la calculatrice` · `Ouvre le navigateur`
 
@@ -79,7 +81,7 @@ Dans **Settings → Connection → Language**, choisissez le français et essaye
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Simulation · Arrière-plan · Pilotage · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

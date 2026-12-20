@@ -10,20 +10,23 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 **[Download OpenDive](https://elreco.github.io/opendive/download/)** · [Quick start](#quick-start) · [Français](docs/languages/fr.md) · [74 languages](docs/languages/README.md) · [Changelog](https://github.com/elreco/opendive/releases)
 
+## Ask about your screen
+
+> “Can you circle the step where we're losing the most people?”
+>
+> “And if half of those people came back?”
+
+<a href="https://elreco.github.io/opendive/demo/funnel/"><img src="docs/demo/guide.gif" width="800" alt="OpenDive Guide circles the invitation step in Excalidraw and marks the result of the follow-up calculation."></a>
+
+**[Watch the 40-second recording with sound](https://elreco.github.io/opendive/demo/funnel/)** · [Download MP4](https://elreco.github.io/opendive/demo/funnel.mp4) · [Try the chart](docs/demo/activation.excalidraw) · [Recording notes](demo/guide/README.md)
+
+One Windows session with **GPT-Live 1.2** and ChatGPT via Codex. The diagram uses sample data. Both voices are synthetic and pauses are shortened. The animation above is a sped-up excerpt. **Guide** adds temporary marks while you keep control. Live video requires a separately billed OpenAI API key.
+
 > **Help build an open-source alternative to OpenAI Skydive.** Can you help an agent tell when a task is really finished? We welcome JavaScript tests, accessibility fixes and reports from macOS and Linux. You can start without an API key.
 >
 > [Try a broken Save button in your browser](https://elreco.github.io/opendive/guides/vibe-coding/#draft-lab) · [Watch a Windows test (21s)](https://elreco.github.io/opendive/demo/draft-check.mp4) · [How to verify the result](https://elreco.github.io/opendive/guides/verify-ai-actions/)
 >
 > [Good first issues](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Help wanted](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Roadmap](https://github.com/elreco/opendive/milestone/1) · [Meet the community](https://github.com/elreco/opendive/discussions/51)
-
-> “Find the studio gear that arrived this week. Add it to my expenses and draft a reimbursement email. Leave it in Drafts.”
-
-<p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="docs/demo/opendive.gif" width="640" alt="OpenDive adds two Amazon purchases to an expense sheet and drafts a reimbursement email."></a></p>
-
-[Watch the 22-second voice demo](https://elreco.github.io/opendive/demo/funnel/) · From a Google Sheets export to an editable Excalidraw funnel. Edited test with sample data and AI voices.
-
-[![OpenDive highlights where 672 of 960 people dropped off](docs/demo/funnel.jpg)](https://elreco.github.io/opendive/demo/funnel/)
 
 ## Download
 
@@ -37,7 +40,7 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 ## Quick start
 
-Explore the [desktop companion and its four control modes](docs/desktop-companion.md).
+The [desktop companion](docs/desktop-companion.md) has four modes. Choose **Dry run** to preview actions, **Background** to target one window, **Drive** for foreground control or **Guide** for visual help.
 
 **Already use ChatGPT?** [Connect your account](https://elreco.github.io/opendive/#chatgpt) in **Settings → Connection → ChatGPT subscription · Codex**. You need [Codex CLI](https://developers.openai.com/codex/cli/) and a plan with Codex access. No API key is required. Your plan’s Codex usage limits apply.
 
@@ -45,7 +48,7 @@ Explore the [desktop companion and its four control modes](docs/desktop-companio
 
 1. **Try the bar.** Choose **Skip for now**, enter `label Hello` and press Enter. Try `open downloads`. Both work without an account.
 2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking.
-3. **Preview an action.** Select **Dry run** in the companion and ask for a change. OpenDive shows the first group of proposed actions without executing them. Switch to **Drive** for foreground control or **Guide** for visual instructions.
+3. **Preview an action.** Select **Dry run** and ask for a change. Check the first proposed steps, then switch to **Drive** to send input.
 
 ![Preview a proposed action in the OpenDive bar](docs/screenshots/simulation.png)
 
@@ -97,7 +100,7 @@ In **Settings → Connection**, start with the suggested models. You can save a 
 | Ask about a screenshot | [ChatGPT via Codex](https://elreco.github.io/opendive/#chatgpt) or a vision model through OpenRouter API, OpenAI API, Vercel AI Gateway or a compatible endpoint. |
 | Keep processing on this computer | [Local setup](docs/local.md) with a local vision model and Whisper for speech recognition. |
 
-**Live screen** can keep sending images when the microphone is muted. **Snapshots** sends images with requests and actions. Use **Stop** to end a session. Simulation can still send data to a provider. Set **Speak replies** and the voice in **Connection**. Speech recognition and spoken replies are separate choices.
+**Live screen** can keep sending images when the microphone is muted. **Snapshots** sends images with requests and actions. Use **Stop** to end a session. Simulation can still send data to a provider. Set **Speak replies** and the reply engine in **Voice & language** where supported. GPT-Live streams its own audio. Speech recognition and spoken replies are separate choices.
 
 ## Speed and accuracy
 
@@ -110,6 +113,8 @@ Both models ran the same ten tasks in simulated Windows apps. Each task required
 ## Local commands
 
 Try `open Firefox`, `scroll down` or `press space`. [Built-in commands](docs/commands.md) can act immediately without calling a model. Both command and model paths use [Cua Driver](docs/cua-driver.md) for standard app launches and desktop input. [Experimental niri and Sway support](docs/linux.md#niri-and-sway) handles scrolling separately.
+
+### Illustrated workflows
 
 | [Amazon orders → expenses → email](https://elreco.github.io/opendive/#orders) | [Voice controls for a music player](https://elreco.github.io/opendive/#mix) |
 | --- | --- |

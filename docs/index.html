@@ -71,7 +71,7 @@
             "name": "OpenDive",
             "url": "https://elreco.github.io/opendive/",
             "description": "OpenDive is a free, open-source alternative to OpenAI Skydive. Control apps by voice or text on macOS, Windows and Linux with a local or hosted AI model.",
-            "softwareVersion": "1.11.0",
+            "softwareVersion": "1.11.1",
             "sameAs": "https://github.com/elreco/opendive",
             "applicationCategory": "UtilitiesApplication",
             "applicationSubCategory": "Desktop automation",
@@ -91,17 +91,17 @@
             },
             "image": "https://elreco.github.io/opendive/social.png",
             "video": {
-              "@id": "https://elreco.github.io/opendive/demo/orders/#video",
               "@type": "VideoObject",
-              "name": "OpenDive · Turn Amazon orders into an expense report",
-              "description": "Illustrated demo. OpenDive skips a cancelled order, adds two deliveries to an expense sheet and drafts a $348 reimbursement email. You review the changes and the email stays in Drafts.",
-              "thumbnailUrl": "https://elreco.github.io/opendive/demo/orders.jpg",
-              "contentUrl": "https://elreco.github.io/opendive/demo/orders.mp4",
-              "uploadDate": "2026-12-16T14:39:39Z",
-              "duration": "PT28S",
+              "@id": "https://elreco.github.io/opendive/demo/funnel/#video",
+              "name": "OpenDive · Voice guidance in Excalidraw with GPT-Live 1.2",
+              "description": "Watch OpenDive Guide circle the largest drop on an Excalidraw chart and answer a spoken follow-up using GPT-Live 1.2. Recorded on Windows with sample data and AI voices. Pauses shortened.",
+              "thumbnailUrl": "https://elreco.github.io/opendive/demo/funnel.jpg",
+              "contentUrl": "https://elreco.github.io/opendive/demo/funnel.mp4",
+              "uploadDate": "2026-12-20T00:20:00Z",
+              "duration": "PT40S",
               "inLanguage": "en"
             },
-            "screenshot": "https://elreco.github.io/opendive/screenshots/command.png",
+            "screenshot": "https://elreco.github.io/opendive/screenshots/guide-live.png",
             "downloadUrl": "https://elreco.github.io/opendive/download/",
             "releaseNotes": "https://github.com/elreco/opendive/releases",
             "featureList": [
@@ -111,8 +111,8 @@
               "Built-in desktop commands without an account or API key",
               "Offline voice control with Whisper and a local vision model",
               "ChatGPT sign-in through Codex",
-              "Live screen sharing with Gemini Live",
-              "On-screen pointers and local action review"
+              "Live screen sharing with Gemini Live or optional GPT-Live 1.2",
+              "Dry run, Background, Drive and Guide modes"
             ]
           },
           {
@@ -127,14 +127,14 @@
             "inLanguage": "en"
           },
           {
+            "@id": "https://elreco.github.io/opendive/demo/orders/#video",
             "@type": "VideoObject",
-            "@id": "https://elreco.github.io/opendive/demo/funnel/#video",
-            "name": "OpenDive · From Google Sheets to an Excalidraw funnel by voice",
-            "description": "Edited demo with sample data. GPT-Live takes a voice request. ChatGPT and Cua save a diagram from a Google Sheets export in a test browser. Excalidraw renders the result.",
-            "thumbnailUrl": "https://elreco.github.io/opendive/demo/funnel.jpg",
-            "contentUrl": "https://elreco.github.io/opendive/demo/funnel.mp4",
-            "uploadDate": "2026-12-19T23:00:00Z",
-            "duration": "PT22S",
+            "name": "OpenDive · Turn Amazon orders into an expense report",
+            "description": "Illustrated demo. OpenDive skips a cancelled order, adds two deliveries to an expense sheet and drafts a $348 reimbursement email. You review the changes and the email stays in Drafts.",
+            "thumbnailUrl": "https://elreco.github.io/opendive/demo/orders.jpg",
+            "contentUrl": "https://elreco.github.io/opendive/demo/orders.mp4",
+            "uploadDate": "2026-12-16T14:39:39Z",
+            "duration": "PT28S",
             "inLanguage": "en"
           },
           {
@@ -152,7 +152,7 @@
       }
     </script>
     <link rel="stylesheet" href="navigation.css" />
-    <link rel="stylesheet" href="stage.css?v=3" />
+    <link rel="stylesheet" href="stage.css?v=4" />
     <link rel="stylesheet" href="players.css" />
     <script src="navigation.js" defer></script>
   </head>
@@ -274,7 +274,7 @@
   <div>
     <div class="eyebrow">Get connected</div>
     <h2 id="account-title">Use your <em>ChatGPT account.</em></h2>
-    <p>No API key needed. Requests sent to ChatGPT count toward your plan’s Codex usage limits.</p>
+    <p>Use ChatGPT through Codex without an API key. Your plan’s Codex limits apply. The optional <a href="guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt">GPT-Live video preview</a> uses a separately billed API key.</p>
     <ol>
       <li>Install <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> if needed, then open OpenDive.</li>
       <li>Go to <strong>Settings → Connection</strong> and choose <strong>ChatGPT subscription · Codex</strong>.</li>
@@ -288,25 +288,30 @@
   </div>
 </section>
       <section class="wrap demos" id="demo">
-        <div class="eyebrow">Illustrated demos</div>
+        <div class="eyebrow">Desktop companion</div>
         <h2>See OpenDive <em>in action.</em></h2>
         <div class="feature" id="funnel">
           <div>
-            <div class="tag">01 &nbsp; / &nbsp; 22 seconds</div>
+            <div class="tag">01 &nbsp; / &nbsp; Recorded session · 40 s</div>
             <h3>Where do people drop off?</h3>
-            <p>Ask by voice. Follow the numbers from a Google Sheets export to an editable Excalidraw diagram. This edited test uses sample data, GPT-Live 1.2, ChatGPT and Cua Driver.</p>
-            <a href="demo/activation.excalidraw" download>Get the diagram ↓</a>
-            <a class="transcript" href="demo/funnel/">Watch with transcript →</a>
+            <p>OpenDive circles the biggest drop in Excalidraw. Ask “What if half came back?” and GPT-Live 1.2 answers out loud using the numbers from the first question.</p>
+            <div class="chapters"><a href="demo/funnel/">Watch with transcript →</a><a href="demo/activation.excalidraw" download>Get the diagram ↓</a></div>
           </div>
-          <video controls playsinline preload="none" width="1440" height="810" poster="demo/funnel.jpg" aria-label="From a Google Sheets export to Excalidraw by voice">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="demo/funnel.jpg" aria-label="OpenDive Guide with GPT-Live 1.2 in Excalidraw">
             <source src="demo/funnel.mp4" type="video/mp4" />
             <track kind="captions" srclang="en" label="English" src="demo/funnel.vtt" default />
             <a href="demo/funnel.mp4">Watch the MP4</a>
           </video>
         </div>
+        <dl class="control-modes" aria-label="Desktop companion modes">
+          <div><dt>Dry run</dt><dd>Preview the first steps before allowing any input.</dd></div>
+          <div><dt>Background</dt><dd>Keep a task inside one supported window.</dd></div>
+          <div><dt>Drive</dt><dd>Let Cua Driver use your mouse and keyboard. Esc stops the task.</dd></div>
+          <div><dt>Guide</dt><dd>As in the video, see where to look while you keep control.</dd></div>
+        </dl>
         <div class="feature" id="orders">
           <div>
-            <div class="tag">02 &nbsp; / &nbsp; 28 seconds</div>
+            <div class="tag">02 &nbsp; / &nbsp; Illustration · 28 s</div>
             <h3>Turn Amazon orders into an expense report</h3>
             <p>
               OpenDive skips a cancelled order, adds two deliveries to an
@@ -338,7 +343,7 @@
         </div>
         <div class="feature" id="mix">
           <div>
-            <div class="tag">03 &nbsp; / &nbsp; 16 seconds</div>
+            <div class="tag">03 &nbsp; / &nbsp; Illustration · 16 s</div>
             <h3>Play an evening mix</h3>
             <p>
               Play a record, skip to the next track and pause it. OpenDive turns
@@ -370,14 +375,11 @@
         <details id="recording">
           <summary>About these demos</summary>
           <p>
-            These original OpenDive animations use sample data, simulated
-            screens, synthetic voice commands and an original soundtrack. The
-            first clip includes a real GPT-Live audio response. Browser actions ran in a local test fixture, with the diagram rendered separately. The orders, spreadsheet and email are
-            fictional. No Amazon account was accessed. The music demo uses
-            OpenDive’s local command parser.
+            The first clip records one OpenDive Guide session on Windows. The microphone uses a synthetic voice. GPT-Live 1.2 answers over a real video connection. We used an isolated Excalidraw window with sample data, arranged the windows side by side and trimmed pauses. Guide draws temporary marks without editing the document. <a href="guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt">GPT-Live setup</a> requires separate API billing.
+            The expense and music clips are illustrations with scripted screens, AI voices and fictional data.
           </p>
-          <a href="https://github.com/elreco/opendive/tree/main/demo/showcase"
-            >View the demo source ↗</a
+          <a href="https://github.com/elreco/opendive/tree/main/demo"
+            >How we recorded the demos ↗</a
           >
         </details>
       </section>
@@ -480,7 +482,7 @@ npm start</code></pre>
           <details>
             <summary>Can OpenDive speak its replies?</summary>
             <p>
-              Check Speak replies in Settings → Connection. Live models can play their own audio.
+              Check Speak replies in Settings → Voice &amp; language. GPT-Live sends its own audio over the live connection.
               ChatGPT and other text connections use an installed system voice by default.
               Optional cloud readers receive reply text and may charge for speech. Local commands give text feedback. <a href="guides/voice/">Compare voice connections</a>.
             </p>

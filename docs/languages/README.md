@@ -1,6 +1,6 @@
 # OpenDive · Setup guides in 74 languages
 
-[English](../../README.md) · [Download for your desktop](https://elreco.github.io/opendive/download/) · [Watch the demos](https://elreco.github.io/opendive/#demo)
+[English](../../README.md) · [Download for your desktop](https://elreco.github.io/opendive/download/) · [Watch Guide with GPT-Live 1.2 · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Four control modes](../desktop-companion.md)
 
 Pick your language to try a command, configure voice input and choose a model. Each guide keeps the names of settings as they appear in the app.
 
@@ -91,7 +91,7 @@ Pick your language to try a command, configure voice input and choose a model. E
 
 ## Voice and text
 
-In [the current downloads](../../README.md#download), go to **Settings → Connection → Language**. Choose **Automatic** if you switch languages, or select one to help with short spoken requests. Save your changes.
+In [the current downloads](../../README.md#download), go to **Settings → Voice & language → Language**. Choose **Automatic** if you switch languages, or select one to help with short spoken requests. Save your changes.
 
 - You can type a request in any language your model understands. The picker sets a preference for replies. It doesn’t install a language pack.
 - For [local speech](../local.md#add-voice-with-whisper), install multilingual Whisper. A model with `.en` in its name only recognizes English. Each cloud model has its own voice coverage.
