@@ -25,7 +25,7 @@ OpenDive can click and type in apps with your desktop permissions. A model can m
 | OpenRouter API | OpenRouter and the providers it routes to receive text and screenshots. Models marked **Voice input** receive voice clips. Other models receive text transcribed by local Whisper when voice is enabled. OpenDive uses OpenRouter’s public catalog to list models. |
 | TrustedRouter API | OpenDive uses TrustedRouter’s public model catalog without credentials. For model requests, TrustedRouter and the model provider receive your prompt or transcript, custom instructions, recent conversation, tool results and current screenshots. Whisper transcribes microphone audio on this computer. Exact built-in commands bypass the gateway. |
 | Gemini Live · Google AI Studio | Google receives your microphone audio and updates from your primary screen throughout a listening session. |
-| Gemini Live · OpenRouter | OpenRouter and Google receive the same kinds of audio and screen updates. |
+| Live Realtime · OpenRouter | OpenRouter and the selected model provider (Google for Gemini, OpenAI for GPT Realtime) receive microphone audio and screen images throughout a listening session, including during silence. |
 
 ### Custom gateways
 
@@ -93,7 +93,9 @@ Opening Settings or pressing **Stop** ends sharing. The Google connection keeps 
 
 ### When OpenDive starts
 
-**Listen automatically on launch** is optional. If you turn it on, the microphone starts when OpenDive opens. With Gemini Live or MiniCPM Live, screen sharing starts too. Turn it off under **Settings → Permissions** to prevent this on the next launch. Switching providers clears the option by default.
+**Listen automatically on launch** is optional. If you turn it on, the microphone starts when OpenDive opens. With Gemini Live, OpenRouter Live or MiniCPM Live, screen sharing starts too. Turn it off under **Settings → Permissions** to prevent this on the next launch. Switching providers clears the option by default.
+
+Switching between Google and OpenAI within OpenRouter Live turns off automatic listening, automatic browser connection and control-name sharing. It restores **Ask for sensitive actions**. Save the new connection before enabling those options again. The OpenRouter key stays the same. Each provider has a separate saved preference note.
 
 **Start OpenDive at login** is also optional. It registers an XDG autostart entry on Linux, a login item on macOS or a Run entry on Windows, depending on your system. OpenDive then starts in the tray without showing the bar. A login start never turns on the microphone or screen sharing, even when **Listen automatically on launch** is enabled; voice only starts after you open the bar and ask. OpenDive records no separate copy of this setting, so **Quit OpenDive** leaves the OS entry in place until you turn the option off.
 

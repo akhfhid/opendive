@@ -1,7 +1,7 @@
 // This exercise only advances local UI state. It has no desktop, model,
 // microphone or screen connection, including when a real provider is selected.
 const practiceDemo = (() => {
-  function disclosure(provider, live, fr) {
+  function disclosure(provider, live, fr, model = "") {
     const text = (en, french) => (fr ? french : en);
     if (provider === "chatgpt" && live)
       return text(
@@ -15,7 +15,9 @@ const practiceDemo = (() => {
       );
     const service = {
       gemini: "Google",
-      routerlive: text("OpenRouter and Google", "OpenRouter et Google"),
+      routerlive: model.startsWith("openai/")
+        ? text("OpenRouter and OpenAI", "OpenRouter et OpenAI")
+        : text("OpenRouter and Google", "OpenRouter et Google"),
       api: "OpenAI",
     }[provider];
     if (service)
@@ -111,7 +113,12 @@ const practiceDemo = (() => {
       add(
         privacy,
         "span",
-        disclosure($("provider").value, $("liveVideo").checked, fr),
+        disclosure(
+          $("provider").value,
+          $("liveVideo").checked,
+          fr,
+          $("modelList")?.value,
+        ),
       );
 
       const options = [

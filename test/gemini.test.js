@@ -1704,6 +1704,62 @@ test("OpenRouter Live allows Gemini Live and GPT Realtime 2.1 models while rejec
   }
 });
 
+test("OpenRouter Live separates recipients without losing existing Gemini settings", () => {
+  const { providerScope } = require("../app/model-mode");
+  const env = { OPENROUTER_API_KEY: "sk-or-test" };
+  const confirm = (config, model, input = {}) =>
+    saveConfig(
+      config,
+      {
+        provider: "routerlive",
+        model,
+        preferences: "",
+        autoListen: true,
+        shareControls: true,
+        reviewMode: "automatic",
+        autoBrowser: true,
+        ...input,
+      },
+      null,
+      env,
+    );
+  const google = defaults.routerlive,
+    openai = "openai/gpt-realtime-2.1";
+  const note = (config) =>
+    config.memories[providerScope(config.provider, config.models.routerlive)];
+  const initial = confirm({}, google, { memory: "For Gemini only" });
+  assert.equal(initial.memories.routerlive, "For Gemini only");
+  const same = confirm(initial, "google/gemini-live-1");
+  assert.equal(same.autoListen, true);
+  assert.equal(same.shareControls, true);
+  assert.equal(same.autoBrowser, true);
+  assert.equal(same.reviewMode, "automatic");
+  assert.equal(note(same), "For Gemini only");
+  const reset = (config) => {
+    assert.equal(config.autoListen, false);
+    assert.equal(config.shareControls, false);
+    assert.equal(config.autoBrowser, false);
+    assert.equal(config.reviewMode, "all");
+    assert.equal(readKey("routerlive", config, null, env), "sk-or-test");
+  };
+  const switched = confirm(same, openai, {
+    memory: note(same),
+    memoryScope: "routerlive",
+  });
+  reset(switched);
+  assert.equal(note(switched), undefined);
+  const enabled = confirm(switched, openai, {
+    memory: "For OpenAI only",
+    memoryScope: providerScope("routerlive", openai),
+  });
+  assert.equal(note(enabled), "For OpenAI only");
+  assert.equal(enabled.autoListen, true);
+  const back = confirm(enabled, google);
+  reset(back);
+  assert.equal(note(back), "For Gemini only");
+  assert.equal(note(confirm(back, openai)), "For OpenAI only");
+});
+
 test("OpenRouter Live adapts output modalities and error handling for GPT Realtime 2.1", async (t) => {
   for (const model of ["google/gemini-3.8-live", "google/gemini-live-1"]) {
     const gemini = setup(t, "routerlive", { model });

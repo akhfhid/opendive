@@ -1,6 +1,7 @@
 const { languageCode } = require("./languages");
 const { localModel, studioId } = require("./local-services");
 const { normalizeBaseUrl } = require("./gateway-url");
+const { providerScope } = require("./model-mode");
 const reviewModes = ["all", "matters", "clicks", "never", "automatic"];
 const names = {
   api: "OpenAI",
@@ -182,13 +183,23 @@ function saveConfig(config, prefs, storage, env = process.env) {
   if (id === "ollama" && !localModel(model))
     throw Error("Use a locally installed model.");
   if (liveModels[id] && !liveModels[id].includes(model))
-    throw Error("Select a supported Gemini Live model.");
+    throw Error(
+      id === "gemini"
+        ? "Select a supported Gemini Live model."
+        : "Select a supported OpenRouter Live model.",
+    );
   // Settings resubmits the previous approval level on every save. A new
   // connection or custom API root must not inherit it silently.
   const customRoot = id === "custom" ? normalizeBaseUrl(prefs.baseUrl) : null;
+  const scope = providerScope(id, model);
+  const recipientChanged =
+    id === "routerlive" &&
+    config.provider === id &&
+    scope !== providerScope(id, config.models?.[id]);
   const connectionChanged =
     !!config.provider &&
     (id !== config.provider ||
+      recipientChanged ||
       (id === "custom" && customRoot !== config.customBaseUrl));
   const next = {
     ...config,
@@ -202,7 +213,8 @@ function saveConfig(config, prefs, storage, env = process.env) {
         ? config.reviewMode
         : "all",
     voiceApproval: prefs.voiceApproval === true,
-    shareControls: id !== "minicpm" && prefs.shareControls === true,
+    shareControls:
+      !recipientChanged && id !== "minicpm" && prefs.shareControls === true,
     localVoice:
       id === "chatgpt" && typeof prefs.localVoice === "boolean"
         ? prefs.localVoice
@@ -216,14 +228,18 @@ function saveConfig(config, prefs, storage, env = process.env) {
     language: languageCode(prefs.language ?? config.language),
     preferences: prefs.preferences.slice(0, 3000),
     onboarded: true,
-    autoListen: !!prefs.autoListen,
+    autoListen: !recipientChanged && !!prefs.autoListen,
   };
-  if (typeof prefs.memory === "string") {
+  // An old settings form may still contain the previous service's note.
+  if (
+    typeof prefs.memory === "string" &&
+    (!recipientChanged || prefs.memoryScope === scope)
+  ) {
     next.memories = { ...config.memories };
     const note = prefs.memory.trim().slice(0, 800);
     if (note && !(id === "custom" && config.customBaseUrl !== customRoot))
-      next.memories[id] = note;
-    else delete next.memories[id];
+      next.memories[scope] = note;
+    else delete next.memories[scope];
   }
   if (connectionChanged) next.reviewMode = "all";
   if (id === "custom") {

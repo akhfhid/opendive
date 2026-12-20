@@ -216,8 +216,15 @@ function capabilities() {
   );
   if (tiers && tiers.some((t) => t.id === prefs.speed))
     $("speed").value = prefs.speed;
-  if (selected() === "routerlive")
+  if (selected() === "routerlive") {
+    const scope = providerScope(selected(), modelId());
+    if (scope !== memoryProvider) {
+      $("autoListen").checked = false;
+      $("shareControls").checked = false;
+      loadMemory(scope);
+    }
     $("notice").textContent = tr(routerLiveDescription());
+  }
   refreshVoice();
 }
 let customRoot = "";
@@ -541,7 +548,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
   const ticket = ++generation;
   $("chooseSetup").disabled = login;
   const id = selected();
-  loadMemory(id);
+  loadMemory(providerScope(id, prefs.models[id]));
   updateReplyVoices();
   const cred = prefs.credentials[id];
   // Switching providers must never opt someone into sharing their screen on launch.
@@ -1045,7 +1052,7 @@ async function openSettings(
   loadLanguages();
   $("preferences").value = prefs.preferences;
   memoryProvider = null;
-  loadMemory(selected());
+  loadMemory(providerScope(selected(), prefs.models[selected()]));
   $("slow").checked = prefs.slow;
   $("voiceApproval").checked = !!prefs.voiceApproval;
   $("reviewMode").value = prefs.reviewMode;
@@ -1125,8 +1132,11 @@ async function save(listen) {
       key: cred ? $("key").value.trim() : "",
       remove,
       preferences: $("preferences").value,
+      memoryScope: memoryProvider,
       memory:
-        memoryProvider === id && $("remember").checked ? $("memory").value : "",
+        memoryProvider === providerScope(id, modelId()) && $("remember").checked
+          ? $("memory").value
+          : "",
       slow: $("slow").checked,
       autoBrowser: $("autoBrowser").checked,
       reviewMode: requestedReview,

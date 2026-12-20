@@ -399,6 +399,9 @@ const korean = {
   "Screenshot copied": "화면 캡처를 복사했습니다",
   "Connecting to ChatGPT…": "ChatGPT 연결 중…",
   "Connecting to Gemini Live…": "Gemini Live 연결 중…",
+  "Connecting to OpenRouter Live…": "OpenRouter Live 연결 중…",
+  "Select a supported OpenRouter Live model.":
+    "지원되는 OpenRouter Live 모델을 선택하세요.",
   "The Gemini Live connection was refused. Check your network or proxy settings.":
     "Gemini Live 연결이 거부되었습니다. 네트워크 또는 프록시 설정을 확인하세요.",
   "Could not reach Gemini Live. Check your network or proxy settings.":
@@ -823,6 +826,9 @@ const simplifiedChinese = {
   "Screenshot copied": "已复制截图",
   "Connecting to ChatGPT…": "正在连接 ChatGPT…",
   "Connecting to Gemini Live…": "正在连接 Gemini Live…",
+  "Connecting to OpenRouter Live…": "正在连接 OpenRouter Live…",
+  "Select a supported OpenRouter Live model.":
+    "请选择受支持的 OpenRouter Live 模型。",
   "The Gemini Live connection was refused. Check your network or proxy settings.":
     "连接 Gemini Live 的请求被拒绝。请检查网络或代理设置。",
   "Could not reach Gemini Live. Check your network or proxy settings.":
@@ -1349,6 +1355,9 @@ const traditionalChinese = {
   "Screenshot copied": "已複製螢幕截圖",
   "Connecting to ChatGPT…": "正在連線至 ChatGPT…",
   "Connecting to Gemini Live…": "正在連線至 Gemini Live…",
+  "Connecting to OpenRouter Live…": "正在連線至 OpenRouter Live…",
+  "Select a supported OpenRouter Live model.":
+    "請選擇支援的 OpenRouter Live 模型。",
   "The Gemini Live connection was refused. Check your network or proxy settings.":
     "連線至 Gemini Live 的要求遭拒。請檢查網路或 Proxy 設定。",
   "Could not reach Gemini Live. Check your network or proxy settings.":
