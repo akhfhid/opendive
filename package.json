@@ -1,7 +1,7 @@
 {
   "name": "opendive",
   "productName": "OpenDive",
-  "version": "1.11.2",
+  "version": "1.11.3",
   "private": true,
   "description": "Control your desktop by voice or text",
   "author": "elreco and OpenDive contributors",

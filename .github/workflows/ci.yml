@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Never interrupt an upload on main. A later push includes all pending changes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   desktop:
@@ -93,3 +94,61 @@ jobs:
       - name: Verify native Stop prevents delayed input on hosted Windows
         if: runner.os == 'Windows'
         run: node scripts/start.js scripts/check-native-batch.js --interrupt --force-renderer-accessibility --disable-gpu
+
+  plan:
+    name: Select next desktop release
+    needs: desktop
+    if: github.repository == 'elreco/opendive' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      previous: ${{ steps.plan.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release.js plan
+
+  packages:
+    needs: plan
+    if: needs.plan.outputs.version
+    uses: ./.github/workflows/desktop-downloads.yml
+    with:
+      version: ${{ needs.plan.outputs.version }}
+
+  publish:
+    name: Publish verified desktop downloads
+    needs: [plan, packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      PREVIOUS: ${{ needs.plan.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: echo "DOWNLOADS=$RUNNER_TEMP/downloads" >> "$GITHUB_ENV"
+      - name: Collect this run's six native builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" -D "$DOWNLOADS"
+      - run: npm version "$VERSION" --no-git-tag-version --ignore-scripts --allow-same-version
+      - name: Verify packages, manifests, download page and draft before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release.js publish
+
+  verify:
+    needs: [plan, publish]
+    uses: ./.github/workflows/verify-downloads.yml
+    with:
+      published_tag: v${{ needs.plan.outputs.version }}

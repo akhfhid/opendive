@@ -94,7 +94,9 @@ for (const file of fs.readdirSync(dir, { recursive: true })) {
   const page = graph.find((n) => n["@id"] === url + "#page" && n.isPartOf);
   assert(page && page.url === url, file + " missing page entity");
   if (file === path.join("download", "index.html")) {
-    const version = require("../package.json").version;
+    const version = read("index.html").match(
+      /"softwareVersion": "(\d+\.\d+\.\d+)"/,
+    )[1];
     const tags = [...html.matchAll(/href="([^"]+\/releases\/tag\/[^"]+)"/g)];
     assert(tags.length, "Missing release notes on the download page");
     for (const [, href] of tags) {

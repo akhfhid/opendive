@@ -1,5 +1,11 @@
 name: Build desktop downloads
 on:
+  workflow_call:
+    inputs:
+      version:
+        description: Stable version selected by desktop CI
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       target:
@@ -29,9 +35,9 @@ jobs:
     steps:
       - id: select
         env:
-          REQUEST: ${{ inputs.target }}
-          INTEL_RUNNER: ${{ inputs.intel_runner }}
-          APPLE_RUNNER: ${{ inputs.apple_silicon_runner }}
+          REQUEST: ${{ inputs.target || 'all' }}
+          INTEL_RUNNER: ${{ inputs.intel_runner || 'macos-15-intel' }}
+          APPLE_RUNNER: ${{ inputs.apple_silicon_runner || 'macos-15' }}
         run: |
           [[ "$APPLE_RUNNER" == macos-15 || "$APPLE_RUNNER" == macos-26 || "$APPLE_RUNNER" == macos-15-intel || "$APPLE_RUNNER" == macos-26-intel ]] || exit 1
           [[ "$INTEL_RUNNER" == macos-15-intel || "$INTEL_RUNNER" == macos-26-intel ]] || exit 1
@@ -66,6 +72,12 @@ jobs:
           cache: npm
       - name: Verify the build host
         run: node -e "require('node:assert').equal(process.arch, '${{ endsWith(matrix.os, '-intel') && 'x64' || matrix.arch }}')"
+      - name: Apply the release version to the build and lockfile
+        if: inputs.version
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: npm version "$VERSION" --no-git-tag-version --ignore-scripts --allow-same-version
       - run: npm ci
       - name: Prepare the official Cua runtime
         run: npm run driver
@@ -189,6 +201,7 @@ jobs:
         with:
           name: ${{ matrix.target }}-${{ matrix.arch }}
           path: downloads/
+          overwrite: true
           retention-days: 3
           compression-level: 0
           if-no-files-found: error

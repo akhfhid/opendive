@@ -34,7 +34,10 @@ function save(f, s) {
 const clean = (s) =>
   s.replace(/\s*<!-- site:start -->[\s\S]*?<!-- site:end -->/g, "");
 const original = (slug) => clean(read("docs/" + slug + "index.html"));
-const { version } = require("../package.json");
+// Static metadata must only advertise files that are already public.
+const version = original("download/").match(
+  /releases\/tag\/v(\d+\.\d+\.\d+)/,
+)[1];
 const performanceReport = require("./performance");
 save("benchmarks/performance.svg", performanceReport.graphic());
 const home = original("")
