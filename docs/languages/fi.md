@@ -8,10 +8,10 @@
 
 **OpenDive on maksuton tekoälyagentti macOS:lle, Windowsille ja Linuxille.** Pyydä sitä puhumalla tai kirjoittamalla avaamaan sovelluksia, napsauttamaan painikkeita ja syöttämään tekstiä eri ikkunoihin. Käytä [ChatGPT](#connections):tä Codexin kautta tai valitse [Gemini Live](#connections). [Ollama](#local)n ja [Whisper](#local)in avulla voit työskennellä ilman verkkoyhteyttä.
 
-**[Lataus ja asennus](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Ensimmäinen käynnistys](#quick-start) · [OpenDiven ja OpenAI Skydiven vertailu](#compare)
+**[Lataus ja asennus](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Ensimmäinen käynnistys](#quick-start) · [OpenDiven ja OpenAI Skydiven vertailu](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

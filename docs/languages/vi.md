@@ -8,10 +8,10 @@
 
 **OpenDive là trợ lý AI miễn phí cho macOS, Windows và Linux.** Hãy nói hoặc gõ yêu cầu để OpenDive mở ứng dụng, nhấp nút và nhập văn bản trong nhiều cửa sổ. Dùng [ChatGPT](#connections) qua Codex hoặc chọn [Gemini Live](#connections). Bạn có thể làm việc ngoại tuyến với [Ollama](#local) và [Whisper](#local).
 
-**[Tải xuống](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Bắt đầu nhanh](#quick-start) · [So sánh OpenDive và OpenAI Skydive](#compare)
+**[Tải xuống](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Bắt đầu nhanh](#quick-start) · [So sánh OpenDive và OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

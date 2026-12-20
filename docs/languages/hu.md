@@ -8,10 +8,10 @@
 
 **Az OpenDive ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
 
-**[Letöltés és telepítés](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Első indítás](#quick-start) · [Az OpenDive és az OpenAI Skydive összehasonlítása](#compare)
+**[Letöltés és telepítés](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Első indítás](#quick-start) · [Az OpenDive és az OpenAI Skydive összehasonlítása](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

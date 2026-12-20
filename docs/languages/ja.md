@@ -8,10 +8,10 @@
 
 **OpenDive は macOS、Windows、Linux で使える無料のデスクトップ AI エージェントです。** 音声やテキストで頼むと、アプリを開いたり、複数のウィンドウをまたいでクリックや文字入力をしたりできます。Codex 経由で [ChatGPT](#connections) を使うことも、[Gemini Live](#connections) を選ぶこともできます。[Ollama](#local) と [Whisper](#local) を組み合わせればオフラインでも動作します。
 
-**[ダウンロード](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [クイックスタート](#quick-start) · [OpenDive と OpenAI Skydive の違い](#compare)
+**[ダウンロード](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [クイックスタート](#quick-start) · [OpenDive と OpenAI Skydive の違い](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

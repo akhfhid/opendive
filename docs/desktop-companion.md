@@ -4,7 +4,9 @@ The companion opens after setup. Switch to the compact toolbar with the rectangl
 
 <img width="400" src="screenshots/companion.png" alt="Desktop companion showing two steps, a Stop button and Change request">
 
-*The screenshots use example tasks in the desktop app. The timings illustrate the interface.*
+<img width="472" src="screenshots/toolbar.png" alt="Compact toolbar with a request to save the diagram">
+
+*The setup screenshots use example tasks in the desktop app. The timings illustrate the interface.*
 
 ## Choose how much control to give OpenDive
 
@@ -17,13 +19,13 @@ The companion opens after setup. Switch to the compact toolbar with the rectangl
 
 End the current task and stop voice before switching modes. Switching out of a temporary browser disconnects it. Guide needs an overlay on a supported foreground desktop. It is unavailable on Wayland. For a first look without sharing your screen, use the offline practice in Connection.
 
-## Try Guide with a chart
+## Build a flowchart with Drive
 
-[Watch the recorded session](https://elreco.github.io/opendive/demo/funnel/) or [download the sample chart](demo/activation.excalidraw). Open it in Excalidraw, select **Guide**, then ask which step loses the most people. The invitation step falls from 960 to 288. Ask what happens if half of the 672 people return. The answer is 624. Guide can mark the chart temporarily. The diagram stays unchanged.
+[Watch the recording](https://elreco.github.io/opendive/demo/funnel/) or [download the editable result](demo/activation.excalidraw). Open an empty canvas on excalidraw.com beside a test spreadsheet. Select **Drive** and ask OpenDive to turn the rows into a Mermaid flowchart. In this example the largest drop is from 960 to 288, a loss of 672 people (70%).
 
-<img width="450" src="screenshots/guide-live.png" alt="Guide answering a spoken question with GPT-Live 1.2 and showing the completed annotation in History">
+<img width="450" src="screenshots/drive-live.png" alt="OpenDive reporting the finished diagram in Drive mode with GPT-Live 1.2">
 
-You can ask the first question in text with a compatible vision model. The recorded voice conversation uses [GPT-Live 1.2](https://elreco.github.io/opendive/guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt) with separate API billing.
+You can type the request with a compatible vision model. The recorded voice session uses [GPT-Live 1.2](https://elreco.github.io/opendive/guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt) with separate API billing.
 
 ## Talk and correct a request
 

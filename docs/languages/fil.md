@@ -8,10 +8,10 @@
 
 **Ang OpenDive ay libreng AI assistant para sa macOS, Windows at Linux.** Sabihin o i-type kung aling app ang bubuksan, saan magki-click at ano ang ita-type sa iba’t ibang window. Gamitin ang [ChatGPT](#connections) sa pamamagitan ng Codex o piliin ang [Gemini Live](#connections). Para magamit ito offline, piliin ang [Ollama](#local) at [Whisper](#local).
 
-**[I-download](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Pagsisimula](#quick-start) · [Paghahambing ng OpenDive at OpenAI Skydive](#compare)
+**[I-download](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Pagsisimula](#quick-start) · [Paghahambing ng OpenDive at OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

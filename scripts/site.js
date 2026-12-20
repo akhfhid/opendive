@@ -354,7 +354,7 @@ for (const key of Object.keys(movies)) {
       /aria-label="[^"]+"/,
       'aria-label="' +
         (key === "funnel"
-          ? "Le mode Guide d’OpenDive avec GPT-Live 1.2 dans Excalidraw"
+          ? "OpenDive crée un schéma dans Excalidraw à partir de Google Sheets avec GPT-Live 1.2"
           : key === "mix"
             ? "Démo illustrée : contrôler la musique"
             : "Démo illustrée : préparer une note de frais") +
@@ -496,7 +496,7 @@ for (const [id, movie] of Object.entries(movies)) {
   };
   const notes =
     id === "funnel"
-      ? '<a href="../activation.excalidraw" download>Download the sample diagram</a> and open it in Excalidraw. Select <strong>Guide</strong> in the desktop companion before starting voice. <a href="../../guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt">Enable GPT-Live 1.2</a> with a separately billed OpenAI API key. Your microphone and entire main screen are shared during normal use. Stop ends sharing. For this recording we shared only the Excalidraw test window. The user voice was synthesized, the responses came from the live session and the screen marks came from OpenDive. Guide did not create or edit the diagram.'
+      ? '<a href="../activation.excalidraw" download>Download the editable result</a> or try building it yourself. Open an empty Excalidraw canvas next to a sample spreadsheet, select <strong>Drive</strong> and ask OpenDive to create a Mermaid flowchart. <a href="../../guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt">GPT-Live 1.2</a> requires a separately billed OpenAI API key. Live shares your microphone and entire main screen by default. Stop ends sharing. For this recording we shared an isolated workspace with a live view of the sheet and the real editor. ChatGPT via Codex directed Cua Driver. We used synthetic speech for the prompt, shortened pauses and added click highlights.'
       : id === "orders"
         ? "This example uses fictional purchases and simulated windows. A task spanning a browser, a spreadsheet and email requires a model that can interpret your screen. Check delivery status, currency, totals and recipient before approving any action."
         : "This example uses a simulated player with Space for play or pause and Right for the next track. Check the shortcuts in your own player and focus it before trying the commands. You can type the same instructions without connecting a model.";

@@ -306,9 +306,31 @@ test("Windows retries transient stick drift once and requires an exact final cur
 
 const {
   releaseBar,
+  barFocused,
   releaseMacBar,
   pauseReason,
 } = require("../app/input-guard");
+
+test("Windows dispatch follows the system foreground when Electron focus lags", () => {
+  const handle = Buffer.alloc(8);
+  handle.writeBigUInt64LE(123n);
+  let electron = true,
+    foreground = 42n;
+  const bar = {
+    isFocused: () => electron,
+    getNativeWindowHandle: () => handle,
+  };
+  const driver = { active: () => foreground };
+  assert.equal(barFocused(bar, driver, "win32"), false);
+  assert.equal(barFocused(bar, driver, "darwin"), true);
+  assert.equal(barFocused(bar, driver, "linux"), true);
+  foreground = null;
+  assert.equal(barFocused(bar, driver, "win32"), true);
+  electron = false;
+  foreground = 123n;
+  assert.equal(barFocused(bar, driver, "win32"), true);
+  assert.equal(barFocused(bar, driver, "darwin"), false);
+});
 
 test("release lingering Windows focus once and honor subsequent manual focus", () => {
   let focused = true;

@@ -8,13 +8,13 @@
 
 **OpenDive est une alternative open source à OpenAI Skydive pour macOS, Windows et Linux.** L’application est gratuite. Demandez-lui à la voix ou par écrit d’ouvrir des applications, de cliquer ou de saisir du texte dans différentes fenêtres. Utilisez [ChatGPT](#models) via Codex ou choisissez [Gemini Live](#models). Avec [Ollama](#local) et [Whisper](#local), vous pouvez travailler hors ligne.
 
-**[Téléchargement](#install)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Premiers pas](#start) · [OpenDive et OpenAI Skydive](#compare)
+**[Téléchargement](#install)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Premiers pas](#start) · [OpenDive et OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
-Dans cette session enregistrée sous Windows, OpenDive entoure la plus forte baisse dans Excalidraw. Quand on demande « Et si la moitié revenait ? », il reprend les chiffres de la première question. Les voix sont synthétiques, les données fictives et les pauses raccourcies. La vidéo en direct avec GPT-Live nécessite une clé API facturée séparément.
+En mode **Drive**, une commande vocale suffit pour transformer les quatre chiffres visibles dans Google Sheets en un schéma modifiable sur Excalidraw. Les deux sites étaient déjà ouverts. Cua Driver clique et saisit le contenu. La plus forte baisse apparaît en rouge. Session Windows, données fictives, voix de synthèse et pauses raccourcies. GPT-Live 1.2 nécessite une clé API facturée séparément.
 
 [Voir la vidéo sous-titrée en français](https://elreco.github.io/opendive/fr/#demo) · [Essayer le schéma](../demo/activation.excalidraw)
 

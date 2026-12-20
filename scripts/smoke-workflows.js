@@ -42,6 +42,8 @@ module.exports = async function testReplay({ bar, driver, send, check }) {
     // Labels still display, but a mixed workflow must stop before any input.
     driver.focus = () => {};
     bar.isFocused = () => true;
+    if (process.platform === "win32")
+      driver.active = () => bar.getNativeWindowHandle().readBigUInt64LE();
     await send('save workflow visual ["label Ready"]');
     await check('$("answer").textContent==="Saved visual"');
     await send("run workflow visual");

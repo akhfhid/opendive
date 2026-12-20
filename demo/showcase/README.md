@@ -1,6 +1,6 @@
 # Illustrated workflows
 
-For the recorded desktop companion and live audio, see [Guide with GPT-Live 1.2](../guide/README.md).
+For the recorded desktop companion and live audio, see [Drive with GPT-Live 1.2](../drive/README.md).
 
 | [Expense report](https://elreco.github.io/opendive/#orders) | [Music player](https://elreco.github.io/opendive/#mix) |
 | --- | --- |

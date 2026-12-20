@@ -109,9 +109,13 @@
 .account-preview img {
   display: block;
   margin-inline: auto;
-  width: min(100%, 402px);
+  width: min(100%, 540px);
   height: auto;
   filter: drop-shadow(0 13px 15px #48182738);
+}
+.account-preview img + img {
+  width: min(92%, 380px);
+  margin-top: 20px;
 }
 #demo {
   scroll-margin-top: -36px;

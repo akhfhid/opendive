@@ -125,6 +125,7 @@ app
     await shot("minicpm", '$("provider").value="minicpm";loadProvider()');
     nativeTheme.themeSource = "light";
     await run("prefs.onboarded=true;openSettings(prefs)");
+    await shot("settings-connection", '$("tabConnection").click()');
     await shot("preferences", '$("tabOptions").click()');
     await shot(
       "activity",
@@ -146,6 +147,11 @@ app
       "command",
       'prefs.onboarded=true;closeSettings();$("identity").hidden=false;displayModel("chatgpt","gpt-6.3-astra");input.value="When’s my design review?";refresh();input.blur()',
     );
+    await shot(
+      "toolbar",
+      '$("layoutSwitch").click();input.value="Save the diagram";refresh();input.blur()',
+    );
+    await run('$("layoutSwitch").click()');
     nativeTheme.themeSource = "dark";
     await shot(
       "listening",
