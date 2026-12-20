@@ -51,8 +51,13 @@ const home = original("")
 const data = JSON.parse(
   home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
 )["@graph"];
-const [product, music, funnel] = data;
-const movies = { orders: product.video, mix: music, funnel };
+const [product] = data;
+const movies = Object.fromEntries(
+  [
+    product.video,
+    ...data.filter((item) => item["@type"] === "VideoObject"),
+  ].map((video) => [path.basename(video.contentUrl, ".mp4"), video]),
+);
 const videoHTML = (key, rel) =>
   [...home.matchAll(/<video\b[\s\S]*?<\/video>/g)]
     .find(([v]) => v.includes("demo/" + key + ".mp4"))[0]
@@ -279,7 +284,7 @@ function render(slug, title, description, body, options = {}) {
   const styles = ["site.css?v=6", "navigation.css", "guides.css"];
   const lab = slug === "guides/vibe-coding/";
   if (lab) styles.push("draft-lab.css");
-  if (fr) styles.push("stage.css?v=3", "performance.css");
+  if (fr) styles.push("stage.css?v=4", "performance.css");
   if (fr || options.video) styles.push("players.css");
   const scripts = [
     "navigation.js",
@@ -349,7 +354,7 @@ for (const key of Object.keys(movies)) {
       /aria-label="[^"]+"/,
       'aria-label="' +
         (key === "funnel"
-          ? "D’un export Google Sheets à Excalidraw par la voix"
+          ? "Le mode Guide d’OpenDive avec GPT-Live 1.2 dans Excalidraw"
           : key === "mix"
             ? "Démo illustrée : contrôler la musique"
             : "Démo illustrée : préparer une note de frais") +
@@ -491,7 +496,7 @@ for (const [id, movie] of Object.entries(movies)) {
   };
   const notes =
     id === "funnel"
-      ? 'This is an edited replay. We used a synthetic user voice and a rendered view of the sample sheet. We passed the GPT-Live transcript to OpenDive with instructions for a local test form. ChatGPT and Cua filled in the Mermaid source and checked the save confirmation. We rendered it separately with Excalidraw. <a href="../activation.excalidraw" download>Download the editable diagram</a> and open it in Excalidraw. <a href="../../guides/voice/">GPT-Live setup</a> requires separate API billing.'
+      ? '<a href="../activation.excalidraw" download>Download the sample diagram</a> and open it in Excalidraw. Select <strong>Guide</strong> in the desktop companion before starting voice. <a href="../../guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt">Enable GPT-Live 1.2</a> with a separately billed OpenAI API key. Your microphone and entire main screen are shared during normal use. Stop ends sharing. For this recording we shared only the Excalidraw test window. The user voice was synthesized, the responses came from the live session and the screen marks came from OpenDive. Guide did not create or edit the diagram.'
       : id === "orders"
         ? "This example uses fictional purchases and simulated windows. A task spanning a browser, a spreadsheet and email requires a model that can interpret your screen. Check delivery status, currency, totals and recipient before approving any action."
         : "This example uses a simulated player with Space for play or pause and Right for the next track. Check the shortcuts in your own player and focus it before trying the commands. You can type the same instructions without connecting a model.";
@@ -500,14 +505,14 @@ for (const [id, movie] of Object.entries(movies)) {
     slug,
     name + " | OpenDive demo",
     movie.description,
-    `<article class="wrap watch-page"><div class="eyebrow"><a href="../../#demo">OpenDive demos</a> &nbsp; / &nbsp; Illustration</div>
+    `<article class="wrap watch-page"><div class="eyebrow"><a href="../../#demo">OpenDive demos</a> &nbsp; / &nbsp; ${id === "funnel" ? "Recorded session" : "Illustration"}</div>
 <h1>${name}</h1>
 ${videoHTML(id, "../../")}
 <p>${esc(movie.description)}</p><h2>Transcript</h2>
 <ol>${segments.map((c) => `<li><time datetime="PT${c.seconds}S">${c.time}</time> <span>${esc(c.line)}</span></li>`).join("\n")}</ol>
-<h2>How to try it</h2><p>${notes} The demonstration uses synthetic speech.</p>
+<h2>How to try it</h2><p>${notes}${id === "funnel" ? "" : " The demonstration uses synthetic speech."}</p>
 <p>In the desktop app, <a href="../../guides/desktop-control/">Cua Driver</a> sends mouse and keyboard input for both built-in and model-requested actions in standard mode.</p>
-<div class="further"><a href="../../guides/${id === "orders" ? "voice" : "commands"}/">${id === "orders" ? "Compare providers" : "Learn local commands"} →</a><a href="../${other}/">${movies[other].name.split(" · ").at(-1)} →</a></div>
+<div class="further"><a href="../../guides/${id === "mix" ? "commands" : "voice"}/">${id === "mix" ? "Learn local commands" : "Compare voice connections"} →</a><a href="../${other}/">${movies[other].name.split(" · ").at(-1)} →</a></div>
 </article>`,
     {
       video,

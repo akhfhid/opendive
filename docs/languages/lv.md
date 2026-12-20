@@ -8,10 +8,10 @@
 
 **OpenDive ir bezmaksas mākslīgā intelekta palīgs macOS, Windows un Linux datoriem.** Ar balsi vai tekstu lūdziet atvērt lietotnes, noklikšķināt uz pogām vai ievadīt tekstu dažādos logos. Izmantojiet [ChatGPT](#models) ar Codex starpniecību vai izvēlieties [Gemini Live](#models). Bezsaistē izmantojiet [Ollama](#local) un [Whisper](#local).
 
-**[Lejupielāde](#install)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Pirmie soļi](#start) · [OpenDive un OpenAI Skydive salīdzinājums](#compare)
+**[Lejupielāde](#install)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Pirmie soļi](#start) · [OpenDive un OpenAI Skydive salīdzinājums](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -61,7 +61,7 @@ Lai izmēģinātu bez konta, izvēlieties **Skip for now**, ierakstiet `label Sv
 
 ### OpenDive latviešu valodā
 
-Sadaļā **Settings → Connection → Language** izvēlieties latviešu valodu un izmēģiniet komandu `Ritini uz leju`. Runas atpazīšana ir atkarīga no modeļa. Valodu maiņai lietojiet **Automatic**. Runas atpazīšanai bezsaistē instalējiet Whisper daudzvalodu versiju. [Whisper](../benchmarks/whisper.md)
+Sadaļā **Settings → Voice & language → Language** izvēlieties latviešu valodu un izmēģiniet komandu `Ritini uz leju`. Runas atpazīšana ir atkarīga no modeļa. Valodu maiņai lietojiet **Automatic**. Runas atpazīšanai bezsaistē instalējiet Whisper daudzvalodu versiju. [Whisper](../benchmarks/whisper.md)
 
 `Ritini uz leju` · `Ritini uz augšu` · `Atver kalkulatoru` · `Atver pārlūku`
 
@@ -72,7 +72,7 @@ Sadaļā **Settings → Connection → Language** izvēlieties latviešu valodu 
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 [Language](../screenshots/languages.png) · [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

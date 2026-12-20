@@ -8,10 +8,10 @@
 
 **Το OpenDive είναι ένας δωρεάν βοηθός τεχνητής νοημοσύνης για macOS, Windows και Linux.** Ζητήστε του με τη φωνή σας ή γραπτώς να ανοίξει εφαρμογές, να κάνει κλικ και να πληκτρολογήσει σε διαφορετικά παράθυρα. Επιλέξτε [ChatGPT](#connections) μέσω Codex ή [Gemini Live](#connections). Για χρήση χωρίς σύνδεση στο διαδίκτυο, επιλέξτε [Ollama](#local) και [Whisper](#local).
 
-**[Λήψη και εγκατάσταση](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Πρώτη εκκίνηση](#quick-start) · [Σύγκριση OpenDive και OpenAI Skydive](#compare)
+**[Λήψη και εγκατάσταση](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Πρώτη εκκίνηση](#quick-start) · [Σύγκριση OpenDive και OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@
 
 Σε Mac επιλέξτε **Settings → Permissions → Microphone → Allow**. Αν έχετε απορρίψει την πρόσβαση, επιτρέψτε το OpenDive στις ρυθμίσεις macOS, στο **Privacy & Security → Microphone**. Τερματίστε πλήρως την εφαρμογή και ανοίξτε την ξανά.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Εμφανίστε τη γραμμή με τη συντόμευση ή από την περιοχή ειδοποιήσεων. Η γραμμή απομακρύνεται όσο εκτελείται η εργασία. Αν υπάρχει διένεξη, αλλάξτε τη συντόμευση στο **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Εμφανίστε τη γραμμή με τη συντόμευση ή από την περιοχή ειδοποιήσεων. Η γραμμή απομακρύνεται όσο εκτελείται η εργασία. Αν υπάρχει διένεξη, αλλάξτε τη συντόμευση στο **General**.
 
 > [!IMPORTANT]
 > **Stop** — Τερματίστε τη συνεδρία από τη γραμμή ή το μενού της περιοχής ειδοποιήσεων. Το Gemini Live και το MiniCPM Live μεταδίδουν ήχο από το μικρόφωνο και εικόνα της κύριας οθόνης ακόμη και στη σιωπή. Το MiniCPM επεξεργάζεται τη ροή τοπικά. **Listen automatically on launch** — Με αυτή τη ρύθμιση, η μετάδοση ξεκινά όταν ανοίγετε το OpenDive. Κλείστε τα ιδιωτικά παράθυρα και παρακολουθήστε τις ενέργειες. [Προστασία της ιδιωτικής ζωής και ροές δεδομένων](../../SECURITY.md)
@@ -61,7 +61,7 @@
 
 ### Γλώσσα και τοπικές εντολές
 
-**Settings → Connection → Language** — Επιλέξτε τη γλώσσα σας για σύντομες φωνητικές εντολές και απαντήσεις ή χρησιμοποιήστε αυτόματη ανίχνευση για να αλλάξετε γλώσσα. **Automatic** · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source) · [Επιλέγοντας γλώσσα](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Επιλέξτε τη γλώσσα σας για σύντομες φωνητικές εντολές και απαντήσεις ή χρησιμοποιήστε αυτόματη ανίχνευση για να αλλάξετε γλώσσα. **Automatic** · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source) · [Επιλέγοντας γλώσσα](../screenshots/languages.png)
 
 Πληκτρολογήστε τα παρακάτω παραδείγματα στη γραμμή για να τα εκτελέσετε χωρίς μοντέλο. `Κύλιση προς τα κάτω` · `Κάνε κύλιση προς τα πάνω` · `Άνοιξε την αριθμομηχανή` · `Άνοιξε το πρόγραμμα περιήγησης`
 
@@ -90,7 +90,7 @@
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Αυτές οι στιγμιότυπες οθόνης δείχνουν παραδείγματα δεδομένων για το macOS. Οι έλεγχοι άδειας διαφέρουν ανάλογα με το λειτουργικό σύστημα. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

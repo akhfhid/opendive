@@ -8,10 +8,10 @@
 
 **OpenDive је бесплатан помоћник заснован на вештачкој интелигенцији за macOS, Windows и Linux.** Реци му или напиши које апликације да отвори, где да кликне и шта да упише у различите прозоре. Користи [ChatGPT](#connections) преко Codex-а или изабери [Gemini Live](#connections). За рад без интернета користи [Ollama](#local) и [Whisper](#local).
 
-**[Преузимање и инсталација](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Прво покретање](#quick-start) · [Поређење апликација OpenDive и OpenAI Skydive](#compare)
+**[Преузимање и инсталација](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Прво покретање](#quick-start) · [Поређење апликација OpenDive и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@
 
 На Mac-у отвори **Settings → Permissions → Microphone → Allow**. Ако си одбио приступ, дозволи OpenDive у подешавањима macOS-а, у **Privacy & Security → Microphone**. Потпуно затвори апликацију и покрени је поново.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Прикажи траку преко пречице или менија на системској траци. Трака се склања док OpenDive ради. Ако пречицу користи друга апликација, промени је у **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Прикажи траку преко пречице или менија на системској траци. Трака се склања док OpenDive ради. Ако пречицу користи друга апликација, промени је у **General**.
 
 > [!IMPORTANT]
 > **Stop** — Заврши сесију на траци или у менију на системској траци. Gemini Live и MiniCPM Live деле звук микрофона и слику главног екрана чак и док ћутиш. MiniCPM обрађује пренос локално. **Listen automatically on launch** — Уз ову поставку дељење почиње чим отвориш OpenDive. Затвори прозоре с приватним садржајем и прати радње. [Конфиденциалност и потоци података](../../SECURITY.md)
@@ -61,7 +61,7 @@
 
 ### Језик и локалне команде
 
-**Settings → Connection → Language** — Изаберите свој језик за кратке гласне команде и одговоре, или користите аутоматски детектор за мењање језика. **Automatic** · [Компајлирање из изворног кода](#build-from-source) · [Избор језика](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Изаберите свој језик за кратке гласне команде и одговоре, или користите аутоматски детектор за мењање језика. **Automatic** · [Компајлирање из изворног кода](#build-from-source) · [Избор језика](../screenshots/languages.png)
 
 Унеси ове примере у траку да их извршиш без модела. `Помери се надоле` · `Помери се нагоре` · `Отвори калкулатор` · `Отвори прегледач`
 
@@ -90,7 +90,7 @@
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Ови скриншотови приказују примерне податке о macOS-у. Проверка дозвола варира у зависности од оперативног система. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

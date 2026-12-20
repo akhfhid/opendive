@@ -41,7 +41,7 @@ Under **Settings → Cursor**, enable **Show agent cursor** and choose a cursor 
 
 ## Can I preview or change a request?
 
-In **Settings → History**, enable **Simulate actions** to preview the first proposed steps without executing them. A hosted model can still see the request and screen, and may bill you. Turn off simulation to act. **Session activity** lists step timings and any usage or costs reported in this session.
+Choose **Dry run** in the companion to preview the first proposed steps without executing them. A hosted model can still see the request and screen, and may bill you. Switch to **Drive** for foreground control or **Guide** for [visual instructions without clicks](../../demo/funnel/). **History** lists step timings and any usage or costs reported in this session.
 
 Use **Change request** while OpenDive works on a text or transcribed request. It stops pending steps. Actions already sent remain in place.
 

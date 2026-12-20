@@ -8,10 +8,10 @@
 
 **OpenDive este un agent AI gratuit pentru macOS, Windows și Linux.** Spune-i sau scrie-i ce aplicații să deschidă, unde să dea clic și ce să tasteze în ferestre diferite. Folosește [ChatGPT](#connections) prin Codex sau alege [Gemini Live](#connections). Cu [Ollama](#local) și [Whisper](#local) poți lucra fără internet.
 
-**[Descărcare și instalare](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Prima pornire](#quick-start) · [Comparație între OpenDive și OpenAI Skydive](#compare)
+**[Descărcare și instalare](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Prima pornire](#quick-start) · [Comparație între OpenDive și OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Pentru a încerca fără cont, alege **Skip for now**, scrie `label Salut` și a
 
 Pe Mac, alege **Settings → Permissions → Microphone → Allow**. Dacă ai refuzat accesul, permite OpenDive în configurările macOS, la **Privacy & Security → Microphone**. Închide aplicația complet și pornește-o din nou.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Deschide bara cu scurtătura sau din meniul zonei de notificare. Bara se retrage cât timp lucrează OpenDive. În caz de conflict, schimbă scurtătura din **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Deschide bara cu scurtătura sau din meniul zonei de notificare. Bara se retrage cât timp lucrează OpenDive. În caz de conflict, schimbă scurtătura din **General**.
 
 > [!IMPORTANT]
 > **Stop** — Încheie sesiunea din bară sau din meniul zonei de notificare. Gemini Live și MiniCPM Live transmit sunetul microfonului și imaginea ecranului principal chiar și atunci când taci. MiniCPM prelucrează fluxul local. **Listen automatically on launch** — Cu această setare activată, transmiterea începe când deschizi OpenDive. Închide ferestrele private și urmărește acțiunile. [Confidențialitatea și fluxurile de date](../../SECURITY.md)
@@ -61,7 +61,7 @@ Pe Mac, alege **Settings → Permissions → Microphone → Allow**. Dacă ai re
 
 ### Limbă și comenzi locale
 
-**Settings → Connection → Language** — Alegeţi limba pentru comenzile şi răspunsurile vocale scurte sau utilizaţi detecţia automată pentru a schimba limba. **Automatic** · [Compilare din codul sursă](#build-from-source) · [Selector de limbi](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Alegeţi limba pentru comenzile şi răspunsurile vocale scurte sau utilizaţi detecţia automată pentru a schimba limba. **Automatic** · [Compilare din codul sursă](#build-from-source) · [Selector de limbi](../screenshots/languages.png)
 
 Scrie aceste exemple în bară pentru a le executa fără model. `Derulează în jos` · `Derulează în sus` · `Deschide calculatorul` · `Deschide browserul`
 
@@ -90,7 +90,7 @@ Cererile mai lungi depind de model. Pentru vorbirea offline folosiți Whisper mu
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Aceste ecranuri arată date de exemplu pe macOS. Verificările de autorizare variază în funcție de sistemul de operare. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

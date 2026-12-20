@@ -8,10 +8,10 @@
 
 **OpenDive on maksuton tekoälyagentti macOS:lle, Windowsille ja Linuxille.** Pyydä sitä puhumalla tai kirjoittamalla avaamaan sovelluksia, napsauttamaan painikkeita ja syöttämään tekstiä eri ikkunoihin. Käytä [ChatGPT](#connections):tä Codexin kautta tai valitse [Gemini Live](#connections). [Ollama](#local)n ja [Whisper](#local)in avulla voit työskennellä ilman verkkoyhteyttä.
 
-**[Lataus ja asennus](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Ensimmäinen käynnistys](#quick-start) · [OpenDiven ja OpenAI Skydiven vertailu](#compare)
+**[Lataus ja asennus](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Ensimmäinen käynnistys](#quick-start) · [OpenDiven ja OpenAI Skydiven vertailu](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Kokeile ilman tiliä. Valitse **Skip for now**, kirjoita `label Hei` ja paina <k
 
 Valitse Macissa **Settings → Permissions → Microphone → Allow**. Jos olet evännyt luvan, salli OpenDive macOS:n asetuksissa kohdassa **Privacy & Security → Microphone**. Sulje sovellus kokonaan ja avaa se uudelleen.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Avaa palkki pikanäppäimellä tai ilmaisinalueelta. Palkki siirtyy pois tieltä sovelluksen toimiessa. Jos pikanäppäin on varattu, vaihda sitä kohdassa **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Avaa palkki pikanäppäimellä tai ilmaisinalueelta. Palkki siirtyy pois tieltä sovelluksen toimiessa. Jos pikanäppäin on varattu, vaihda sitä kohdassa **General**.
 
 > [!IMPORTANT]
 > **Stop** — Lopeta istunto palkista tai ilmaisinalueen valikosta. Gemini Live ja MiniCPM Live lähettävät mikrofonin ääntä ja ensisijaisen näytön kuvaa myös hiljaisuuden aikana. MiniCPM käsittelee lähetteen paikallisesti. **Listen automatically on launch** — Kun asetus on käytössä, jakaminen alkaa heti OpenDive-sovelluksen avautuessa. Sulje yksityiset ikkunat ja seuraa toimintoja. [Yksityisyys ja tietolähteet](../../SECURITY.md)
@@ -61,7 +61,7 @@ Valitse Macissa **Settings → Permissions → Microphone → Allow**. Jos olet 
 
 ### Kieli ja paikalliset komennot
 
-**Settings → Connection → Language** — Valitse kielesi lyhyille ääniohjeille ja vastauksille tai käytä automaattista havaintoa kieleen vaihtamiseksi. **Automatic** · [Kääntäminen lähdekoodista](#build-from-source) · [Kielivalinta](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Valitse kielesi lyhyille ääniohjeille ja vastauksille tai käytä automaattista havaintoa kieleen vaihtamiseksi. **Automatic** · [Kääntäminen lähdekoodista](#build-from-source) · [Kielivalinta](../screenshots/languages.png)
 
 Kokeile näitä komentoja kirjoittamalla ne palkkiin. Niihin ei tarvita mallia. `Vieritä alas` · `Vieritä ylös` · `Avaa laskin` · `Avaa selain`
 
@@ -90,7 +90,7 @@ Pitemmät pyynnöt riippuvat mallista. Käytä monikielistä Whisperia offline-p
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Näissä näytönkuvissa näkyvät macOS:n esimerkit. Luvatarkastukset vaihtelevat käyttöjärjestelmästä riippuen. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

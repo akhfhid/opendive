@@ -8,10 +8,10 @@
 
 **OpenDive は macOS、Windows、Linux で使える無料のデスクトップ AI エージェントです。** 音声やテキストで頼むと、アプリを開いたり、複数のウィンドウをまたいでクリックや文字入力をしたりできます。Codex 経由で [ChatGPT](#connections) を使うことも、[Gemini Live](#connections) を選ぶこともできます。[Ollama](#local) と [Whisper](#local) を組み合わせればオフラインでも動作します。
 
-**[ダウンロード](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [クイックスタート](#quick-start) · [OpenDive と OpenAI Skydive の違い](#compare)
+**[ダウンロード](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [クイックスタート](#quick-start) · [OpenDive と OpenAI Skydive の違い](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. 音声操作や画面についての質問にはセットアップの **Connection** を開きます。Google AI Studio のキーがあれば既定は **Gemini 4 Live** です。設定済みの接続先や Codex の ChatGPT ログインも検出します。音声には **Voice** または **Live audio + video** 対応のモデルを選びます。
 2. **Continue → Check all permissions** を選びます。Mac では **Accessibility** と **Screen Recording** を許可し、指示があればアプリを開き直します。Windows では管理者権限で実行しているウィンドウは操作できません。Linux ではツールの有無を確認します。音声には **Microphone** を許可します。
-3. **Start listening** または **Use text only** を選び、テキストモデルでは **Save changes** を押します。モデル名は入力欄の下に表示され、**Settings → Connection** で変更できます。<kbd>Ctrl</kbd> + <kbd>Space</kbd> またはトレイの **Show OpenDive** でバーを開きます。操作中はバーがよけます。キーが競合する場合は **Preferences** を確認してください。
+3. **Start listening** または **Use text only** を選び、テキストモデルでは **Save changes** を押します。モデル名は入力欄の下に表示され、**Settings → Connection** で変更できます。<kbd>Ctrl</kbd> + <kbd>Space</kbd> またはトレイの **Show OpenDive** でバーを開きます。操作中はバーがよけます。キーが競合する場合は **General** を確認してください。
 
 Mac では **Settings → Permissions → Microphone → Allow** を選択します。許可しなかった場合は、macOS の **Privacy & Security → Microphone** で OpenDive を有効にして、アプリを完全に終了してから開き直します。
 
@@ -59,13 +59,13 @@ Mac では **Settings → Permissions → Microphone → Allow** を選択しま
 
 ### 日本語で使う
 
-**Settings → Connection → Language** の **Automatic** で言語を切り替えながら使えます。日本語を選ぶと短い発話と返答の言語を指定できます。`下にスクロールして` · `上にスクロール` · `電卓を開いて` · `ブラウザを開いて` を文字で入力するとモデルを呼ばずに実行できます。音声の対応言語は接続先により異なります。
+**Settings → Voice & language → Language** の **Automatic** で言語を切り替えながら使えます。日本語を選ぶと短い発話と返答の言語を指定できます。`下にスクロールして` · `上にスクロール` · `電卓を開いて` · `ブラウザを開いて` を文字で入力するとモデルを呼ばずに実行できます。音声の対応言語は接続先により異なります。
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## 画面紹介
 
-macOS でサンプルデータを表示しています。権限チェックは OS によって変わります。**Preferences** ではショートカット、マウス速度、カスタム指示を設定できます。
+macOS でサンプルデータを表示しています。権限チェックは OS によって変わります。**General · Cursor · Memory** ではショートカット、マウス速度、カスタム指示を設定できます。
 
 | クイックスタート | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ macOS でサンプルデータを表示しています。権限チェックは O
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 
@@ -190,7 +190,7 @@ OpenDive は無料で、組み込み指示とローカルモデルに API 料金
 
 ## うまく動かないとき
 
-空白の文書で入力とポインターの位置を確認してください。Hyprland は 1 画面で `grim`、`wtype`、`wlrctl`、XWayland を使います。ほかの Wayland デスクトップは操作できません。Linux でキーの保存には Secret Service か KWallet、トレイには StatusNotifier のホストが必要です。モデル一覧が空ならローカルサーバーを起動し **Refresh** を押し、**Text only** なら Whisper を確認します。ショートカットが効かなければ **Preferences** や Omarchy の割り当てを確認し、先に停止キーを試してください。
+空白の文書で入力とポインターの位置を確認してください。Hyprland は 1 画面で `grim`、`wtype`、`wlrctl`、XWayland を使います。ほかの Wayland デスクトップは操作できません。Linux でキーの保存には Secret Service か KWallet、トレイには StatusNotifier のホストが必要です。モデル一覧が空ならローカルサーバーを起動し **Refresh** を押し、**Text only** なら Whisper を確認します。ショートカットが効かなければ **General · Cursor · Memory** や Omarchy の割り当てを確認し、先に停止キーを試してください。
 
 [Linux / Omarchy](../linux.md) · [`opendive.lua`](../../packaging/omarchy/opendive.lua) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml)
 

@@ -8,10 +8,10 @@
 
 **OpenDive — бесплатный ИИ-агент для macOS, Windows и Linux.** Скажите или напишите, какие приложения открыть, куда нажать и что ввести в разных окнах. Используйте [ChatGPT](#connections) через Codex или выберите [Gemini Live](#connections). С [Ollama](#local) и [Whisper](#local) можно работать без интернета.
 
-**[Скачать](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Быстрый старт](#quick-start) · [Сравнение OpenDive и OpenAI Skydive](#compare)
+**[Скачать](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Быстрый старт](#quick-start) · [Сравнение OpenDive и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. Для голосового управления и вопросов об экране откройте **Connection** при настройке. Если есть ключ Google AI Studio, по умолчанию используется **Gemini 4 Live**. OpenDive также находит настроенного поставщика или вход в ChatGPT через Codex. Для голоса ищите **Voice** или **Live audio + video**.
 2. Выберите **Continue → Check all permissions**. На Mac разрешите **Accessibility** и **Screen Recording**, затем при необходимости перезапустите OpenDive. В Windows окна с повышенными правами недоступны для управления. В Linux проверяется наличие утилит. Для голоса дайте доступ к **Microphone**.
-3. Выберите **Start listening** или **Use text only**. Для текстовой модели нажмите **Save changes**. Поставщик и модель видны под полем ввода, их можно сменить в **Settings → Connection**. Нажмите <kbd>Ctrl</kbd> + <kbd>Space</kbd> или выберите **Show OpenDive** в трее. Во время работы панель освобождает экран. Если сочетание занято, проверьте **Preferences**.
+3. Выберите **Start listening** или **Use text only**. Для текстовой модели нажмите **Save changes**. Поставщик и модель видны под полем ввода, их можно сменить в **Settings → Connection**. Нажмите <kbd>Ctrl</kbd> + <kbd>Space</kbd> или выберите **Show OpenDive** в трее. Во время работы панель освобождает экран. Если сочетание занято, проверьте **General**.
 
 На Mac выберите **Settings → Permissions → Microphone → Allow**. Если доступ уже был отклонён, разрешите его для OpenDive в настройках macOS в разделе **Privacy & Security → Microphone**, затем полностью закройте и снова откройте приложение.
 
@@ -59,13 +59,13 @@
 
 ### Язык команд
 
-Откройте **Settings → Connection → Language**. Выберите **Automatic** для переключения языков или русский для коротких голосовых запросов и ответов. Наберите `Прокрути вниз` · `Прокрути вверх` · `Открой калькулятор` · `Открой браузер`, чтобы выполнить команды локально. Языки речи и сложных запросов зависят от модели.
+Откройте **Settings → Voice & language → Language**. Выберите **Automatic** для переключения языков или русский для коротких голосовых запросов и ответов. Наберите `Прокрути вниз` · `Прокрути вверх` · `Открой калькулятор` · `Открой браузер`, чтобы выполнить команды локально. Языки речи и сложных запросов зависят от модели.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## Интерфейс
 
-На снимках показаны данные примера в macOS. Проверки разрешений зависят от ОС. В **Preferences** можно задать сочетание клавиш, скорость указателя и свои инструкции.
+На снимках показаны данные примера в macOS. Проверки разрешений зависят от ОС. В **General · Cursor · Memory** можно задать сочетание клавиш, скорость указателя и свои инструкции.
 
 | Быстрый старт | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

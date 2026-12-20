@@ -8,10 +8,10 @@
 
 **OpenDive waa kaaliye AI oo bilaash ah oo ku shaqeeya macOS, Windows iyo Linux.** Cod ama qoraal ku weydii inuu furo barnaamijyo, gujiyo badhamo ama wax ku qoro daaqado kala duwan. Adeegso [ChatGPT](#connections) adigoo maraya Codex ama dooro [Gemini Live](#connections). Si aad u shaqayso internet la’aan, adeegso [Ollama](#local) iyo [Whisper](#local).
 
-**[Soo dejiso](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Bilowga](#quick-start) · [Isbarbardhigga OpenDive iyo OpenAI Skydive](#compare)
+**[Soo dejiso](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Bilowga](#quick-start) · [Isbarbardhigga OpenDive iyo OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Ka hubi cusboonaysiinta **Settings → General → Check for Updates** ama saxan
 
 1. Si aad u tijaabiso akoon la’aan, dooro **Skip for now**. Qor `label Salaan` oo riix <kbd>Enter</kbd>. “Salaan” ayaa soo muuqanaysa. Qor `open downloads` si aad u furto galka Downloads.
 2. Cod iyo su’aalo ku saabsan shaashadda, fur **Settings → Connection**. Dooro moodeel ay ku qoran tahay **Voice** ama **Live audio + video**. Furaha Google AI Studio wuxuu bilaabaa Gemini 4 Live. OpenDive sidoo kale wuxuu heli karaa adeeg hore loo dejiyay ama galitaanka ChatGPT ee Codex. Dooro **Continue → Check all permissions**. Mac-ga sii **Accessibility** iyo **Screen Recording**, oo dib u fur barnaamijka haddii lagu faro. Sii **Microphone** codka. Windows ma xakameeyo daaqadaha leh awood maamule. Linux wuxuu hubiyaa qalabka loo baahan yahay.
-3. Dooro **Start listening** ama **Use text only**. Moodeel qoraal ah ku kaydi **Save changes**. Adeegga iyo moodeelka waxay ka muuqdaan hoosta goobta gelinta. Baarka ku fur <kbd>Ctrl</kbd> + <kbd>Space</kbd> ama **Show OpenDive** ee saxanka nidaamka. Baarku wuu qarsoomaa inta hawshu socoto. Ka eeg **Preferences** haddii fure kale isku dhaco.
+3. Dooro **Start listening** ama **Use text only**. Moodeel qoraal ah ku kaydi **Save changes**. Adeegga iyo moodeelka waxay ka muuqdaan hoosta goobta gelinta. Baarka ku fur <kbd>Ctrl</kbd> + <kbd>Space</kbd> ama **Show OpenDive** ee saxanka nidaamka. Baarku wuu qarsoomaa inta hawshu socoto. Ka eeg **General** haddii fure kale isku dhaco.
 
 Mac-ga, dooro **Settings → Permissions → Microphone → Allow**. Haddii oggolaanshaha la diiday, OpenDive u oggolow **Privacy & Security → Microphone** ee macOS, ka bax barnaamijka gabi ahaan oo dib u fur.
 
 ### Afkaaga isticmaal
 
-Fur **Settings → Connection → Language**. **Automatic** ayaa afafka isu beddela, ama dooro Soomaali amarrada gaagaaban iyo jawaabaha. Qor `Hoos u rog` si aad hoos ugu rogto adigoon adeegsan moodeel. Su’aalaha adag waxay u baahan yihiin moodeel afka fahmaya.
+Fur **Settings → Voice & language → Language**. **Automatic** ayaa afafka isu beddela, ama dooro Soomaali amarrada gaagaaban iyo jawaabaha. Qor `Hoos u rog` si aad hoos ugu rogto adigoon adeegsan moodeel. Su’aalaha adag waxay u baahan yihiin moodeel afka fahmaya.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Dooro **Stop** baarka ama saxanka nidaamka si aad u joojiso gudbinta ka hor inta
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

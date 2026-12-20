@@ -8,10 +8,10 @@
 
 **OpenDive mataimaki ne na AI kyauta don macOS, Windows da Linux.** Ka faɗa ko ka rubuta masa ya buɗe manhajoji, ya danna maɓallai ko ya rubuta a tagogi daban-daban. Yi amfani da [ChatGPT](#connections) ta hanyar Codex ko ka zaɓi [Gemini Live](#connections). Idan babu intanet, yi amfani da [Ollama](#local) da [Whisper](#local).
 
-**[Sauke manhajar](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Fara amfani](#quick-start) · [Kwatanta OpenDive da OpenAI Skydive](#compare)
+**[Sauke manhajar](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Fara amfani](#quick-start) · [Kwatanta OpenDive da OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Duba sabuntawa a **Settings → General → Check for Updates** ko daga tire. Id
 
 1. Don gwadawa ba tare da asusu ba, zaɓi **Skip for now**. Rubuta `label Sannu`, danna <kbd>Enter</kbd>. “Sannu” zai bayyana. Rubuta `open downloads` don buɗe babban fayil ɗin Downloads.
 2. Don murya ko tambayar abin da ke allo, buɗe **Settings → Connection** ka zaɓi **Voice** ko **Live audio + video**. Da maɓallin Google AI Studio, Gemini 4 Live ce zaɓin farko. Manhajar na iya gano haɗin da aka adana ko shigar ChatGPT ta Codex. Zaɓi **Continue → Check all permissions**. A Mac ba **Accessibility** da **Screen Recording** izini, ka sake buɗewa idan an ce. Ba **Microphone** izini don murya. A Windows ba a sarrafa tagogin da ke da izinin mai gudanarwa. A Linux ana duba kayan aiki.
-3. Zaɓi **Start listening** ko **Use text only**. Idan samfurin rubutu ne, danna **Save changes**. Za ka ga mai samarwa da samfurin a ƙarƙashin wurin rubutu. Buɗe sandar da <kbd>Ctrl</kbd> + <kbd>Space</kbd> ko **Show OpenDive** a tire. Sandar tana ɓoyewa yayin aiki. Duba **Preferences** idan wata manhaja ta riga ta yi amfani da gajeriyar hanya.
+3. Zaɓi **Start listening** ko **Use text only**. Idan samfurin rubutu ne, danna **Save changes**. Za ka ga mai samarwa da samfurin a ƙarƙashin wurin rubutu. Buɗe sandar da <kbd>Ctrl</kbd> + <kbd>Space</kbd> ko **Show OpenDive** a tire. Sandar tana ɓoyewa yayin aiki. Duba **General** idan wata manhaja ta riga ta yi amfani da gajeriyar hanya.
 
 A Mac, zaɓi **Settings → Permissions → Microphone → Allow**. Idan an hana izini, ba OpenDive izini a **Privacy & Security → Microphone** na macOS, ka rufe manhajar gaba ɗaya ka sake buɗe ta.
 
 ### Yi amfani da harshenka
 
-Buɗe **Settings → Connection → Language**. Bar **Automatic** don sauya harshe ko zaɓi Hausa don gajerun umarnin murya da amsoshi. Gwada `Gungura ƙasa` don gungurawa ba tare da AI ba. Dogayen buƙatu na bukatar samfurin da ke fahimtar Hausa.
+Buɗe **Settings → Voice & language → Language**. Bar **Automatic** don sauya harshe ko zaɓi Hausa don gajerun umarnin murya da amsoshi. Gwada `Gungura ƙasa` don gungurawa ba tare da AI ba. Dogayen buƙatu na bukatar samfurin da ke fahimtar Hausa.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Danna **Stop** a sanda ko tire don yanke watsa kafin ka rubuta umarni. Idan gaje
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

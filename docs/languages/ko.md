@@ -8,10 +8,10 @@
 
 **OpenDive는 macOS, Windows, Linux에서 사용할 수 있는 무료 데스크톱 AI 에이전트입니다.** 음성이나 텍스트로 앱을 열거나 여러 창에서 버튼을 누르고 글자를 입력해 달라고 요청하세요. Codex를 통해 [ChatGPT](#connections)를 사용하거나 [Gemini Live](#connections)를 선택할 수 있습니다. [Ollama](#local)와 [Whisper](#local)를 함께 쓰면 인터넷 연결 없이도 작동합니다.
 
-**[다운로드](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [빠른 시작](#quick-start) · [OpenDive와 OpenAI Skydive 비교](#compare)
+**[다운로드](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [빠른 시작](#quick-start) · [OpenDive와 OpenAI Skydive 비교](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. 음성이나 화면에 관한 질문을 사용하려면 설정에서 **Connection**을 엽니다. Google AI Studio 키가 있으면 기본 모델은 **Gemini 4 Live**입니다. 설정된 서비스나 Codex의 ChatGPT 로그인도 감지합니다. 설정이 없으면 Gemini 4 Live를 먼저 제안합니다. 음성에는 **Voice** 또는 **Live audio + video**가 표시된 모델을 고릅니다.
 2. **Continue → Check all permissions**를 선택합니다. Mac에서는 **Accessibility**와 **Screen Recording**을 허용하고 필요하면 앱을 다시 엽니다. Windows에서 관리자 권한으로 실행된 창은 조작할 수 없습니다. Linux에서는 데스크톱 도구가 있는지 검사합니다. 음성 사용 시 **Microphone**을 허용합니다.
-3. **Start listening** 또는 **Use text only**를 고르고 텍스트 모델은 **Save changes**를 선택합니다. 입력란 아래에서 모델을 확인하고 **Settings → Connection**에서 변경할 수 있습니다. <kbd>Ctrl</kbd> + <kbd>Space</kbd> 또는 트레이의 **Show OpenDive**로 명령 막대를 엽니다. 조작 중에는 막대가 화면을 가리지 않습니다. 단축키가 겹치면 **Preferences**를 확인하세요.
+3. **Start listening** 또는 **Use text only**를 고르고 텍스트 모델은 **Save changes**를 선택합니다. 입력란 아래에서 모델을 확인하고 **Settings → Connection**에서 변경할 수 있습니다. <kbd>Ctrl</kbd> + <kbd>Space</kbd> 또는 트레이의 **Show OpenDive**로 명령 막대를 엽니다. 조작 중에는 막대가 화면을 가리지 않습니다. 단축키가 겹치면 **General**를 확인하세요.
 
 Mac에서 **Settings → Permissions → Microphone → Allow**를 선택하세요. 이전에 권한을 거부했다면 macOS의 **Privacy & Security → Microphone**에서 OpenDive를 허용한 뒤 앱을 완전히 종료하고 다시 여세요.
 
@@ -59,13 +59,13 @@ Mac에서 **Settings → Permissions → Microphone → Allow**를 선택하세�
 
 ### 한국어로 사용하기
 
-**Settings → Connection → Language**에서 **Automatic**으로 언어 전환을 허용하거나, 짧은 음성 명령과 답변에 한국어를 지정합니다. `아래로 스크롤해 줘` · `위로 스크롤` · `계산기 열어 줘` · `브라우저 열어 줘`를 입력하면 모델 호출 없이 실행할 수 있습니다. 복잡한 요청과 음성은 모델의 언어 지원에 따릅니다.
+**Settings → Voice & language → Language**에서 **Automatic**으로 언어 전환을 허용하거나, 짧은 음성 명령과 답변에 한국어를 지정합니다. `아래로 스크롤해 줘` · `위로 스크롤` · `계산기 열어 줘` · `브라우저 열어 줘`를 입력하면 모델 호출 없이 실행할 수 있습니다. 복잡한 요청과 음성은 모델의 언어 지원에 따릅니다.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## 화면 둘러보기
 
-macOS에서 예시 데이터로 촬영한 화면입니다. 권한 검사는 운영 체제마다 다릅니다. **Preferences**에서 단축키, 마우스 속도, 사용자 지정 지시를 바꿀 수 있습니다.
+macOS에서 예시 데이터로 촬영한 화면입니다. 권한 검사는 운영 체제마다 다릅니다. **General · Cursor · Memory**에서 단축키, 마우스 속도, 사용자 지정 지시를 바꿀 수 있습니다.
 
 | 빠른 시작 | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ macOS에서 예시 데이터로 촬영한 화면입니다. 권한 검사는 운�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

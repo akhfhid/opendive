@@ -10,6 +10,8 @@ Changing voice providers changes how speech is processed. In standard mode [Cua 
 
 Under **Connection → ChatGPT**, enable **GPT-Live 1.2** and enter an OpenAI API key. Live requires separate API billing. This preview shares the key slot with OpenAI Realtime. Start voice manually to stream your microphone and full main screen to OpenAI over [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live). Muting keeps video on. Stop or Esc ends sharing. Background windows and portal capture are unavailable in this mode.
 
+Watch [a recorded Guide session with GPT-Live 1.2](../../demo/funnel/). OpenDive circles a drop in an Excalidraw chart and answers a follow-up. To try it, select **Guide** before starting voice. Its temporary marks leave your document unchanged.
+
 The AI voice can answer questions about the screen. [Delegated requests](https://developers.openai.com/api/docs/guides/live-delegation) send transcribed instructions to your ChatGPT desktop agent. It can take its own screenshots. Confirm reviews on screen. If you speak during a delegated request, the new words can interrupt pending work. Previously dispatched input can still take effect. ChatGPT can receive the previous exchange for up to 30 seconds to help resolve follow-up questions.
 
 **Remember what I point to** is off by default. When enabled, ChatGPT may also receive one earlier image from the existing video, near the first spoken words. The agent checks the current screen before acting.
@@ -56,14 +58,14 @@ Use the chevron to minimize the bar and click the label to type again. With the 
 
 ## What do the voice settings change?
 
-Whisper converts speech into text. A text model can still answer aloud. Choose **Settings → Connection → Reply engine** and an installed system voice. To use a cloud voice, first connect Google or the OpenAI API with its own API key. Select the reader for the connection you want. It receives up to 3,000 characters of each final answer, which can include private text, and can incur separate charges. Keep the system voice for offline use.
+Whisper converts speech into text. A text model can still answer aloud. Choose **Settings → Voice & language → Reply engine** and an installed system voice. To use a cloud voice, first connect Google or the OpenAI API with its own API key. Select the reader for the connection you want. It receives up to 3,000 characters of each final answer, which can include private text, and can incur separate charges. Keep the system voice for offline use.
 
 For Live connections, the model generates the reply audio. Its voice setting changes how it sounds. The microphone indicator reads five frequency bands from the same input stream and settles when the room is quiet.
 
 ## Why can OpenDive hear me but not speak?
 
 1. Check the connection name. A ChatGPT sign-in and the OpenAI Realtime API are separate connections.
-2. Check **Settings → Connection → Speak replies**. Playback is on by default unless you turned it off. A provider may bill for audio. Select a voice for direct Gemini Live or OpenAI Realtime. OpenRouter Live uses its default voice.
+2. For connections with a playback switch, check **Settings → Voice & language → Speak replies**. GPT-Live sends its own audio over WebRTC. Playback is on by default unless you turned it off. A provider may bill for audio. Select a voice for direct Gemini Live or OpenAI Realtime. OpenRouter Live uses its default voice.
 3. Check your audio output. Start listening and ask a question that needs a model response, such as “What is the heading on this page?” A built-in command can finish with just text feedback.
 4. Press **Stop** in the bar or tray to end playback and sharing.
 

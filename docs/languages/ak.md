@@ -8,10 +8,10 @@
 
 **OpenDive yɛ AI boafo a wubetumi de adi dwuma kwa wɔ macOS, Windows ne Linux so.** Fa wo nne anaa nkyerɛwee ka kyerɛ no sɛ ɛmmue dwumadi bi, ɛnklik anaa ɛnkyerɛw wɔ mfɛnsere ahorow mu. Fa [ChatGPT](#connections) di dwuma fa Codex so, paw [Gemini Live](#connections) anaa fa [Ollama](#local) ne [Whisper](#local) di dwuma a intanɛt nni hɔ.
 
-**[Twe OpenDive](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Hyɛ ase](#quick-start) · [OpenDive ne OpenAI Skydive](#compare)
+**[Twe OpenDive](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Hyɛ ase](#quick-start) · [OpenDive ne OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Fa **Settings → General → Check for Updates** anaa sistem tray hwehwɛ nea w
 
 1. Wunni akawnt? Paw **Skip for now**. Kyerɛw `label Akwaaba` na mia <kbd>Enter</kbd>. “Akwaaba” bɛda adi. Kyerɛw `open downloads` na fa bue Downloads folda no.
 2. Sɛ wopɛ sɛ wokasa anaa wubisa skrin no ho asɛm a, bue **Settings → Connection** na paw **Voice** anaa **Live audio + video**. Sɛ wowɔ Google AI Studio safoa a, Gemini 4 Live na ɛdi kan. OpenDive tumi hu ChatGPT akawnt a wɔabue wɔ Codex mu nso. Paw **Continue → Check all permissions**. Wɔ Mac so, ma **Accessibility** ne **Screen Recording** kwan, na sɛ wobisa a, bue OpenDive bio. Ma **Microphone** kwan ma nne. Windows ntumi nni mfɛnsere a admin tumi wom so. Linux hwɛ kɔmputa nnwinnade no.
-3. Paw **Start listening** anaa **Use text only**. Sɛ ɛyɛ AI a ɛkenkan nkyerɛwee a, paw **Save changes**. Wubehu nea ɔde dwumadi no ma ne AI ko no wɔ baabi a wokyerɛw no ase. Fa <kbd>Ctrl</kbd> + <kbd>Space</kbd> anaa **Show OpenDive** a ɛwɔ sistɛm no mu bue adwumahyɛbea no. Sɛ ɛreyɛ adwuma a, ɛhintaw. Hwɛ **Preferences** bere a ɔkwan tiawa no ne foforo hyia.
+3. Paw **Start listening** anaa **Use text only**. Sɛ ɛyɛ AI a ɛkenkan nkyerɛwee a, paw **Save changes**. Wubehu nea ɔde dwumadi no ma ne AI ko no wɔ baabi a wokyerɛw no ase. Fa <kbd>Ctrl</kbd> + <kbd>Space</kbd> anaa **Show OpenDive** a ɛwɔ sistɛm no mu bue adwumahyɛbea no. Sɛ ɛreyɛ adwuma a, ɛhintaw. Hwɛ **General** bere a ɔkwan tiawa no ne foforo hyia.
 
 Wɔ Mac so, paw **Settings → Permissions → Microphone → Allow**. Sɛ wɔamma kwan a, ma OpenDive kwan wɔ macOS **Privacy & Security → Microphone** mu, to no mu koraa na bue no bio.
 
 ### Fa wo kasa di dwuma
 
-Bue **Settings → Connection → Language**. Paw **Automatic** na kasa nsesa anaa paw Akan. Fa AI a ɛte Twi sɔ `Dɛn na wuhu?` hwɛ. Ahyɛde a edidi so no tumi yɛ adwuma a AI nka ho.
+Bue **Settings → Voice & language → Language**. Paw **Automatic** na kasa nsesa anaa paw Akan. Fa AI a ɛte Twi sɔ `Dɛn na wuhu?` hwɛ. Ahyɛde a edidi so no tumi yɛ adwuma a AI nka ho.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Mia **Stop** wɔ adwumahyɛbea no anaa sistɛm tray mu ansa na woakyerɛw ahyɛd
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

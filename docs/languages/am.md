@@ -8,10 +8,10 @@
 
 **OpenDive በmacOS፣ Windows እና Linux ላይ የሚሠራ ነፃ የAI ረዳት ነው።** መተግበሪያዎችን እንዲከፍት፣ እንዲጫን ወይም በተለያዩ መስኮቶች እንዲጽፍ በድምፅ ወይም በጽሑፍ ይጠይቁት። [ChatGPT](#connections)ን በCodex በኩል ወይም [Gemini Live](#connections)ን ይጠቀሙ። ያለ በይነመረብ ለመሥራት [Ollama](#local) እና [Whisper](#local)ን ይምረጡ።
 
-**[ማውረድ](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [የመጀመሪያ ማዋቀር](#quick-start) · [OpenDive እና OpenAI Skydive](#compare)
+**[ማውረድ](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [የመጀመሪያ ማዋቀር](#quick-start) · [OpenDive እና OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@
 
 1. ያለ መለያ ለመሞከር **Skip for now** ይምረጡ። `label ሰላም` ጽፈው <kbd>Enter</kbd> ይጫኑ። «ሰላም» የሚል ጽሑፍ በማያ ገጹ ላይ ይታያል። የወረዱ ፋይሎችን አቃፊ ለመክፈት `open downloads` ብለው ይጻፉ።
 2. ለድምፅና ለማያ ገጽ ጥያቄ **Settings → Connection** ይክፈቱ። **Voice** ወይም **Live audio + video** ያለውን ሞዴል ይምረጡ። Google AI Studio ቁልፍ ካለ Gemini 4 Live የመጀመሪያ ምርጫ ነው። ነባር ግንኙነት ወይም የCodex ChatGPT መግቢያ ሊገኝ ይችላል። **Continue → Check all permissions** ይጫኑ። በMac **Accessibility** እና **Screen Recording** ይፍቀዱና ካስፈለገ ዳግም ይክፈቱ። ለድምፅ **Microphone** ይፍቀዱ። Windows ላይ በአስተዳዳሪ ፈቃድ የተከፈቱ መስኮቶች አይቆጣጠሩም። Linux የዴስክቶፕ መሣሪያዎችን ይፈትሻል።
-3. **Start listening** ወይም **Use text only** ይምረጡ። ለጽሑፍ ሞዴል **Save changes** ይጫኑ። አገልግሎቱና ሞዴሉ ከግቤት ሳጥኑ በታች ይታያሉ። አሞሌውን በ<kbd>Ctrl</kbd> + <kbd>Space</kbd> ወይም በስርዓት ትሪው **Show OpenDive** ይክፈቱ። በሥራ ላይ ይደበቃል። አቋራጩ ከተያዘ **Preferences** ይመልከቱ።
+3. **Start listening** ወይም **Use text only** ይምረጡ። ለጽሑፍ ሞዴል **Save changes** ይጫኑ። አገልግሎቱና ሞዴሉ ከግቤት ሳጥኑ በታች ይታያሉ። አሞሌውን በ<kbd>Ctrl</kbd> + <kbd>Space</kbd> ወይም በስርዓት ትሪው **Show OpenDive** ይክፈቱ። በሥራ ላይ ይደበቃል። አቋራጩ ከተያዘ **General** ይመልከቱ።
 
 በMac ላይ **Settings → Permissions → Microphone → Allow** ይምረጡ። ፈቃድ ከተከለከለ በmacOS **Privacy & Security → Microphone** ውስጥ OpenDiveን ይፍቀዱ፣ ከዚያ ፕሮግራሙን ሙሉ በሙሉ ዘግተው ደግመው ይክፈቱ።
 
 ### የእርስዎን ቋንቋ ይጠቀሙ
 
-**Settings → Connection → Language** ይክፈቱ። ቋንቋ ለመቀየር **Automatic**፣ ለአጭር ትዕዛዝና ምላሽ አማርኛ ይምረጡ። `ወደ ታች ሸብልል` ያለ ሞዴል ይሸብልላል። ረዘም ያለ ጥያቄ አማርኛ የሚረዳ ሞዴል ይፈልጋል።
+**Settings → Voice & language → Language** ይክፈቱ። ቋንቋ ለመቀየር **Automatic**፣ ለአጭር ትዕዛዝና ምላሽ አማርኛ ይምረጡ። `ወደ ታች ሸብልል` ያለ ሞዴል ይሸብልላል። ረዘም ያለ ጥያቄ አማርኛ የሚረዳ ሞዴል ይፈልጋል።
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

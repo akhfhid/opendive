@@ -8,10 +8,10 @@
 
 **OpenDive je besplatan AI asistent za macOS, Windows i Linux.** Reci mu ili napiši koje aplikacije da otvori, gde da klikne i šta da upiše u različite prozore. Koristi [ChatGPT](#connections) preko Codexa ili izaberi [Gemini Live](#connections). Za rad bez interneta koristi [Ollama](#local) i [Whisper](#local).
 
-**[Preuzimanje i instalacija](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Prvo pokretanje](#quick-start) · [Poređenje aplikacija OpenDive i OpenAI Skydive](#compare)
+**[Preuzimanje i instalacija](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Prvo pokretanje](#quick-start) · [Poređenje aplikacija OpenDive i OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Za probu bez naloga izaberi **Skip for now**, unesi `label Zdravo` i pritisni <k
 
 Na Macu otvori **Settings → Permissions → Microphone → Allow**. Ako si odbio pristup, dozvoli OpenDive u podešavanjima macOS-a, u **Privacy & Security → Microphone**. Potpuno zatvori aplikaciju i pokreni je ponovo.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Prikaži traku preko prečice ili menija na sistemskoj traci. Traka se sklanja dok OpenDive radi. Ako prečicu koristi druga aplikacija, promeni je u **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Prikaži traku preko prečice ili menija na sistemskoj traci. Traka se sklanja dok OpenDive radi. Ako prečicu koristi druga aplikacija, promeni je u **General**.
 
 > [!IMPORTANT]
 > **Stop** — Završi sesiju na traci ili u meniju na sistemskoj traci. Gemini Live i MiniCPM Live dele zvuk mikrofona i sliku glavnog ekrana čak i dok ćutiš. MiniCPM obrađuje prenos lokalno. **Listen automatically on launch** — Uz ovu postavku deljenje počinje čim otvoriš OpenDive. Zatvori prozore s privatnim sadržajem i prati radnje. [Konfidencialnost i potoci podataka](../../SECURITY.md)
@@ -61,7 +61,7 @@ Na Macu otvori **Settings → Permissions → Microphone → Allow**. Ako si odb
 
 ### Jezik i lokalne komande
 
-**Settings → Connection → Language** — Izaberite svoj jezik za kratke glasne komande i odgovore, ili koristite automatski detektor za menjanje jezika. **Automatic** · [Kompajliranje iz izvornog koda](#build-from-source) · [Izbor jezika](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Izaberite svoj jezik za kratke glasne komande i odgovore, ili koristite automatski detektor za menjanje jezika. **Automatic** · [Kompajliranje iz izvornog koda](#build-from-source) · [Izbor jezika](../screenshots/languages.png)
 
 Unesi ove primere u traku da ih izvršiš bez modela. `Pomeri se nadole` · `Pomeri se nagore` · `Otvori kalkulator` · `Otvori pregledač`
 
@@ -90,7 +90,7 @@ Duži zahtevi zavise od modela. Za oflajn govor koristite višejezični Visper k
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Ovi skrinšotovi prikazuju primerne podatke o macOS-u. Proverka dozvola varira u zavisnosti od operativnog sistema. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

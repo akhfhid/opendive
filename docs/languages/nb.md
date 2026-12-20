@@ -8,10 +8,10 @@
 
 **OpenDive er en gratis KI-agent for macOS, Windows og Linux.** Be den med stemmen eller skriftlig om å åpne apper, klikke og skrive i forskjellige vinduer. Bruk [ChatGPT](#connections) via Codex eller velg [Gemini Live](#connections). Med [Ollama](#local) og [Whisper](#local) kan du jobbe uten nett.
 
-**[Nedlasting og installasjon](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Første oppstart](#quick-start) · [Sammenligning av OpenDive og OpenAI Skydive](#compare)
+**[Nedlasting og installasjon](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Første oppstart](#quick-start) · [Sammenligning av OpenDive og OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -52,7 +52,7 @@ Prøv uten konto. Velg **Skip for now**, skriv `label Hei` og trykk på <kbd>Ent
 
 På Mac velger du **Settings → Permissions → Microphone → Allow**. Hvis du avslo tilgangen, tillater du OpenDive i macOS-innstillingene under **Privacy & Security → Microphone**. Avslutt appen helt og åpne den igjen.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Vis linjen med hurtigtasten eller fra systemstatusfeltet. Linjen flytter seg mens OpenDive jobber. Hvis tasten er i bruk, endrer du den i **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — Vis linjen med hurtigtasten eller fra systemstatusfeltet. Linjen flytter seg mens OpenDive jobber. Hvis tasten er i bruk, endrer du den i **General**.
 
 > [!IMPORTANT]
 > **Stop** — Avslutt økten fra linjen eller menyen i systemstatusfeltet. Gemini Live og MiniCPM Live deler mikrofonlyd og hovedskjermen selv når du er stille. MiniCPM behandler strømmen lokalt. **Listen automatically on launch** — Med denne innstillingen starter delingen med en gang du åpner OpenDive. Lukk private vinduer og følg med på handlingene. [Personvern og datastrømme](../../SECURITY.md)
@@ -61,7 +61,7 @@ På Mac velger du **Settings → Permissions → Microphone → Allow**. Hvis du
 
 ### Språk og lokale kommandoer
 
-**Settings → Connection → Language** — Velg språket ditt for korte røstkommandoer og svar, eller bruk automatisk oppdagelse for å skifte språk. **Automatic** · [Bygg fra kildekoden](#build-from-source) · [Språkvalg](../screenshots/languages.png)
+**Settings → Voice & language → Language** — Velg språket ditt for korte røstkommandoer og svar, eller bruk automatisk oppdagelse for å skifte språk. **Automatic** · [Bygg fra kildekoden](#build-from-source) · [Språkvalg](../screenshots/languages.png)
 
 Skriv disse eksemplene i linjen for å kjøre dem uten en modell. `Rull ned` · `Rull opp` · `Åpne kalkulatoren` · `Åpne nettleseren`
 
@@ -90,7 +90,7 @@ Langere forespørsler avhenger av modellen. For offline tale bruk flerspråklig 
 <tr><td><img src="../screenshots/steer.png" alt="Change request"></td><td><img src="../screenshots/simulation.png" alt="Simulate actions"></td></tr>
 </table>
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
 Disse skjermbildene viser eksempel data på macOS. Tillatelseskontroll varierer etter operativsystem. [Voice & language](../screenshots/settings-voice.png) · [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png)
 

@@ -8,10 +8,10 @@
 
 **OpenDive ezali mosungi ya AI ya ofele mpo na macOS, Windows mpe Linux.** Na mongongo to na makomi, sɛngá yango efungola baprogramɛ, efinya babutɔ to ekoma na maninisa ndenge na ndenge. Salelá [ChatGPT](#connections) na nzela ya Codex to poná [Gemini Live](#connections). Soki ozali na internet te, salelá [Ollama](#local) mpe [Whisper](#local).
 
-**[Kozwa OpenDive](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na OpenDive mpe OpenAI Skydive](#compare)
+**[Kozwa OpenDive](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na OpenDive mpe OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Luká mbongwana na **Settings → General → Check for Updates** to na esika ya
 
 1. Mpo na komeka kozanga konti, poná **Skip for now**. Komá `label Mbote`, finá <kbd>Enter</kbd>. “Mbote” ekomonana. Komá `open downloads` mpo na kofungola dosyé Downloads.
 2. Mpo na mongongo to mituna ya ekran, fungolá **Settings → Connection** mpe poná **Voice** to **Live audio + video**. Gemini 4 Live nde ya liboso soki ozali na fungola ya Google AI Studio. OpenDive ekoki komona mpe bokɔti ya ChatGPT na Codex. Finá **Continue → Check all permissions**. Na Mac pesá **Accessibility** mpe **Screen Recording** nzela, fungolá lisusu soki esengami. Pesá **Microphone** nzela mpo na mongongo. Windows ekoki te kotambwisa maninisa ya mokambi. Linux etalaka bisaleli ya biro.
-3. Poná **Start listening** to **Use text only**. Mpo na modelɛ ya makomi, finá **Save changes**. Mopesi ya mosala mpe modelɛ emonanaka na nse ya esika ya kokoma. Fungolá barre na <kbd>Ctrl</kbd> + <kbd>Space</kbd> to **Show OpenDive** na esika ya bilembo ya sistɛmɛ. Barre ebombanaka ntango mosala ezali kosalema. Talá **Preferences** mpo na nzela ya mokuse.
+3. Poná **Start listening** to **Use text only**. Mpo na modelɛ ya makomi, finá **Save changes**. Mopesi ya mosala mpe modelɛ emonanaka na nse ya esika ya kokoma. Fungolá barre na <kbd>Ctrl</kbd> + <kbd>Space</kbd> to **Show OpenDive** na esika ya bilembo ya sistɛmɛ. Barre ebombanaka ntango mosala ezali kosalema. Talá **General** mpo na nzela ya mokuse.
 
 Na Mac poná **Settings → Permissions → Microphone → Allow**. Soki ndingisa eboyami, pesá OpenDive nzela na **Privacy & Security → Microphone** ya macOS, kangá aplikasyo mobimba mpe fungolá yango lisusu.
 
 ### Salelá monɔkɔ na yo
 
-Fungolá **Settings → Connection → Language**. Tiká **Automatic** mpo na kobongola minɔkɔ, to poná Lingála. Meká `Nini ezali na écran?` na modelɛ oyo eyebi Lingála. Mitindo oyo elandi esalaka kozanga modelɛ.
+Fungolá **Settings → Voice & language → Language**. Tiká **Automatic** mpo na kobongola minɔkɔ, to poná Lingála. Meká `Nini ezali na écran?` na modelɛ oyo eyebi Lingála. Mitindo oyo elandi esalaka kozanga modelɛ.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Finá **Stop** na barre to esika ya bilembo mpo na kokata bokaboli liboso ya kok
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

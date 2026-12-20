@@ -8,10 +8,10 @@
 
 **OpenDive என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [ChatGPT](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
 
-**[பதிவிறக்கம்](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [OpenDive மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
+**[பதிவிறக்கம்](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [OpenDive மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. பேச அல்லது திரையைப் பற்றிக் கேட்க **Connection** திறக்கவும். Google AI Studio விசை இருந்தால் முதலில் **Gemini 4 Live** கிடைக்கும். ஏற்கெனவே அமைத்த சேவை அல்லது Codex இல் ChatGPT உள்நுழைவையும் செயலி கண்டுபிடிக்கும். குரலுக்கு **Voice** அல்லது **Live audio + video** உள்ள மாதிரி வேண்டும்.
 2. **Continue → Check all permissions** தேர்வு செய்யவும். Mac இல் **Accessibility**, **Screen Recording** அனுமதித்து, கேட்டால் செயலியை மீண்டும் திறக்கவும். Windows இல் நிர்வாகி அனுமதியுடன் இயங்கும் சாளரங்களைக் கட்டுப்படுத்த இயலாது. Linux இல் டெஸ்க்டாப் கருவிகள் சரிபார்க்கப்படும். குரலுக்கு **Microphone** அனுமதி கொடுக்கவும்.
-3. **Start listening** அல்லது **Use text only** தேர்வு செய்யவும். எழுத்து மாதிரியில் **Save changes** அழுத்தவும். மாதிரி உள்ளீட்டுக் கட்டத்துக்குக் கீழே தெரியும், அதை **Settings → Connection** இல் மாற்றலாம். <kbd>Ctrl</kbd> + <kbd>Space</kbd> அழுத்தவும் அல்லது கணினித் தட்டில் **Show OpenDive** தேர்வு செய்யவும். செயல்படும்போது பட்டை விலகும். குறுக்குவிசை வேறு செயலியில் இருந்தால் **Preferences** பார்க்கவும்.
+3. **Start listening** அல்லது **Use text only** தேர்வு செய்யவும். எழுத்து மாதிரியில் **Save changes** அழுத்தவும். மாதிரி உள்ளீட்டுக் கட்டத்துக்குக் கீழே தெரியும், அதை **Settings → Connection** இல் மாற்றலாம். <kbd>Ctrl</kbd> + <kbd>Space</kbd> அழுத்தவும் அல்லது கணினித் தட்டில் **Show OpenDive** தேர்வு செய்யவும். செயல்படும்போது பட்டை விலகும். குறுக்குவிசை வேறு செயலியில் இருந்தால் **General** பார்க்கவும்.
 
 Mac இல் **Settings → Permissions → Microphone → Allow** தேர்வு செய்யவும். முன்னர் அனுமதி மறுக்கப்பட்டிருந்தால் macOS இன் **Privacy & Security → Microphone** பகுதியில் OpenDive ஐ அனுமதிக்கவும். பிறகு செயலியை முழுமையாக மூடித் திறக்கவும்.
 
@@ -59,13 +59,13 @@ Mac இல் **Settings → Permissions → Microphone → Allow** தேர்
 
 ### தமிழில் பயன்படுத்துதல்
 
-**Settings → Connection → Language** திறக்கவும். மொழி மாறினால் **Automatic** வைக்கவும் அல்லது சிறிய குரல் கட்டளைகளுக்கும் பதில்களுக்கும் தமிழ் தேர்வு செய்யவும். `கீழே உருட்டு` · `மேலே உருட்டு` · `கணிப்பானைத் திற` · `உலாவியைத் திற` தட்டச்சிட்டால் கணினியிலேயே நடக்கும். சிக்கலான கோரிக்கையும் குரலும் மாதிரியைப் பொறுத்தது.
+**Settings → Voice & language → Language** திறக்கவும். மொழி மாறினால் **Automatic** வைக்கவும் அல்லது சிறிய குரல் கட்டளைகளுக்கும் பதில்களுக்கும் தமிழ் தேர்வு செய்யவும். `கீழே உருட்டு` · `மேலே உருட்டு` · `கணிப்பானைத் திற` · `உலாவியைத் திற` தட்டச்சிட்டால் கணினியிலேயே நடக்கும். சிக்கலான கோரிக்கையும் குரலும் மாதிரியைப் பொறுத்தது.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## திரைப் படங்கள்
 
-macOS படங்களில் மாதிரித் தரவு உள்ளது. அனுமதிச் சரிபார்ப்பு முறை தளத்திற்கு மாறும். குறுக்குவிசை, சுட்டியின் வேகம், தனிப்பட்ட அறிவுறுத்தல்களை **Preferences** இல் அமைக்கவும்.
+macOS படங்களில் மாதிரித் தரவு உள்ளது. அனுமதிச் சரிபார்ப்பு முறை தளத்திற்கு மாறும். குறுக்குவிசை, சுட்டியின் வேகம், தனிப்பட்ட அறிவுறுத்தல்களை **General · Cursor · Memory** இல் அமைக்கவும்.
 
 | விரைவாகத் தொடங்குங்கள் | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ macOS படங்களில் மாதிரித் தரவு உள�
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

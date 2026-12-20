@@ -8,10 +8,10 @@
 
 **OpenDive 是適用於 macOS、Windows 和 Linux 的免費 AI 桌面助理。** 用語音或文字下指令，就能讓它開啟應用程式、點選按鈕，並在不同視窗輸入文字。你可以透過 Codex 使用 [ChatGPT](#connections)，或選擇 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 就能離線使用。
 
-**[下載](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [快速入門](#quick-start) · [OpenDive 與 OpenAI Skydive 比較](#compare)
+**[下載](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [快速入門](#quick-start) · [OpenDive 與 OpenAI Skydive 比較](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@
 
 1. 若要使用語音或詢問螢幕內容，請開啟設定精靈中的 **Connection**。有 Google AI Studio 金鑰時，預設是 **Gemini 4 Live**。OpenDive 也能偵測已設定的服務或在 Codex 中登入的 ChatGPT，兩者皆未設定時會優先提供 Gemini 4 Live。語音需選有 **Voice** 或 **Live audio + video** 標記的模型。
 2. 選擇 **Continue → Check all permissions**。Mac 需允許 **Accessibility** 和 **Screen Recording**，並依提示重新開啟應用程式。Windows 無法控制以提升權限執行的視窗。Linux 會檢查桌面工具；使用語音需允許 **Microphone**。
-3. 選擇 **Start listening** 或 **Use text only**，文字模型選 **Save changes**。輸入欄下顯示供應商與模型，可在 **Settings → Connection** 更改。按 <kbd>Ctrl</kbd> + <kbd>Space</kbd>，或在系統匣選 **Show OpenDive**。處理作業時指令列會讓出畫面。快速鍵衝突時請查看 **Preferences**。
+3. 選擇 **Start listening** 或 **Use text only**，文字模型選 **Save changes**。輸入欄下顯示供應商與模型，可在 **Settings → Connection** 更改。按 <kbd>Ctrl</kbd> + <kbd>Space</kbd>，或在系統匣選 **Show OpenDive**。處理作業時指令列會讓出畫面。快速鍵衝突時請查看 **General**。
 
 在 Mac 上選擇 **Settings → Permissions → Microphone → Allow**。如果先前拒絕存取，請在 macOS 的 **Privacy & Security → Microphone** 開啟 OpenDive 的權限，完整結束應用程式後重新開啟。
 
@@ -59,13 +59,13 @@
 
 ### 使用繁體中文
 
-在 **Settings → Connection → Language** 選 **Automatic** 可自動切換，也能選繁體中文用於短語音指令與回覆。輸入 `向下捲動` · `向上捲動` · `打開計算機` · `打開瀏覽器` 可直接在本機執行。較複雜的要求及語音支援依模型而異。
+在 **Settings → Voice & language → Language** 選 **Automatic** 可自動切換，也能選繁體中文用於短語音指令與回覆。輸入 `向下捲動` · `向上捲動` · `打開計算機` · `打開瀏覽器` 可直接在本機執行。較複雜的要求及語音支援依模型而異。
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## 介面截圖
 
-截圖使用 macOS 與範例資料。不同作業系統的權限檢查方式有所差異。可在 **Preferences** 調整快速鍵、滑鼠速度及自訂指令。
+截圖使用 macOS 與範例資料。不同作業系統的權限檢查方式有所差異。可在 **General · Cursor · Memory** 調整快速鍵、滑鼠速度及自訂指令。
 
 | 快速入門 | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

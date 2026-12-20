@@ -8,10 +8,10 @@
 
 **OpenDive mubatsiri weAI wepachena pa macOS, Windows neLinux.** Muudze nezwi kana kunyora kuti avhure mapurogiramu, adzvanye mabhatani uye anyore mumahwindo akasiyana. Shandisa [ChatGPT](#connections) kuburikidza neCodex kana sarudza [Gemini Live](#connections). Kana usina indaneti, shandisa [Ollama](#local) ne[Whisper](#local).
 
-**[Dhaunirodha](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa OpenDive neOpenAI Skydive](#compare)
+**[Dhaunirodha](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa OpenDive neOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Tarisa zvitsva mu **Settings → General → Check for Updates** kana mutireyi. 
 
 1. Kuyedza usina akaundi, sarudza **Skip for now**. Nyora `label Mhoro` wodzvanya <kbd>Enter</kbd>. “Mhoro” ichaonekwa pachidzitiro. Nyora `open downloads` kuti uvhure folda yeDownloads.
 2. Kuti utaure kana kubvunza nezvechidzitiro, vhura **Settings → Connection** wosarudza **Voice** kana **Live audio + video**. Nekiyi yeGoogle AI Studio sarudzo yokutanga iGemini 4 Live. OpenDive inogona kuona kupinda muChatGPT kweCodex. Sarudza **Continue → Check all permissions**. PaMac bvumira **Accessibility** ne **Screen Recording** wovhurazve pazvinodiwa. Bvumira **Microphone** yezwi. Windows haigoni kudzora hwindo rine mvumo yakakwirira. Linux inoongorora maturusi.
-3. Sarudza **Start listening** kana **Use text only**. Pamodhi yemashoko dzvanya **Save changes**. Mupi nemodhi zvinoonekwa pasi pekunyora. Vhura bha ne <kbd>Ctrl</kbd> + <kbd>Space</kbd> kana **Show OpenDive** mutireyi. Rinovanda parinoshanda. Tarisa **Preferences** kana chidimburiso chichishandiswa neimwe app.
+3. Sarudza **Start listening** kana **Use text only**. Pamodhi yemashoko dzvanya **Save changes**. Mupi nemodhi zvinoonekwa pasi pekunyora. Vhura bha ne <kbd>Ctrl</kbd> + <kbd>Space</kbd> kana **Show OpenDive** mutireyi. Rinovanda parinoshanda. Tarisa **General** kana chidimburiso chichishandiswa neimwe app.
 
 PaMac, sarudza **Settings → Permissions → Microphone → Allow**. Kana mvumo yarambwa, bvumira OpenDive mu **Privacy & Security → Microphone** ye macOS, vhara chirongwa chose wochivhurazve.
 
 ### Shandisa mutauro wako
 
-Vhura **Settings → Connection → Language**. Shandisa **Automatic** kuchinja mitauro kana sarudza chiShona. Kuti uedze modhi inonzwisisa chiShona, nyora `Chii chiri pachidzitiro?`. Mirayiro iri pasi inoshanda pasina modhi.
+Vhura **Settings → Voice & language → Language**. Shandisa **Automatic** kuchinja mitauro kana sarudza chiShona. Kuti uedze modhi inonzwisisa chiShona, nyora `Chii chiri pachidzitiro?`. Mirayiro iri pasi inoshanda pasina modhi.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Dzvanya **Stop** mubha kana mutireyi kuti upedze kugovera usati wanyora murayiro
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

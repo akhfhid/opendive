@@ -8,10 +8,10 @@
 
 **OpenDive adalah agen AI desktop gratis untuk macOS, Windows, dan Linux.** Minta lewat suara atau teks untuk membuka aplikasi, mengeklik tombol, atau mengetik di berbagai jendela. Gunakan [ChatGPT](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja tanpa internet, gunakan [Ollama](#local) dan [Whisper](#local).
 
-**[Unduh](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Mulai cepat](#quick-start) · [Perbandingan OpenDive dan OpenAI Skydive](#compare)
+**[Unduh](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Mulai cepat](#quick-start) · [Perbandingan OpenDive dan OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -48,7 +48,7 @@ Untuk mencoba tanpa akun, pilih **Skip for now**, ketik `label Halo`, lalu tekan
 
 1. Untuk berbicara atau menanyakan isi layar, buka **Connection**. Jika ada kunci Google AI Studio, **Gemini 4 Live** menjadi pilihan awal. OpenDive juga mendeteksi layanan yang sudah diatur atau sesi ChatGPT di Codex. Untuk suara, cari **Voice** atau **Live audio + video**.
 2. Pilih **Continue → Check all permissions**. Di Mac, izinkan **Accessibility** dan **Screen Recording**, lalu buka ulang saat diminta. Windows tidak dapat mengendalikan jendela yang berjalan dengan hak administrator. Di Linux, aplikasi memeriksa alat desktop. Suara memerlukan izin **Microphone**.
-3. Pilih **Start listening** atau **Use text only**. Untuk model teks, pilih **Save changes**. Model ditampilkan di bawah kolom input dan dapat diganti di **Settings → Connection**. Tekan <kbd>Ctrl</kbd> + <kbd>Space</kbd> atau pilih **Show OpenDive** dari baki sistem. Bilah menyingkir saat aplikasi beraksi. Lihat **Preferences** untuk mengganti pintasan.
+3. Pilih **Start listening** atau **Use text only**. Untuk model teks, pilih **Save changes**. Model ditampilkan di bawah kolom input dan dapat diganti di **Settings → Connection**. Tekan <kbd>Ctrl</kbd> + <kbd>Space</kbd> atau pilih **Show OpenDive** dari baki sistem. Bilah menyingkir saat aplikasi beraksi. Lihat **General** untuk mengganti pintasan.
 
 Di Mac, pilih **Settings → Permissions → Microphone → Allow**. Jika akses pernah ditolak, izinkan OpenDive di **Privacy & Security → Microphone** pada pengaturan macOS, lalu keluar dari aplikasi dan buka kembali.
 
@@ -59,13 +59,13 @@ Di Mac, pilih **Settings → Permissions → Microphone → Allow**. Jika akses 
 
 ### Gunakan bahasa Anda
 
-Buka **Settings → Connection → Language**. Pilih **Automatic** untuk berganti bahasa atau bahasa Indonesia untuk perintah suara pendek dan jawaban. Ketik `Gulir ke bawah` · `Gulir ke atas` · `Buka kalkulator` · `Buka peramban` untuk menjalankan perintah lokal. Permintaan rumit dan dukungan suara bergantung pada model.
+Buka **Settings → Voice & language → Language**. Pilih **Automatic** untuk berganti bahasa atau bahasa Indonesia untuk perintah suara pendek dan jawaban. Ketik `Gulir ke bawah` · `Gulir ke atas` · `Buka kalkulator` · `Buka peramban` untuk menjalankan perintah lokal. Permintaan rumit dan dukungan suara bergantung pada model.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
 ## Tampilan OpenDive
 
-Gambar menggunakan data contoh di macOS. Pemeriksaan izin berbeda menurut sistem. **Preferences** memuat pintasan, kecepatan tetikus, dan instruksi khusus.
+Gambar menggunakan data contoh di macOS. Pemeriksaan izin berbeda menurut sistem. **General · Cursor · Memory** memuat pintasan, kecepatan tetikus, dan instruksi khusus.
 
 | Mulai cepat | **Settings → Connection** |
 | --- | --- |
@@ -73,9 +73,9 @@ Gambar menggunakan data contoh di macOS. Pemeriksaan izin berbeda menurut sistem
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 

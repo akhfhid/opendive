@@ -224,18 +224,17 @@ test("README animations and play previews link to their own players", () => {
     const section = home.split('id="' + name + '"')[1]?.split("</video>")[0];
     assert.ok(section?.includes('src="demo/' + name + '.mp4"'), name);
   }
-  assert.ok(
-    readFileSync(join(root, "../../README.md"), "utf8").includes(
-      "docs/demo/funnel.jpg)](https://elreco.github.io/opendive/demo/funnel/)",
-    ),
-  );
   for (const file of ["../../README.md", ...guides]) {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/elreco\.github\.io\/opendive\/#orders"><img src="(?:docs|\.\.)\/demo\/opendive\.gif"/,
+      /href="https:\/\/elreco\.github\.io\/opendive\/demo\/funnel\/"><img src="(?:docs|\.\.)\/demo\/guide\.gif"/,
       file,
     );
+    if (file !== "../../README.md") {
+      assert.ok(page.includes("Settings → Voice & language → Language"), file);
+      assert.ok(page.includes("../desktop-companion.md"), file);
+    }
     for (const [demo, anchor] of [
       ["orders", "orders"],
       ["mix", "mix"],

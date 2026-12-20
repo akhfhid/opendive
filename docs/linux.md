@@ -33,7 +33,7 @@ chmod +x OpenDive-1.0.3-linux-x64.AppImage
 ./OpenDive-1.0.3-linux-x64.AppImage
 ```
 
-Choose **Check for Updates** in the tray or **Settings → Preferences**. You can opt into daily checks on GitHub. OpenDive asks before downloading and before restarting. For the Omarchy bindings below, use the full path to the AppImage in place of `opendive`.
+Choose **Check for Updates** in the tray or **Settings → General**. You can opt into daily checks on GitHub. OpenDive asks before downloading and before restarting. For the Omarchy bindings below, use the full path to the AppImage in place of `opendive`.
 
 ### tar.gz with manual updates
 
@@ -103,7 +103,7 @@ Keyboard commands including `type` and `press` are disabled because a focus chan
 
 ## 4. Open OpenDive from a launcher
 
-In a regular session, **Start at login** is optional in **Settings → Preferences**. It writes `~/.config/autostart/opendive.desktop`, or uses `$XDG_CONFIG_HOME` if you set it. The entry runs the AppImage when OpenDive is an AppImage, otherwise the installed executable, and adds `--login`. A login start waits in the tray without the bar, microphone or screen sharing. Press the shortcut or choose **Show OpenDive** to begin. Turning the setting off removes the file.
+In a regular session, **Start at login** is optional in **Settings → General**. It writes `~/.config/autostart/opendive.desktop`, or uses `$XDG_CONFIG_HOME` if you set it. The entry runs the AppImage when OpenDive is an AppImage, otherwise the installed executable, and adds `--login`. A login start waits in the tray without the bar, microphone or screen sharing. Press the shortcut or choose **Show OpenDive** to begin. Turning the setting off removes the file.
 
 Each entry OpenDive writes carries `X-OpenDive-Managed=true`. OpenDive only changes or removes a regular file with that marker. A file you or another program created, and any symlink at that path, is left alone: OpenDive reports the setting as off and asks you to move the file before it will write its own. An entry you disabled with `Hidden=true` or `X-GNOME-Autostart-enabled=false` counts as off, and turning the setting off removes it.
 
@@ -145,4 +145,4 @@ If you use display scaling, check that the pointer lands where you expect. **Sto
 - **Only the tray appears on Hyprland.** Quit OpenDive completely from the tray. Check that `echo "$DISPLAY"` prints an XWayland display and `echo "$HYPRLAND_INSTANCE_SIGNATURE"` is set. Version 1.6.1 selects X11 at process launch. On 1.6.0, try `./OpenDive-1.6.0-linux-x64.AppImage --ozone-platform=x11`. If the GPU process still crashes, add `--disable-gpu` to the same command. Keep the sandbox enabled.
 - **The bar or pointer is misplaced.** The bar uses XWayland for positioning. On Hyprland, OpenDive reads the display size and cursor position with `hyprctl` and uses Cua for desktop actions. See [Omarchy bindings](https://github.com/basecamp/omarchy/blob/master/config/hypr/bindings.lua) and [Hyprland dispatchers](https://wiki.hypr.land/configuring/core/dispatchers/).
 - **Typing, clicking or capture fails.** Check Cua permissions and compositor support. Hyprland screenshots require `grim`. Screen recording uses Electron and may require desktop portal support.
-- **An app won’t open.** Check the name under **Settings → Preferences → Apps & tools → Applications**. Enter the exact display name or launch it there.
+- **An app won’t open.** Check the name under **Settings → Cursor → Apps & tools → Applications**. Enter the exact display name or launch it there.

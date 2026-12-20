@@ -8,10 +8,10 @@
 
 **OpenDive dia mpanampy AI maimaimpoana ho an’ny macOS, Windows ary Linux.** Angataho am-peo na an-tsoratra izy hanokatra rindranasa, hanindry bokotra ary hanoratra amin’ny varavarankely samihafa. Ampiasao ny [ChatGPT](#connections) amin’ny alalan’ny Codex na fidio ny [Gemini Live](#connections). Raha tsy misy internet dia ampiasao ny [Ollama](#local) sy [Whisper](#local).
 
-**[Fampidinana](#download)** · [Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders) · [Fanombohana](#quick-start) · [Fampitahana an’i OpenDive sy OpenAI Skydive](#compare)
+**[Fampidinana](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Fanombohana](#quick-start) · [Fampitahana an’i OpenDive sy OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/#orders"><img src="../demo/opendive.gif" width="640" alt="Amazon · OpenDive · 28 s"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)
@@ -40,13 +40,13 @@ Jereo ny fanavaozana amin’ny **Settings → General → Check for Updates** na
 
 1. Raha hanandrana tsy misy kaonty, fidio **Skip for now**. Soraty `label Salama`, tsindrio <kbd>Enter</kbd>. Hiseho ny “Salama”. Soraty ny `open downloads` hanokafana ny lahatahiry Downloads.
 2. Ho an’ny feo na fanontaniana momba ny seho, sokafy **Settings → Connection** ary fidio **Voice** na **Live audio + video**. Gemini 4 Live no safidy voalohany amin’ny lakilen’ny Google AI Studio. Mety hahita fidirana ChatGPT ao amin’ny Codex koa i OpenDive. Fidio **Continue → Check all permissions**. Amin’ny Mac, omeo **Accessibility** sy **Screen Recording**, sokafy indray raha asaina. Avelao **Microphone** ho an’ny feo. Tsy voafehy amin’ny Windows ny varavarankely manana fahefana ambony. Hamarinin’ny Linux ny fitaovan’ny birao.
-3. Fidio **Start listening** na **Use text only**. Ho an’ny modely an-tsoratra fidio **Save changes**. Miseho ambanin’ny saha fanoratana ny mpamatsy sy ny modely. Sokafy amin’ny <kbd>Ctrl</kbd> + <kbd>Space</kbd> na **Show OpenDive** eo amin’ny faritra fampandrenesana ny bara. Miafina izy rehefa miasa. Jereo **Preferences** raha misy hitsin-dàlana mifanindry.
+3. Fidio **Start listening** na **Use text only**. Ho an’ny modely an-tsoratra fidio **Save changes**. Miseho ambanin’ny saha fanoratana ny mpamatsy sy ny modely. Sokafy amin’ny <kbd>Ctrl</kbd> + <kbd>Space</kbd> na **Show OpenDive** eo amin’ny faritra fampandrenesana ny bara. Miafina izy rehefa miasa. Jereo **General** raha misy hitsin-dàlana mifanindry.
 
 Amin’ny Mac, fidio **Settings → Permissions → Microphone → Allow**. Raha nolavina ny alalana, avelao i OpenDive ao amin’ny **Privacy & Security → Microphone** an’ny macOS, akatona tanteraka izy ary sokafy indray.
 
 ### Ampiasao ny fiteninao
 
-Sokafy **Settings → Connection → Language**. Ampiasao **Automatic** hiovaova fiteny na fidio Malagasy. Andramo `Ahodino midina` amin’ny modely mahazo teny Malagasy. Miasa samirery ireo baiko eto ambany.
+Sokafy **Settings → Voice & language → Language**. Ampiasao **Automatic** hiovaova fiteny na fidio Malagasy. Andramo `Ahodino midina` amin’ny modely mahazo teny Malagasy. Miasa samirery ireo baiko eto ambany.
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [Whisper · 12](../benchmarks/whisper.md)
 
@@ -84,9 +84,9 @@ Tsindrio **Stop** eo amin’ny bara na faritry ny fampandrenesana hampitsahatra 
 | ![Connection](../screenshots/connect.png) | ![Permissions](../screenshots/permissions.png) |
 | ![Change request](../screenshots/steer.png) | ![Simulate actions](../screenshots/simulation.png) |
 
-[Session activity](../screenshots/activity.png) · [OpenDive 1.11.0](https://github.com/elreco/opendive/releases/tag/v1.11.0) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
+[Dry run · Background · Drive · Guide](../desktop-companion.md) · [History](../screenshots/activity.png) · [OpenDive ↗](https://github.com/elreco/opendive/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9)
 
-[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
+[Gemini Live](../screenshots/gemini.png) · [Vercel AI Gateway](../screenshots/vercel.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Studio](../screenshots/studio.png) · [MiniCPM Live](../screenshots/minicpm.png) · [Voice & language](../screenshots/settings-voice.png)
 
 <a id="compare"></a>
 
