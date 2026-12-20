@@ -196,6 +196,16 @@ function tabs(name) {
 }
 for (const tab of ["Connection", "Permissions", "Options"])
   $("tab" + tab).onclick = () => tabs(tab);
+function routerLiveProvider() {
+  return modelId().startsWith("openai/")
+    ? "OpenRouter and OpenAI"
+    : "OpenRouter and Google";
+}
+function routerLiveDescription() {
+  return modelId().startsWith("openai/")
+    ? "While listening, OpenRouter and OpenAI receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha."
+    : descriptions.routerlive;
+}
 function capabilities() {
   const tiers =
     selected() === "chatgpt" && choices.find((m) => m.id === modelId())?.tiers;
@@ -206,6 +216,15 @@ function capabilities() {
   );
   if (tiers && tiers.some((t) => t.id === prefs.speed))
     $("speed").value = prefs.speed;
+  if (selected() === "routerlive") {
+    const scope = providerScope(selected(), modelId());
+    if (scope !== memoryProvider) {
+      $("autoListen").checked = false;
+      $("shareControls").checked = false;
+      loadMemory(scope);
+    }
+    $("notice").textContent = tr(routerLiveDescription());
+  }
   refreshVoice();
 }
 let customRoot = "";
@@ -306,9 +325,7 @@ function refreshVoice() {
               "Opening OpenDive will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
               {
                 provider:
-                  selected() === "gemini"
-                    ? "Google"
-                    : tr("OpenRouter and Google"),
+                  selected() === "gemini" ? "Google" : tr(routerLiveProvider()),
               },
             )
           : selected() === "api"
@@ -531,7 +548,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
   const ticket = ++generation;
   $("chooseSetup").disabled = login;
   const id = selected();
-  loadMemory(id);
+  loadMemory(providerScope(id, prefs.models[id]));
   updateReplyVoices();
   const cred = prefs.credentials[id];
   // Switching providers must never opt someone into sharing their screen on launch.
@@ -1035,7 +1052,7 @@ async function openSettings(
   loadLanguages();
   $("preferences").value = prefs.preferences;
   memoryProvider = null;
-  loadMemory(selected());
+  loadMemory(providerScope(selected(), prefs.models[selected()]));
   $("slow").checked = prefs.slow;
   $("voiceApproval").checked = !!prefs.voiceApproval;
   $("reviewMode").value = prefs.reviewMode;
@@ -1115,8 +1132,11 @@ async function save(listen) {
       key: cred ? $("key").value.trim() : "",
       remove,
       preferences: $("preferences").value,
+      memoryScope: memoryProvider,
       memory:
-        memoryProvider === id && $("remember").checked ? $("memory").value : "",
+        memoryProvider === providerScope(id, modelId()) && $("remember").checked
+          ? $("memory").value
+          : "",
       slow: $("slow").checked,
       autoBrowser: $("autoBrowser").checked,
       reviewMode: requestedReview,

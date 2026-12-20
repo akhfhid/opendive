@@ -1,3 +1,13 @@
+// OpenRouter Live uses one API key but two different recipients. Keep
+// existing Gemini preferences in their original slot on upgrade.
+function providerScope(provider, model) {
+  return provider === "routerlive" &&
+    typeof model === "string" &&
+    model.startsWith("openai/")
+    ? "routerlive:openai"
+    : provider;
+}
+
 // Describe the current route. Never probe a device or enable sharing here.
 function modelMode({
   provider,
@@ -57,4 +67,5 @@ function modelMode({
         : "System voice";
   return [input, screen, actions, output].join(" · ");
 }
-if (typeof module !== "undefined") module.exports = { modelMode };
+if (typeof module !== "undefined")
+  module.exports = { modelMode, providerScope };

@@ -543,6 +543,34 @@ app
         'selected()==="routerlive" && !$("key").value && modelId()==="google/gemini-3.8-live"',
       ),
     );
+    await run(
+      '$("autoListen").checked=true;$("shareControls").checked=true;$("modelList").value="google/gemini-live-1";$("modelList").onchange()',
+    );
+    assert(
+      await run(
+        '$("autoListen").checked && $("shareControls").checked && $("notice").textContent.includes("OpenRouter and Google")',
+      ),
+    );
+    await run(
+      '$("modelList").value="openai/gpt-realtime-2.1";$("modelList").onchange()',
+    );
+    assert(
+      await run(
+        '!$("autoListen").checked && !$("shareControls").checked && $("notice").textContent.includes("OpenRouter and OpenAI") && $("voiceNote").textContent.includes("OpenRouter and OpenAI")',
+      ),
+    );
+    await run('$("tryPractice").click()');
+    assert(
+      await run('$("practice").textContent.includes("OpenRouter and OpenAI")'),
+    );
+    await run(
+      '$("practice").close();$("modelList").value="google/gemini-3.8-live";$("modelList").onchange()',
+    );
+    assert(
+      await run(
+        '$("notice").textContent.includes("OpenRouter and Google") && !$("autoListen").checked',
+      ),
+    );
     await run('$("chooseSetup").click();suggest("local")');
     await check(
       '$("guideModel").textContent==="qwen3-vl:4b-instruct" && $("guideStatus").textContent.includes("Text only")',

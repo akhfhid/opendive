@@ -27,14 +27,14 @@ const frameInterval = 1000;
 
 // Before the socket opens, a transport error says nothing about the API key.
 // Match only known codes. The error text can contain a credential or URL.
-function openingFailure(code) {
+function openingFailure(code, label = "Gemini Live") {
   switch (code) {
     case "ECONNREFUSED":
-      return "The Gemini Live connection was refused. Check your network or proxy settings.";
+      return `The ${label} connection was refused. Check your network or proxy settings.`;
     case "ENETUNREACH":
     case "EHOSTUNREACH":
     case "ENETDOWN":
-      return "Could not reach Gemini Live. Check your network or proxy settings.";
+      return `Could not reach ${label}. Check your network or proxy settings.`;
     case "CERT_NOT_YET_VALID":
     case "CERT_HAS_EXPIRED":
     case "CERT_REVOKED":
@@ -47,9 +47,9 @@ function openingFailure(code) {
     case "UNABLE_TO_GET_ISSUER_CERT_LOCALLY":
     case "UNABLE_TO_VERIFY_LEAF_SIGNATURE":
     case "ERR_TLS_CERT_ALTNAME_INVALID":
-      return "Could not verify the Gemini Live server certificate. Check your device clock or contact your network administrator.";
+      return `Could not verify the ${label} server certificate. Check your device clock or contact your network administrator.`;
     default:
-      return "Gemini Live connection failed. Try again.";
+      return `${label} connection failed. Try again.`;
   }
 }
 
@@ -145,6 +145,10 @@ class Gemini {
     Object.assign(this, callbacks);
     this.Socket = Socket;
     this.direct = this.provider === "gemini";
+    this.liveLabel =
+      this.direct || this.model?.startsWith("google/")
+        ? "Gemini Live"
+        : "OpenRouter Live";
     if (!liveModels[this.provider]?.includes(this.model))
       throw Error("Choose a Gemini Live model in Settings.");
     if (
@@ -161,7 +165,11 @@ class Gemini {
       key,
       this.model,
       this.preferences,
-      this.speaker ? this.replyVoice : undefined,
+      this.direct
+        ? this.speaker
+          ? this.replyVoice
+          : undefined
+        : Boolean(this.speaker),
     );
     this.rate = this.wire.rate;
     this.seen = new Set();
@@ -214,7 +222,7 @@ class Gemini {
       };
       this.finishConnect = resolve;
       this.timeout = setTimeout(
-        () => fail("Gemini Live connection timed out."),
+        () => fail(`${this.liveLabel} connection timed out.`),
         15000,
       );
       const retryHandshake = () => {
@@ -244,25 +252,25 @@ class Gemini {
           (error?.code === "ETIMEDOUT" ||
             error?.message === "Opening handshake has timed out")
         )
-          return fail("Gemini Live connection timed out.");
+          return fail(`${this.liveLabel} connection timed out.`);
         switch (error?.code) {
           case "ECONNRESET":
             if (retry && !opened) return retryHandshake();
             return fail(
-              "Gemini Live connection was reset. Check your network and try again.",
+              `${this.liveLabel} connection was reset. Check your network and try again.`,
             );
           case "ENOTFOUND":
           case "EAI_AGAIN":
             return fail(
-              "Could not resolve the Gemini Live server. Check your network and DNS.",
+              `Could not resolve the ${this.liveLabel} server. Check your network and DNS.`,
             );
           default:
             if (!opened) {
-              const message = openingFailure(error?.code);
+              const message = openingFailure(error?.code, this.liveLabel);
               return fail(this.tr?.(message) ?? message);
             }
             fail(
-              "Gemini Live connection failed. Check your network and API key.",
+              `${this.liveLabel} connection failed. Check your network and API key.`,
             );
         }
       });
@@ -272,13 +280,13 @@ class Gemini {
         if (retry && res.statusCode === 503) return retryHandshake();
         fail(
           {
-            401: "Check your Gemini Live provider key.",
+            401: `Check your ${this.liveLabel} provider key.`,
             402: "OpenRouter needs more credits.",
             403: "Check your API key and access to this Live model.",
-            429: "Gemini Live rate limit reached. Try again shortly.",
-            503: "Gemini Live is temporarily unavailable. Try again shortly.",
+            429: `${this.liveLabel} rate limit reached. Try again shortly.`,
+            503: `${this.liveLabel} is temporarily unavailable. Try again shortly.`,
           }[res.statusCode] ||
-            "Gemini Live refused the connection (" + res.statusCode + ").",
+            `${this.liveLabel} refused the connection (${res.statusCode}).`,
         );
       });
       ws.on("close", (code, reason) => {
@@ -297,7 +305,7 @@ class Gemini {
         fail(
           code === 1008 || code === 1007
             ? "Check your API key and access to " + this.model + "."
-            : "Gemini Live disconnected. Start again to reconnect.",
+            : `${this.liveLabel} disconnected. Start again to reconnect.`,
         );
       });
       ws.on("message", (data) => {
@@ -306,11 +314,11 @@ class Gemini {
         try {
           event = this.wire.read(JSON.parse(data));
         } catch {
-          return fail("Invalid Gemini Live message.");
+          return fail(`Invalid ${this.liveLabel} message.`);
         }
         if (event.error)
           return fail(
-            "Gemini Live request failed. Check model access and quota.",
+            `${this.liveLabel} request failed. Check model access and quota.`,
           );
         if (event.setup) return setup();
         if (event.ready && !this.ready) {

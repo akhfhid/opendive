@@ -122,7 +122,8 @@ function google(key, model, preferences, voiceName) {
   };
 }
 
-function router(key, model, preferences) {
+function router(key, model, preferences, speak = true) {
+  const openaiRealtime = model === "openai/gpt-realtime-2.1";
   const item = (item) => ({ type: "conversation.item.create", item });
   const message = (part) =>
     item({ type: "message", role: "user", content: [part] });
@@ -137,7 +138,7 @@ function router(key, model, preferences) {
       type: "session.update",
       session: {
         type: "realtime",
-        output_modalities: ["audio"],
+        output_modalities: [openaiRealtime && !speak ? "text" : "audio"],
         instructions: prompt(preferences),
         tools,
         audio: {
@@ -205,6 +206,7 @@ function router(key, model, preferences) {
           };
         }
         case "error":
+          if (e.error?.code === "session_option_ignored") return {};
           return { error: true };
         case "openrouter.session.cost":
           return { cost: e.cost_dollars };

@@ -1656,3 +1656,157 @@ test("an idle Google reconnect uses only the last resumable checkpoint, without 
   bot.close();
   assert.equal(bot.idleHandle, null);
 });
+
+test("OpenRouter Live allows Gemini Live and GPT Realtime 2.1 models while rejecting others", () => {
+  const storage = {
+    isEncryptionAvailable: () => true,
+    encryptString: (s) => Buffer.from(s),
+    decryptString: (b) => b.toString(),
+  };
+  for (const model of [
+    "google/gemini-3.8-live",
+    "google/gemini-live-1",
+    "openai/gpt-realtime-2.1",
+  ]) {
+    const saved = saveConfig(
+      {},
+      {
+        provider: "routerlive",
+        model,
+        key: "sk-or-example",
+        preferences: "",
+      },
+      storage,
+      {},
+    );
+    assert.equal(saved.provider, "routerlive");
+    assert.equal(saved.models.routerlive, model);
+  }
+  for (const model of [
+    "openai/gpt-realtime-2.1-mini",
+    "openai/unsupported-live",
+  ]) {
+    assert.throws(
+      () =>
+        saveConfig(
+          {},
+          {
+            provider: "routerlive",
+            model,
+            key: "sk-or-example",
+            preferences: "",
+          },
+          storage,
+          {},
+        ),
+      /model/,
+    );
+  }
+});
+
+test("OpenRouter Live separates recipients without losing existing Gemini settings", () => {
+  const { providerScope } = require("../app/model-mode");
+  const env = { OPENROUTER_API_KEY: "sk-or-test" };
+  const confirm = (config, model, input = {}) =>
+    saveConfig(
+      config,
+      {
+        provider: "routerlive",
+        model,
+        preferences: "",
+        autoListen: true,
+        shareControls: true,
+        reviewMode: "automatic",
+        autoBrowser: true,
+        ...input,
+      },
+      null,
+      env,
+    );
+  const google = defaults.routerlive,
+    openai = "openai/gpt-realtime-2.1";
+  const note = (config) =>
+    config.memories[providerScope(config.provider, config.models.routerlive)];
+  const initial = confirm({}, google, { memory: "For Gemini only" });
+  assert.equal(initial.memories.routerlive, "For Gemini only");
+  const same = confirm(initial, "google/gemini-live-1");
+  assert.equal(same.autoListen, true);
+  assert.equal(same.shareControls, true);
+  assert.equal(same.autoBrowser, true);
+  assert.equal(same.reviewMode, "automatic");
+  assert.equal(note(same), "For Gemini only");
+  const reset = (config) => {
+    assert.equal(config.autoListen, false);
+    assert.equal(config.shareControls, false);
+    assert.equal(config.autoBrowser, false);
+    assert.equal(config.reviewMode, "all");
+    assert.equal(readKey("routerlive", config, null, env), "sk-or-test");
+  };
+  const switched = confirm(same, openai, {
+    memory: note(same),
+    memoryScope: "routerlive",
+  });
+  reset(switched);
+  assert.equal(note(switched), undefined);
+  const enabled = confirm(switched, openai, {
+    memory: "For OpenAI only",
+    memoryScope: providerScope("routerlive", openai),
+  });
+  assert.equal(note(enabled), "For OpenAI only");
+  assert.equal(enabled.autoListen, true);
+  const back = confirm(enabled, google);
+  reset(back);
+  assert.equal(note(back), "For Gemini only");
+  assert.equal(note(confirm(back, openai)), "For OpenAI only");
+});
+
+test("OpenRouter Live adapts output modalities and error handling for GPT Realtime 2.1", async (t) => {
+  for (const model of ["google/gemini-3.8-live", "google/gemini-live-1"]) {
+    const gemini = setup(t, "routerlive", { model });
+    const gws = await start(gemini.bot);
+    assert.deepEqual(gws.sent[0].session.output_modalities, ["audio"]);
+    assert.equal(gws.sent[0].session.reasoning, undefined);
+  }
+
+  const quiet = setup(t, "routerlive", { model: "openai/gpt-realtime-2.1" });
+  const qws = await start(quiet.bot);
+  assert.equal(new URL(qws.url).hostname, "openrouter.ai");
+  assert.equal(
+    new URL(qws.url).searchParams.get("model"),
+    "openai/gpt-realtime-2.1",
+  );
+  assert.equal(qws.headers.Authorization, "Bearer sk-or-test");
+  assert.deepEqual(qws.sent[0].session.output_modalities, ["text"]);
+  assert.equal(qws.sent[0].session.reasoning, undefined);
+  qws.message({
+    type: "error",
+    error: { code: "session_option_ignored", message: "ignored" },
+  });
+  assert.deepEqual(quiet.errors, []);
+  qws.message({
+    type: "error",
+    error: { code: "unsupported_option", message: "boom" },
+  });
+  assert.deepEqual(quiet.errors, [
+    "OpenRouter Live request failed. Check model access and quota.",
+  ]);
+
+  const audio = [];
+  const spoken = setup(t, "routerlive", {
+    model: "openai/gpt-realtime-2.1",
+    speaker: (chunk) => audio.push(chunk),
+  });
+  const sws = await start(spoken.bot);
+  assert.deepEqual(sws.sent[0].session.output_modalities, ["audio"]);
+  assert.equal(sws.sent[0].session.reasoning, undefined);
+  await spoken.bot.ask("Say hi");
+  sws.message({ type: "response.output_audio.delta", delta: "AQID" });
+  sws.message({ type: "response.output_text.delta", delta: "Hi" });
+  sws.message({
+    type: "response.done",
+    response: { status: "completed", output: [] },
+  });
+  assert.deepEqual(audio, [null, "AQID"]);
+  assert.deepEqual(spoken.answers, ["Hi"]);
+  assert.deepEqual(spoken.errors, []);
+});

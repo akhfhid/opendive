@@ -12,6 +12,19 @@ test("practice describes the selected live or local sharing path in English and 
   assert.match(disclosure("chatgpt", true, true), /OpenAI.*vidéo.*payante/);
   assert.match(disclosure("chatgpt", false, false), /ChatGPT/);
   assert.match(disclosure("routerlive", false, false), /OpenRouter and Google/);
+  const model = "openai/gpt-realtime-2.1";
+  assert.match(
+    disclosure("routerlive", false, false, model),
+    /OpenRouter and OpenAI/,
+  );
+  assert.match(
+    disclosure("routerlive", false, true, model),
+    /OpenRouter et OpenAI/,
+  );
+  assert.match(
+    disclosure("routerlive", false, true, "google/gemini-live-1"),
+    /OpenRouter et Google/,
+  );
   assert.match(disclosure("gemini", false, true), /Google/);
   assert.match(disclosure("custom", false, true), /votre serveur/);
   assert.match(disclosure("ollama", false, false), /local model/);
