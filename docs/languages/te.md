@@ -8,10 +8,10 @@
 
 **OpenDive అనేది macOS, Windows, Linux కోసం ఉచిత AI డెస్క్‌టాప్ సహాయకం.** యాప్‌లు తెరవమని, వేర్వేరు విండోల్లో క్లిక్ చేయమని, టైప్ చేయమని మాట్లాడి లేదా రాసి అడగండి. Codex ద్వారా [ChatGPT](#connections)ని వాడండి లేదా [Gemini Live](#connections)ని ఎంచుకోండి. ఇంటర్నెట్ లేకుండా పనిచేయడానికి [Ollama](#local), [Whisper](#local) వాడండి.
 
-**[డౌన్‌లోడ్](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [త్వరగా ప్రారంభించండి](#quick-start) · [OpenDive, OpenAI Skydive మధ్య పోలిక](#compare)
+**[డౌన్‌లోడ్](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [త్వరగా ప్రారంభించండి](#quick-start) · [OpenDive, OpenAI Skydive మధ్య పోలిక](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

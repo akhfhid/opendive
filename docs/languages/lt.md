@@ -8,10 +8,10 @@
 
 **„OpenDive“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
 
-**[Atsisiuntimas ir diegimas](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Pirmasis paleidimas](#quick-start) · [„OpenDive“ ir „OpenAI Skydive“ palyginimas](#compare)
+**[Atsisiuntimas ir diegimas](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Pirmasis paleidimas](#quick-start) · [„OpenDive“ ir „OpenAI Skydive“ palyginimas](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

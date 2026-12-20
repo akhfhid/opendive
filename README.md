@@ -10,17 +10,15 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 **[Download OpenDive](https://elreco.github.io/opendive/download/)** · [Quick start](#quick-start) · [Français](docs/languages/fr.md) · [74 languages](docs/languages/README.md) · [Changelog](https://github.com/elreco/opendive/releases)
 
-## Ask about your screen
+## From Google Sheets to an editable diagram
 
-> “Can you circle the step where we're losing the most people?”
->
-> “And if half of those people came back?”
+> “Using the numbers in my Google Sheet, make a flowchart in Excalidraw with Mermaid. Put the counts in the boxes and highlight the biggest drop in red.”
 
-<a href="https://elreco.github.io/opendive/demo/funnel/"><img src="docs/demo/guide.gif" width="800" alt="OpenDive Guide circles the invitation step in Excalidraw and marks the result of the follow-up calculation."></a>
+<a href="https://elreco.github.io/opendive/demo/funnel/"><img src="docs/demo/drive.gif" width="800" alt="OpenDive opens Mermaid in Excalidraw, types the stages from Sheets and inserts a flowchart with the largest drop in red."></a>
 
-**[Watch the 40-second recording with sound](https://elreco.github.io/opendive/demo/funnel/)** · [Download MP4](https://elreco.github.io/opendive/demo/funnel.mp4) · [Try the chart](docs/demo/activation.excalidraw) · [Recording notes](demo/guide/README.md)
+**[Watch the 40-second recording with sound](https://elreco.github.io/opendive/demo/funnel/)** · [Download MP4](https://elreco.github.io/opendive/demo/funnel.mp4) · [Open the diagram](docs/demo/activation.excalidraw) · [Recording notes](demo/drive/README.md)
 
-One Windows session with **GPT-Live 1.2** and ChatGPT via Codex. The diagram uses sample data. Both voices are synthetic and pauses are shortened. The animation above is a sped-up excerpt. **Guide** adds temporary marks while you keep control. Live video requires a separately billed OpenAI API key.
+In **Drive** mode, GPT-Live 1.2 passes the spoken task to ChatGPT via Codex. Cua Driver clicks and types in Excalidraw. Both sites were open before recording. The input was a live view of sample data in Google Sheets. The result is editable. Recorded on Windows with AI voices, click highlights and shortened pauses. The GIF is sped up. GPT-Live requires a separately billed OpenAI API key.
 
 > **Help build an open-source alternative to OpenAI Skydive.** Can you help an agent tell when a task is really finished? We welcome JavaScript tests, accessibility fixes and reports from macOS and Linux. You can start without an API key.
 >

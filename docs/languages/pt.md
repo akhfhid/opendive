@@ -8,10 +8,10 @@
 
 **O OpenDive é um agente de IA gratuito para macOS, Windows e Linux.** Pede-lhe por voz ou por escrito que abra aplicações, clique em botões e escreva em diferentes janelas. Usa o [ChatGPT](#connections) através do Codex ou escolhe o [Gemini Live](#connections). Com o [Ollama](#local) e o [Whisper](#local), podes trabalhar sem ligação à Internet.
 
-**[Transferência e instalação](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Primeira execução](#quick-start) · [OpenDive e OpenAI Skydive](#compare)
+**[Transferência e instalação](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Primeira execução](#quick-start) · [OpenDive e OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

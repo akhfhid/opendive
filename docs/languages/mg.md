@@ -8,10 +8,10 @@
 
 **OpenDive dia mpanampy AI maimaimpoana ho an’ny macOS, Windows ary Linux.** Angataho am-peo na an-tsoratra izy hanokatra rindranasa, hanindry bokotra ary hanoratra amin’ny varavarankely samihafa. Ampiasao ny [ChatGPT](#connections) amin’ny alalan’ny Codex na fidio ny [Gemini Live](#connections). Raha tsy misy internet dia ampiasao ny [Ollama](#local) sy [Whisper](#local).
 
-**[Fampidinana](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Fanombohana](#quick-start) · [Fampitahana an’i OpenDive sy OpenAI Skydive](#compare)
+**[Fampidinana](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [Fanombohana](#quick-start) · [Fampitahana an’i OpenDive sy OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

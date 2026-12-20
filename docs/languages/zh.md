@@ -8,10 +8,10 @@
 
 **OpenDive 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [ChatGPT](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
 
-**[下载](#download)** · [GPT-Live 1.2 · Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [快速上手](#quick-start) · [OpenDive 与 OpenAI Skydive 对比](#compare)
+**[下载](#download)** · [GPT-Live 1.2 · Google Sheets → Excalidraw · 40 s](https://elreco.github.io/opendive/demo/funnel/) · [快速上手](#quick-start) · [OpenDive 与 OpenAI Skydive 对比](#compare)
 
 <p align="center">
-  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/guide.gif" width="800" alt="OpenDive · Guide · GPT-Live 1.2 · Excalidraw"></a>
+  <a href="https://elreco.github.io/opendive/demo/funnel/"><img src="../demo/drive.gif" width="800" alt="OpenDive · Drive · GPT-Live 1.2 · Google Sheets → Excalidraw"></a>
 </p>
 
 [▶ Amazon · OpenDive · 28 s](https://elreco.github.io/opendive/#orders)  ·  [♫ OpenDive Sessions · 16 s](https://elreco.github.io/opendive/#mix)

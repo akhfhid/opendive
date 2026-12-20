@@ -71,7 +71,7 @@
             "name": "OpenDive",
             "url": "https://elreco.github.io/opendive/",
             "description": "OpenDive is a free, open-source alternative to OpenAI Skydive. Control apps by voice or text on macOS, Windows and Linux with a local or hosted AI model.",
-            "softwareVersion": "1.11.1",
+            "softwareVersion": "1.11.2",
             "sameAs": "https://github.com/elreco/opendive",
             "applicationCategory": "UtilitiesApplication",
             "applicationSubCategory": "Desktop automation",
@@ -93,11 +93,11 @@
             "video": {
               "@type": "VideoObject",
               "@id": "https://elreco.github.io/opendive/demo/funnel/#video",
-              "name": "OpenDive · Voice guidance in Excalidraw with GPT-Live 1.2",
-              "description": "Watch OpenDive Guide circle the largest drop on an Excalidraw chart and answer a spoken follow-up using GPT-Live 1.2. Recorded on Windows with sample data and AI voices. Pauses shortened.",
+              "name": "OpenDive · Google Sheets to Excalidraw by voice with GPT-Live 1.2",
+              "description": "Watch OpenDive use a Google Sheets table to create an editable flowchart in Excalidraw with GPT-Live 1.2 and Cua Driver. Recorded on Windows with sample data, AI voices and shortened pauses.",
               "thumbnailUrl": "https://elreco.github.io/opendive/demo/funnel.jpg",
               "contentUrl": "https://elreco.github.io/opendive/demo/funnel.mp4",
-              "uploadDate": "2026-12-20T00:20:00Z",
+              "uploadDate": "2026-12-20T04:30:00Z",
               "duration": "PT40S",
               "inLanguage": "en"
             },
@@ -280,11 +280,12 @@
       <li>Go to <strong>Settings → Connection</strong> and choose <strong>ChatGPT subscription · Codex</strong>.</li>
       <li>Select <strong>Sign in</strong> if prompted and finish in your browser. Back in OpenDive, choose a model and save your settings.</li>
     </ol>
-    <p class="account-example">Open a document with no private information and type “Summarize what you see.” ChatGPT receives your request and a screenshot.</p>
+    <p class="account-example">Open a blank note, choose Drive and ask “Type a list of three project ideas.” ChatGPT receives your request and a screenshot.</p>
     <a href="download/">Download OpenDive →</a>
   </div>
   <div class="account-preview">
-    <img src="screenshots/connect.png" width="544" height="712" loading="lazy" alt="OpenDive connected to ChatGPT, showing the model and voice settings">
+    <img src="screenshots/settings-connection.png" width="764" height="712" loading="lazy" alt="OpenDive connected to ChatGPT, showing the model and voice settings">
+    <img src="screenshots/toolbar.png" width="472" height="84" loading="lazy" alt="OpenDive compact toolbar">
   </div>
 </section>
       <section class="wrap demos" id="demo">
@@ -293,11 +294,11 @@
         <div class="feature" id="funnel">
           <div>
             <div class="tag">01 &nbsp; / &nbsp; Recorded session · 40 s</div>
-            <h3>Where do people drop off?</h3>
-            <p>OpenDive circles the biggest drop in Excalidraw. Ask “What if half came back?” and GPT-Live 1.2 answers out loud using the numbers from the first question.</p>
+            <h3>Turn a spreadsheet into a flowchart.</h3>
+            <p>One voice request turns four rows in Google Sheets into an editable Excalidraw diagram. Watch OpenDive open Mermaid, type the steps, insert the chart and highlight the steepest drop in red.</p>
             <div class="chapters"><a href="demo/funnel/">Watch with transcript →</a><a href="demo/activation.excalidraw" download>Get the diagram ↓</a></div>
           </div>
-          <video controls playsinline preload="none" width="1920" height="1080" poster="demo/funnel.jpg" aria-label="OpenDive Guide with GPT-Live 1.2 in Excalidraw">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="demo/funnel.jpg" aria-label="OpenDive Drive creates a flowchart from Google Sheets in Excalidraw with GPT-Live 1.2">
             <source src="demo/funnel.mp4" type="video/mp4" />
             <track kind="captions" srclang="en" label="English" src="demo/funnel.vtt" default />
             <a href="demo/funnel.mp4">Watch the MP4</a>
@@ -306,8 +307,8 @@
         <dl class="control-modes" aria-label="Desktop companion modes">
           <div><dt>Dry run</dt><dd>Preview the first steps before allowing any input.</dd></div>
           <div><dt>Background</dt><dd>Keep a task inside one supported window.</dd></div>
-          <div><dt>Drive</dt><dd>Let Cua Driver use your mouse and keyboard. Esc stops the task.</dd></div>
-          <div><dt>Guide</dt><dd>As in the video, see where to look while you keep control.</dd></div>
+          <div><dt>Drive</dt><dd>As in the video, let Cua Driver use your mouse and keyboard. Esc stops the task.</dd></div>
+          <div><dt>Guide</dt><dd>See where to click while you keep control.</dd></div>
         </dl>
         <div class="feature" id="orders">
           <div>
@@ -375,7 +376,7 @@
         <details id="recording">
           <summary>About these demos</summary>
           <p>
-            The first clip records one OpenDive Guide session on Windows. The microphone uses a synthetic voice. GPT-Live 1.2 answers over a real video connection. We used an isolated Excalidraw window with sample data, arranged the windows side by side and trimmed pauses. Guide draws temporary marks without editing the document. <a href="guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt">GPT-Live setup</a> requires separate API billing.
+            The first clip shows one Drive request on Windows. The two sites were open in advance. GPT-Live 1.2 saw a live view of a Google Sheet with sample data beside a blank Excalidraw canvas. ChatGPT via Codex directed Cua Driver to click and type on excalidraw.com. The prompt used a synthetic voice. We shortened waits, reframed the windows and highlighted recorded clicks. <a href="guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt">GPT-Live setup</a> requires separate API billing.
             The expense and music clips are illustrations with scripted screens, AI voices and fictional data.
           </p>
           <a href="https://github.com/elreco/opendive/tree/main/demo"

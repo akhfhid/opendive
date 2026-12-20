@@ -1,34 +1,34 @@
 WEBVTT
 
-00:00:02.140 --> 00:00:05.640
-You: Hey, can you circle the step where we're losing the most people
+00:00:00.460 --> 00:00:02.270
+You: Using the numbers in my Google Sheet,
 
-00:00:05.640 --> 00:00:07.460
-and tell me how many we lost?
+00:00:02.270 --> 00:00:04.600
+make a flowchart in Excalidraw with Mermaid.
 
-00:00:08.910 --> 00:00:10.660
-OpenDive: Sure, I'll check the biggest drop.
+00:00:04.760 --> 00:00:06.120
+Put the counts in the boxes
 
-00:00:12.250 --> 00:00:13.980
-I've circled “Invited a teammate.”
+00:00:06.120 --> 00:00:08.290
+and highlight the biggest drop in red.
 
-00:00:13.980 --> 00:00:17.920
-That's where it drops from 960 to 288,
+00:00:09.060 --> 00:00:11.120
+OpenDive: I’ll pull the stages and counts from the sheet,
 
-00:00:17.920 --> 00:00:22.640
-a loss of 672 people, or 70 percent.
+00:00:11.120 --> 00:00:13.180
+then build the Mermaid flowchart.
 
-00:00:23.430 --> 00:00:26.280
-You: Okay, and if half of those people came back,
+00:00:25.710 --> 00:00:28.320
+OpenDive: Done. The flowchart is in Excalidraw
 
-00:00:26.280 --> 00:00:27.980
-how many would reach that step?
+00:00:28.320 --> 00:00:30.100
+with all four counts,
 
-00:00:29.550 --> 00:00:30.960
-OpenDive: I'll work that out.
+00:00:30.100 --> 00:00:32.680
+and the biggest drop is highlighted in red,
 
-00:00:31.150 --> 00:00:33.780
-Half of 672 is 336,
+00:00:32.680 --> 00:00:34.940
+960 to 288 people,
 
-00:00:33.780 --> 00:00:37.420
-so 624 people would reach that step.
+00:00:34.940 --> 00:00:37.200
+a 70 percent decrease.

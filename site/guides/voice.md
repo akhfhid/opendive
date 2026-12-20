@@ -10,7 +10,7 @@ Changing voice providers changes how speech is processed. In standard mode [Cua 
 
 Under **Connection → ChatGPT**, enable **GPT-Live 1.2** and enter an OpenAI API key. Live requires separate API billing. This preview shares the key slot with OpenAI Realtime. Start voice manually to stream your microphone and full main screen to OpenAI over [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live). Muting keeps video on. Stop or Esc ends sharing. Background windows and portal capture are unavailable in this mode.
 
-Watch [a recorded Guide session with GPT-Live 1.2](../../demo/funnel/). OpenDive circles a drop in an Excalidraw chart and answers a follow-up. To try it, select **Guide** before starting voice. Its temporary marks leave your document unchanged.
+Watch [a recorded Drive session with GPT-Live 1.2](../../demo/funnel/). OpenDive turns four rows from Google Sheets into a diagram on excalidraw.com. Select **Drive** before starting voice to let Cua Driver click and type. For temporary on-screen instructions, choose **Guide**.
 
 The AI voice can answer questions about the screen. [Delegated requests](https://developers.openai.com/api/docs/guides/live-delegation) send transcribed instructions to your ChatGPT desktop agent. It can take its own screenshots. Confirm reviews on screen. If you speak during a delegated request, the new words can interrupt pending work. Previously dispatched input can still take effect. ChatGPT can receive the previous exchange for up to 30 seconds to help resolve follow-up questions.
 

@@ -1,10 +1,10 @@
 # OpenDive recordings
 
-[Watch the Guide session with GPT-Live 1.2](https://elreco.github.io/opendive/demo/funnel/) · [Recording notes and sample chart](guide/README.md) · [Illustrated workflows](showcase/README.md)
+[Watch the Drive session with GPT-Live 1.2](https://elreco.github.io/opendive/demo/funnel/) · [Recording notes and sample chart](drive/README.md) · [Illustrated workflows](showcase/README.md)
 
 ## Recipe replay archive
 
-The short film combines kitchen footage with a reconstructed desktop. The longer clips replay saved events with the updated OpenDive interface. Their timing comes from the original recordings. For the desktop companion in use, see the [Guide recording](guide/README.md).
+The short film combines kitchen footage with a reconstructed desktop. The longer clips replay saved events with the updated OpenDive interface. Their timing comes from the original recordings. For the desktop companion in use, see the [Drive recording](drive/README.md).
 
 > **Historical results.** These recordings and timings predate OpenDive 1.0. In standard mode, [Cua Driver](../docs/cua-driver.md) now handles app launches and mouse and keyboard input. Use these results as a reference for the earlier setup.
 

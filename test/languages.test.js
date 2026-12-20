@@ -228,7 +228,7 @@ test("README animations and play previews link to their own players", () => {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/elreco\.github\.io\/opendive\/demo\/funnel\/"><img src="(?:docs|\.\.)\/demo\/guide\.gif"/,
+      /href="https:\/\/elreco\.github\.io\/opendive\/demo\/funnel\/"><img src="(?:docs|\.\.)\/demo\/drive\.gif"/,
       file,
     );
     if (file !== "../../README.md") {

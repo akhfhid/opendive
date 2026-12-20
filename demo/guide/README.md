@@ -1,8 +1,8 @@
-# Voice guidance in Excalidraw
+# Voice guidance in Excalidraw (1.11.1 archive)
 
-[Watch with English captions and transcript](https://elreco.github.io/opendive/demo/funnel/) · [French captions](https://elreco.github.io/opendive/fr/#demo) · [MP4](../../docs/demo/funnel.mp4) · [Editable chart](../../docs/demo/activation.excalidraw)
+[Watch with English captions and transcript](https://github.com/elreco/opendive/blob/v1.11.1/docs/demo/funnel.mp4) · [French captions](https://github.com/elreco/opendive/blob/v1.11.1/docs/demo/funnel.fr.vtt) · [MP4](https://github.com/elreco/opendive/blob/v1.11.1/docs/demo/funnel.mp4) · [Editable chart](https://github.com/elreco/opendive/blob/v1.11.1/docs/demo/activation.excalidraw)
 
-[![The Guide overlay circles Invited a teammate in Excalidraw](../../docs/demo/funnel.jpg)](https://elreco.github.io/opendive/demo/funnel/)
+[![The Guide overlay circles Invited a teammate in Excalidraw](https://github.com/elreco/opendive/blob/v1.11.1/docs/demo/funnel.jpg)](https://github.com/elreco/opendive/blob/v1.11.1/docs/demo/funnel.mp4)
 
 ## What ran
 
@@ -14,7 +14,7 @@ The video places the captured companion beside the editor. It adds titles, zooms
 
 ## Try the same questions
 
-1. Download the [sample diagram](../../docs/demo/activation.excalidraw) and open it in Excalidraw. Keep it visible on the main display.
+1. Download the [sample diagram](https://github.com/elreco/opendive/blob/v1.11.1/docs/demo/activation.excalidraw) and open it in Excalidraw. Keep it visible on the main display.
 2. Connect [GPT-Live 1.2 with ChatGPT](https://elreco.github.io/opendive/guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt) on a supported desktop. The recording used **Remember what I point to**. This optional setting is off by default. Live uses a separately billed OpenAI API key.
 3. Close private windows first. Normal Live use shares the full main screen and microphone. The recording harness restricted capture to the sample window. Choose **Guide** and start the microphone manually.
 4. Ask where the biggest drop occurs. The chart goes from 1,200 to 960, then 288 and finally 216. The largest loss is 672 people, or 70% of 960.
