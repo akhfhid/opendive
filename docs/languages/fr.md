@@ -16,7 +16,7 @@
 
 Dans cette session enregistrée sous Windows, OpenDive entoure la plus forte baisse dans Excalidraw. Quand on demande « Et si la moitié revenait ? », il reprend les chiffres de la première question. Les voix sont synthétiques, les données fictives et les pauses raccourcies. La vidéo en direct avec GPT-Live nécessite une clé API facturée séparément.
 
-[Voir la vidéo sous-titrée en français](https://elreco.github.io/opendive/fr/#funnel) · [Essayer le schéma](../demo/activation.excalidraw)
+[Voir la vidéo sous-titrée en français](https://elreco.github.io/opendive/fr/#demo) · [Essayer le schéma](../demo/activation.excalidraw)
 
 [Commandes locales](#commands) · [Connexions et modèles](#models) · [Utilisation hors ligne](#local) · [Temps de réponse](#latency) · [Coûts](#cost) · [Lancer depuis les sources](#build-from-source)
 

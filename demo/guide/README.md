@@ -1,6 +1,6 @@
 # Voice guidance in Excalidraw
 
-[Watch with English captions and transcript](https://elreco.github.io/opendive/demo/funnel/) · [French captions](https://elreco.github.io/opendive/fr/#funnel) · [MP4](../../docs/demo/funnel.mp4) · [Editable chart](../../docs/demo/activation.excalidraw)
+[Watch with English captions and transcript](https://elreco.github.io/opendive/demo/funnel/) · [French captions](https://elreco.github.io/opendive/fr/#demo) · [MP4](../../docs/demo/funnel.mp4) · [Editable chart](../../docs/demo/activation.excalidraw)
 
 [![The Guide overlay circles Invited a teammate in Excalidraw](../../docs/demo/funnel.jpg)](https://elreco.github.io/opendive/demo/funnel/)
 
