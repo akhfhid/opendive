@@ -10,16 +10,18 @@ const { join } = require("node:path");
 const { version } = require("../package.json");
 const assert = require("node:assert/strict");
 
-async function prepare(folder) {
+async function prepare(
+  folder,
+  page = join(__dirname, "../docs/download/index.html"),
+) {
   if (!folder)
     throw Error("Pass the folder containing the six download artifacts.");
-  const page = join(__dirname, "../docs/download/index.html");
   const source = readFileSync(page, "utf8");
   const prior = source.match(/releases\/tag\/v(\d+\.\d+\.\d+)/)[1];
   let html = source
     .replaceAll("v" + prior, "v" + version)
     .replaceAll("OpenDive-" + prior + "-", "OpenDive-" + version + "-");
-  const checksums = [];
+  const files = new Map();
   for (const arch of ["x64", "arm64"]) {
     for (const [platform, formats] of Object.entries({
       win: ["-Setup.exe", ".zip"],
@@ -43,7 +45,11 @@ async function prepare(folder) {
           sha256.update(chunk);
           sha512.update(chunk);
         }
-        checksums.push(sha256.digest("hex") + "  " + name);
+        files.set(name, {
+          path,
+          size,
+          digest: "sha256:" + sha256.digest("hex"),
+        });
         if (name === manifest) continue;
         if (name.endsWith(".AppImage")) {
           const info = readFileSync(join(folder, target, manifest), "utf8");
@@ -79,21 +85,30 @@ async function prepare(folder) {
       }
     }
   }
-  writeFileSync(
-    join(folder, "SHA256SUMS"),
-    checksums
-      .sort((a, b) => a.slice(66).localeCompare(b.slice(66), "en"))
-      .join("\n") + "\n",
-  );
+  assert.equal(files.size, 14);
+  const checksums = [...files.keys()]
+    .sort((a, b) => a.localeCompare(b, "en"))
+    .map((name) => files.get(name).digest.slice(7) + "  " + name + "\n")
+    .join("");
+  const path = join(folder, "SHA256SUMS");
+  writeFileSync(path, checksums);
+  files.set("SHA256SUMS", {
+    path,
+    size: Buffer.byteLength(checksums),
+    digest: "sha256:" + createHash("sha256").update(checksums).digest("hex"),
+  });
   writeFileSync(page, html);
   console.log(
     "Prepared SHA256SUMS for",
-    checksums.length,
+    files.size - 1,
     "assets and refreshed the download page for",
     version,
   );
+  return files;
 }
-prepare(process.argv[2]).catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+module.exports = prepare;
+if (require.main === module)
+  prepare(process.argv[2]).catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });

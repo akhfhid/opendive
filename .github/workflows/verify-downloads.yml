@@ -2,6 +2,11 @@ name: Verify downloads
 on:
   release:
     types: [published]
+  workflow_call:
+    inputs:
+      published_tag:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       tag:
@@ -19,14 +24,15 @@ permissions:
 
 jobs:
   checksums:
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' || inputs.published_tag
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Check published files against SHA256SUMS
         shell: bash
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ inputs.published_tag || github.event.release.tag_name }}
+          AUTOMATED: ${{ inputs.published_tag != '' }}
         run: |
           set -euo pipefail
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
@@ -42,6 +48,7 @@ jobs:
             count=$((count + 1))
           done < SHA256SUMS
           test "$count" -gt 0
+          if [[ "$AUTOMATED" == true ]]; then test "$count" = 14; fi
   mac:
     if: (github.event_name == 'workflow_dispatch' && inputs.platform != 'windows') || contains(join(github.event.release.assets.*.name, ','), 'latest-mac.yml')
     runs-on: macos-latest

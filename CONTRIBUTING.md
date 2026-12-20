@@ -83,15 +83,14 @@ Contributions are accepted under the [MIT license](LICENSE).
 
 ### Release notes
 
-[GitHub Releases](https://github.com/elreco/opendive/releases) is the OpenDive changelog. Keep setup instructions and feature guides in the README. Put version-specific changes in the release draft.
-
-Use a descriptive PR title and apply the relevant label. When drafting a release, choose the previous stable tag and **Generate release notes**. GitHub groups merged PRs using [.github/release.yml](.github/release.yml). Review the generated list, especially **Other changes**, and summarize what users can do, what was fixed and any steps required to upgrade. Call out permission changes, platform limits and known issues when relevant. Check the comparison link and credits before publishing.
+[GitHub Releases](https://github.com/elreco/opendive/releases) is the OpenDive changelog. Give PRs descriptive titles and labels. GitHub groups changes since the last stable tag using [.github/release.yml](.github/release.yml). Add an optional `.github/releases/vX.Y.Z.md` before merging to explain changes in permissions, new features or upgrade steps.
 
 ### Desktop downloads
 
-Run **Build desktop downloads** on the release commit. It packages and tests on six native runners. Windows builds are unsigned. The macOS apps use ad hoc signatures without Apple notarization. This workflow only stages artifacts and never publishes to GitHub Releases.
+On `elreco/opendive`, [CI](.github/workflows/ci.yml) publishes automatically after a push to `main` passes the Windows, macOS and Linux checks. It compares the distributed app, dependencies and packaging with the last stable tag. A site, docs or test change alone does not cut another release. If a push supersedes one waiting for CI, the next run includes all unpublished app changes.
 
-1. Download the artifacts into an empty folder outside the repository with `gh run download RUN_ID -R elreco/opendive -D FOLDER`. Keep the platform subdirectories.
-2. Run `node scripts/prepare-downloads.js FOLDER` on the same version. It checks both AppImage manifests, writes `FOLDER/SHA256SUMS` and updates versioned links and sizes in the download page. Run `npm run check`.
-3. Create a draft release for the exact build commit and prepare the [release notes](#release-notes). Upload the twelve desktop packages, the two Linux manifests and `SHA256SUMS`. Compare each uploaded digest to the local file. Do not publish automatic update manifests for unsigned Windows or ad hoc macOS builds.
-4. Publish the release, then deploy the updated download page. Confirm the direct links return the expected files. All translated guides link to this page.
+- The next patch is automatic. To request a higher version, commit the result of `npm version X.Y.Z --no-git-tag-version --ignore-scripts`. The checked-in version is a floor. Tags point at the tested commit on main. To reproduce a build from a tag, run that command with the tag's version and `--allow-same-version` before `npm ci`.
+- The [desktop workflow](.github/workflows/desktop-downloads.yml) builds and tests x64 and ARM64 on each platform. Its manual dispatch stages packages only. Windows builds are unsigned. The macOS apps use ad hoc signatures without Apple notarization. Only Linux receives automatic update manifests.
+- Only the publication job can write releases. It validates both AppImage manifests, prepares SHA256SUMS and checks all 15 draft assets against the local sizes and SHA-256 digests before publishing. The final job downloads the public files and checks them again. Microsoft Store submissions are separate.
+- To retry a transient failure, rerun failed jobs in the same CI run. A partial draft is resumed only for that run and commit, with matching files. Investigate any conflicting tag, draft or digest before retrying. Never replace published downloads.
+- The [download page](docs/download/index.html) checks the public GitHub API for a newer complete stable release. Its static links still work without JavaScript or API access. To refresh the static copy, run `gh run download RUN_ID -R elreco/opendive -D FOLDER` in an empty destination. With the release version set, run `node scripts/prepare-downloads.js FOLDER`, `npm run site` and `npm run site:check`. Commit only the updated site files after publication.
