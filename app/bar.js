@@ -358,8 +358,11 @@ function reset() {
   $("approval").hidden = true;
   clearPreview();
   refresh();
+  // Wake word: go back to standby once the session is over.
+  if (globalThis.startStandby) setTimeout(globalThis.startStandby, 600);
 }
 async function startVoice(automatic) {
+  globalThis.stopStandby?.();
   const v = version;
   const session = await dive.invoke("voice", automatic);
   if (v !== version || !session) return;
@@ -771,6 +774,12 @@ dive.on("ui", async (name, data) => {
       companion.reset();
       reset();
       taskStrip();
+      break;
+    case "wake":
+      if (!voice) {
+        if (folded) foldBar(false);
+        await beginVoice(true);
+      }
       break;
     case "release":
       release();

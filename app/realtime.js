@@ -113,7 +113,7 @@ class Live {
             : {}),
           instructions:
             instructions + "\nUser preferences: " + this.preferences,
-          tools: this.tools || [tool],
+          tools: this.tools || [tool, ...require("./local-tools").definitions],
           audio: {
             ...(this.speaker
               ? {
@@ -208,9 +208,18 @@ class Live {
     if (this.reconnecting) return;
     this.streaming = true;
     const data = Buffer.from(bytes);
-    this.send("input_audio_buffer.append", {
-      audio: data.toString("base64"),
-    });
+    // Pause the upload in a long quiet stretch. A turn always gets audio.
+    const active = !!this.pending || this.executingTurn !== undefined;
+    const gate = this.quietUpload
+      ? (this.gate ??= new (require("./audio-gate").AudioGate)()).push(
+          data,
+          active,
+        )
+      : { blocks: [data] };
+    for (const block of gate.blocks)
+      this.send("input_audio_buffer.append", {
+        audio: block.toString("base64"),
+      });
     // The server can finish the response while its desktop call is
     // still waiting for a window. Invalidate both on local speech.
     if (

@@ -1,6 +1,6 @@
 # Plan: wake word lokal ("Hai Dive")
 
-Status: belum dikerjakan. Menunggu persetujuan untuk implementasi.
+Status: sudah dikerjakan (21 Des 2026) dengan pilihan 3b (Whisper lokal). Frasa default "Hai Dive", bisa diganti di setelan **Wake phrase**. Kembali siaga setelah 20 detik tanpa suara dan tanpa tugas. Setelan **Wake word** default mati. Butuh whisper-server lokal menyala. Kode: `app/wake-word.js`, `app/standby.js`.
 
 ## Tujuan
 Mic bisa siaga terus tanpa harus ditahan atau diklik ulang. Selama siaga, suara hanya diproses di laptop. Begitu kata pemicu terdengar, OpenDive membuka sesi suara seperti biasa (Whisper lokal, ChatGPT via Codex, atau provider live).

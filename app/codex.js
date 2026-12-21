@@ -244,6 +244,7 @@ class Subscription {
     // Dynamic tools are fixed at thread creation.
     this.tools = (await (this.nativeCatalog?.ready ?? this.nativeCatalog)) || [
       tool,
+      ...require("./local-tools").definitions,
     ];
     if (this.closed) return;
     const { thread } = await this.server.request("thread/start", {

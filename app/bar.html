@@ -527,6 +527,32 @@
                 id="autoListen"
             /></label>
             <p id="voiceNote"></p>
+            <label class="row"
+              >Pause live upload when quiet<input
+                type="checkbox"
+                id="quietUpload"
+            /></label>
+            <p>
+              On Gemini Live, OpenRouter Live and OpenAI Realtime, stop sending
+              microphone audio after 3 seconds of silence and slow screen
+              updates. Speaking resumes both.
+            </p>
+            <label class="row"
+              >Wake word<input type="checkbox" id="wakeWord"
+            /></label>
+            <label class="row" for="wakePhrase"
+              >Wake phrase<input
+                type="text"
+                id="wakePhrase"
+                maxlength="40"
+                placeholder="Hai Dive"
+            /></label>
+            <p>
+              Keeps the microphone on standby. Speech is checked by your local
+              Whisper server and nothing leaves this computer until it hears the
+              wake phrase. After 20 seconds without a request, OpenDive returns
+              to standby.
+            </p>
           </div>
         </section>
         <section id="optionsPage" hidden>
@@ -659,6 +685,19 @@
               changes the visual indicator.
             </p>
           </div>
+          <label class="row" for="actionEffects"
+            >Show click and typing effects<input
+              type="checkbox"
+              id="actionEffects"
+          /></label>
+          <label class="row" for="actionText"
+            >Show typed text<input type="checkbox" id="actionText"
+          /></label>
+          <p id="actionHint">
+            Effects appear only where OpenDive can hide its overlay from
+            screenshots. Typed text stays hidden unless you turn it on, because
+            a field can hold private data.
+          </p>
           <label class="row" for="pointerMode">
             Pointer tolerance
             <select id="pointerMode" aria-describedby="pointerHint">
@@ -779,6 +818,7 @@
     <script src="model-mode.js"></script>
     <script src="live-video.js"></script>
     <script src="bar.js"></script>
+    <script src="standby.js"></script>
     <script src="activity.js"></script>
     <script src="companion.js"></script>
     <script src="notes.js"></script>

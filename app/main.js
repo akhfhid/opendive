@@ -93,6 +93,7 @@ const {
 } = require("./permissions");
 const { compact, BarBounds, onlyRoom } = require("./bar-bounds");
 const { Visibility, watchActiveWindow } = require("./visibility");
+const localTools = require("./local-tools");
 const { Guard, needsReview } = require("./controls/guard");
 const { Numbers, numberCommand } = require("./controls/numbers");
 const { platformAccess } = require("./controls/platform");
@@ -962,6 +963,11 @@ function settings() {
     appNotes: appNotes.read(config),
     memories: config.memories || {},
     slow: !!config.slow,
+    actionEffects: config.actionEffects !== false,
+    actionText: config.actionText === true,
+    quietUpload: config.quietUpload !== false,
+    wakeWord: config.wakeWord === true,
+    wakePhrase: config.wakePhrase || "",
     barInTaskbar: config.barInTaskbar === true,
     captureBar: config.captureBar === true,
     showCursor: config.showCursor !== false,
@@ -1635,6 +1641,22 @@ async function readMedia(kind, arg) {
     ui("media", { id, kind, arg, fresh: driver.gnome && kind === "record" });
   });
 }
+// Effects stay off where the overlay could appear in the model's screenshot.
+let overlayPrivate = false;
+function showAction(s) {
+  if (config.actionEffects === false || !overlayPrivate || guide) return;
+  if (!overlay || overlay.isDestroyed() || targetWindow) return;
+  const effect = require("./action-effects").describe(s, {
+    showText: config.actionText === true,
+    tr,
+  });
+  if (!effect) return;
+  if (!overlay.isVisible()) overlay.setBounds(shared().bounds);
+  overlay.showInactive();
+  overlay.webContents.send("action", effect);
+  clearTimeout(clearMarks);
+  clearMarks = setTimeout(clearOverlay, 7000);
+}
 function mark(s, guidance = false) {
   if (!overlay || overlay.isDestroyed()) return;
   if (!overlay.isVisible()) overlay.setBounds(shared().bounds);
@@ -1662,6 +1684,24 @@ async function openProgram(name, check) {
 let executing, pendingDispatch;
 async function act(steps, localOnly = false) {
   validate(steps);
+  // Read-only local tools need neither the desktop nor a pointer check.
+  if (localTools.only(steps))
+    return localTools.run(steps[0], {
+      clipboard: () => clipboard.readText(),
+      activeWindow: () => {
+        const app = require("./controls/front").frontApp();
+        return app && { app: app.name, title: "" };
+      },
+      approve: () =>
+        guard.approve({
+          step: {
+            action: "read_clipboard",
+            text: tr("Send the clipboard text to the model"),
+          },
+          signal: guard.signal,
+          permissionOnly: true,
+        }),
+    });
   return runBatch(steps, localOnly);
 }
 // A workflow resolves names as the desktop changes. Keep ownership of the
@@ -2074,6 +2114,7 @@ async function execute(steps, localOnly, resolveStep, batch) {
       batch.inputs.push(s);
       journal.dispatch(entry);
       showStep(entry);
+      showAction(s);
     };
     const a = s.action;
     // Only driver-reported partial sequences and non-idempotent launches
@@ -2479,6 +2520,7 @@ function connect() {
     speed: config.speed,
     selected: (model) => ui("model", model),
     audioEnabled: !!config.routerAudio,
+    quietUpload: config.quietUpload !== false,
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
     replyVoice:
@@ -2756,9 +2798,61 @@ ipcMain.on("hide", () => {
 });
 ipcMain.on("audio", (event, bytes) => {
   if (!voice || !fromBar(event)) return;
+  if (
+    wakeSession &&
+    bytes?.byteLength &&
+    wakeSession.floor.loud(Buffer.from(bytes))
+  )
+    wakeSession.heard = Date.now();
   if (reviewing()) spokenApproval?.audio(bytes);
   else live?.audio(bytes);
 });
+// Standby audio stays on this computer: utterances go only to local Whisper.
+let wakeListener, wakeSession;
+ipcMain.on("wakeAudio", (event, bytes) => {
+  if (!fromBar(event) || voice || busy || config.wakeWord !== true) return;
+  if (!whisperLanguage(config.language)) return;
+  if (!bytes?.byteLength) return;
+  const wake = require("./wake-word");
+  if (wakeListener?.wake !== wake.phrase(config.wakePhrase)) {
+    wakeListener = new wake.WakeListener({
+      wake: wake.phrase(config.wakePhrase),
+      recognize: (wav) =>
+        transcribe(
+          wav,
+          fetch,
+          AbortSignal.timeout(15000),
+          languageCode(config.language),
+          tr,
+        ),
+      onWake: () => {
+        if (voice || busy || config.wakeWord !== true) return;
+        wakeSession = {
+          floor: new (require("./speech").NoiseFloor)(),
+          heard: Date.now(),
+        };
+        ui("wake");
+      },
+    });
+  }
+  wakeListener.push(Buffer.from(bytes));
+});
+// Return to standby when a wake session sits idle for 20 seconds.
+setInterval(() => {
+  if (!wakeSession) return;
+  if (!voice) {
+    wakeSession = null;
+    return;
+  }
+  if (busy || reviewing() || journal.active) {
+    wakeSession.heard = Date.now();
+    return;
+  }
+  if (Date.now() - wakeSession.heard > 20000) {
+    wakeSession = null;
+    stop();
+  }
+}, 2000).unref();
 ipcMain.handle("liveOffer", async (event, id, sdp) => {
   if (
     !fromBar(event) ||
@@ -3492,7 +3586,7 @@ else
         ? false
         : Boolean(driver.captureScreen) || excludeFromCapture(bar),
     );
-    excludeFromCapture(overlay);
+    overlayPrivate = excludeFromCapture(overlay);
     if (waylandOnly)
       bar.on("blur", () => {
         previous = undefined;

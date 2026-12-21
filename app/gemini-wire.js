@@ -17,7 +17,10 @@ function google(key, model, preferences, voiceName) {
       "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" +
       encodeURIComponent(key),
     rate: 16000,
-    setup: (handle, tools = [tool]) => ({
+    setup: (
+      handle,
+      tools = [tool, ...require("./local-tools").definitions],
+    ) => ({
       setup: {
         model: "models/" + model,
         generationConfig: {
@@ -53,6 +56,8 @@ function google(key, model, preferences, voiceName) {
     audio: (data) => ({
       realtimeInput: { audio: { mimeType: "audio/pcm;rate=16000", data } },
     }),
+    // Tell Gemini the microphone paused, so it flushes buffered speech.
+    streamEnd: () => ({ realtimeInput: { audioStreamEnd: true } }),
     image: (data) => ({
       realtimeInput: { video: { mimeType: "image/jpeg", data } },
     }),
@@ -134,7 +139,10 @@ function router(key, model, preferences, speak = true) {
       encodeURIComponent(model),
     headers: { Authorization: "Bearer " + key, "X-Title": "OpenDive" },
     rate: 24000,
-    setup: (_handle, tools = [tool]) => ({
+    setup: (
+      _handle,
+      tools = [tool, ...require("./local-tools").definitions],
+    ) => ({
       type: "session.update",
       session: {
         type: "realtime",

@@ -144,6 +144,7 @@ function approve(
       copy_region: "Copy screenshot",
       press: "Press keys",
       type: "Type text",
+      read_clipboard: "Read clipboard",
     }[step.action],
   );
   const marker = click ? {} : null;

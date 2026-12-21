@@ -1,6 +1,6 @@
 # Plan: frame layar adaptif saat beraksi
 
-Status: belum dikerjakan. Menunggu persetujuan untuk implementasi.
+Status: sudah dikerjakan dengan penyesuaian (21 Des 2026). Test bawaan OpenDive sengaja menjaga jarak minimal 1 detik antar frame, jadi frame tidak dipercepat ke 400 ms. Yang berubah: selama 4 detik setelah aksi, interval tidak melambat (tetap 1 detik), dan saat ruangan sepi interval menjadi 10 detik. Kode: `ScreenStream.pace()` di `app/gemini.js`.
 
 ## Tujuan
 Saat model sedang klik, mengetik atau menunggu hasil aksi, gambar layar dikirim lebih sering, supaya reaksinya terasa langsung seperti Skydive yang menonton layar terus-menerus. Saat diam, frekuensi kembali rendah supaya hemat.

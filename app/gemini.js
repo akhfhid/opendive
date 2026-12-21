@@ -19,11 +19,16 @@ const {
 const { matchLabel, readWords } = require("./pointing");
 const { recoverIdle, ready } = require("./live-recovery");
 const { SpeechOnset } = require("./speech");
+const { AudioGate } = require("./audio-gate");
 const { google, router } = require("./gemini-wire");
 const { liveModels } = require("./providers");
 
 const jpeg = "data:image/jpeg;base64,";
 const frameInterval = 1000;
+// While the model acts, skip the idle backoff so it sees each result at the
+// full pace. Frames stay at least one second apart, as before.
+const activeWindow = 4000;
+const quietInterval = 10000;
 
 // Before the socket opens, a transport error says nothing about the API key.
 // Match only known codes. The error text can contain a credential or URL.
@@ -76,6 +81,14 @@ class ScreenStream {
   invalidate() {
     this.revision++;
     this.interval = frameInterval;
+    this.activeUntil = performance.now() + activeWindow;
+  }
+  // Faster sampling only follows an action. Idle backoff is unchanged.
+  pace(idle = this.interval) {
+    if (performance.now() < (this.activeUntil ?? -Infinity))
+      return Math.min(idle, frameInterval);
+    // Nobody is speaking and nothing runs. A fresh frame follows speech.
+    return this.quiet ? Math.max(idle, quietInterval) : idle;
   }
   async update(inline = false, background = false) {
     const { signal } = this.controller;
@@ -93,7 +106,7 @@ class ScreenStream {
       if (!signal.aborted && this.continuous)
         this.timer = setTimeout(
           () => this.update(false, true).catch(this.error),
-          this.interval,
+          this.pace(),
         );
     }
   }
@@ -361,7 +374,22 @@ class Gemini {
     // Bound the backlog on a slow uplink. Acting on seconds-old input is unsafe.
     if (this.ws.bufferedAmount > 1024 * 1024)
       return this.fail("Gemini Live upload stalled. Check your connection.");
-    this.send(this.wire.audio(data.toString("base64")));
+    // Pause the upload in a long quiet stretch. A turn always gets audio.
+    const active =
+      !!this.turn || (this.speaking != null && this.speaking !== false);
+    const gate = this.quietUpload
+      ? (this.gate ??= new AudioGate()).push(data, active)
+      : { blocks: [data] };
+    for (const block of gate.blocks)
+      this.send(this.wire.audio(block.toString("base64")));
+    if (gate.closed) {
+      if (this.wire.streamEnd) this.send(this.wire.streamEnd());
+      if (this.screen) this.screen.quiet = true;
+    }
+    if (gate.opened && this.screen) {
+      this.screen.quiet = false;
+      this.screen.update(false, true).catch(this.screen.error);
+    }
     // Detect onset even before a turn exists. A transcript fragment
     // starting a turn mid-sentence must not re-arm the same utterance.
     if (
@@ -814,4 +842,4 @@ class Gemini {
     this.error(message);
   }
 }
-module.exports = { Gemini };
+module.exports = { Gemini, ScreenStream };

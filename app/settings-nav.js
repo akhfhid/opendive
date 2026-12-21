@@ -102,6 +102,9 @@ const settingsNav = (() => {
       document.querySelector(".driverCard"),
       row("showCursor"),
       $("cursorOptions"),
+      row("actionEffects"),
+      row("actionText"),
+      $("actionHint"),
       row("pointerMode"),
       $("pointerHint"),
     );

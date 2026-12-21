@@ -1,6 +1,6 @@
 # Plan: tampilan aksi agen yang lebih jelas
 
-Status: belum dikerjakan. Menunggu persetujuan untuk implementasi.
+Status: sudah dikerjakan (21 Des 2026). Efek klik, drag, scroll, tombol dan ketikan tampil di overlay. Teks yang diketik disembunyikan kecuali **Show typed text** dinyalakan. Efek hanya muncul kalau overlay bisa disembunyikan dari screenshot (Windows 10 build 19041 ke atas). Keterangan langkah belum dibuat. Kode: `app/action-effects.js`, `app/overlay.js`.
 
 ## Tujuan
 Pengguna bisa mengikuti apa yang sedang dilakukan agen dengan mata: teks yang sedang diketik, tombol yang ditekan, efek klik, dan keterangan langkah di dekat kursor agen.

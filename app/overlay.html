@@ -126,6 +126,76 @@
           opacity: 0;
         }
       }
+      /* Agent input effects. Typed text is hidden unless the user opts in. */
+      .effect {
+        pointer-events: none;
+        z-index: 2;
+      }
+      .effect.click {
+        width: 0;
+        height: 0;
+      }
+      .effect.click::after {
+        content: "";
+        position: absolute;
+        left: -18px;
+        top: -18px;
+        width: 36px;
+        height: 36px;
+        border: 3px solid #f45a30;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #fff9;
+        animation: ripple 0.85s ease-out forwards;
+      }
+      .effect.click.double::after {
+        border-style: double;
+        border-width: 6px;
+      }
+      .effect.click.right::after {
+        border-color: #6f5bd8;
+      }
+      @keyframes ripple {
+        from {
+          transform: scale(0.4);
+          opacity: 1;
+        }
+        to {
+          transform: scale(1.6);
+          opacity: 0;
+        }
+      }
+      .effect.drag i {
+        position: absolute;
+        height: 3px;
+        background: #f45a30;
+        transform-origin: 0 50%;
+        box-shadow: 0 0 0 1px #fff9;
+      }
+      .effect.scroll {
+        font: 700 28px/1 system-ui;
+        color: #f45a30;
+        text-shadow: 0 0 3px #fff;
+        transform: translate(-50%, -50%);
+      }
+      .effect span {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        white-space: nowrap;
+        padding: 4px 10px;
+        background: #291d2c;
+        color: #fffaf4;
+        border: 1px solid #ffbc88;
+        border-radius: 10px;
+        font: 600 14px/1.3 system-ui;
+        box-shadow: 0 4px 14px #280c1b42;
+      }
+      .effect:not([style*="top"]) span {
+        left: 0;
+        top: auto;
+        bottom: 0;
+        transform: translateX(-50%);
+      }
     </style>
   </head>
   <body>

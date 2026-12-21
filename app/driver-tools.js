@@ -1,6 +1,9 @@
 // Adapt the installed MCP catalog to providers' function declarations.
 // Cua owns the action schemas, selectors, preconditions and execution.
 const { tool, modelSteps, planFeedback } = require("./commands");
+const local = require("./local-tools");
+// The desktop tool plus read-only tools that answer without input.
+const base = () => [tool, ...local.definitions];
 const tokenTools = [
   "click",
   "right_click",
@@ -226,6 +229,8 @@ function definitions(tools, live = false, bound = false, autoBrowser = false) {
       },
     });
   }
+  // Read-only local tools come last, after the driver's own catalog.
+  if (!bound) result.push(...local.definitions);
   return result;
 }
 function catalog(
@@ -243,12 +248,12 @@ function catalog(
   connection.catch(() => {}); // an actual tool call reports startup failures
   const ready = (cua.discovery ?? connection)
     .then((tools) => definitions(tools, live, bound, autoBrowser))
-    .catch(() => (bound ? [] : [tool]))
+    .catch(() => (bound ? [] : base()))
     .then((tools) => (latest = tools));
   if (bound) return ready;
   let timer;
   const fallback = new Promise((resolve) => {
-    timer = setTimeout(() => resolve([tool]), budget);
+    timer = setTimeout(() => resolve(base()), budget);
     timer.unref();
   });
   // Only mutable providers can start with a partial catalog. Keep discovery
@@ -263,6 +268,7 @@ const supports = (tools, name) =>
 function requested(tools, name, args) {
   if (!supports(tools, name)) throw Error("Unknown tool");
   if (name === tool.name) return args?.steps;
+  if (local.isLocal(name)) return [local.step(name, args)];
   if (!args || typeof args !== "object" || Array.isArray(args))
     throw Error("Invalid Cua arguments");
   return [
@@ -280,6 +286,7 @@ function plan(tools, name, args) {
   }
 }
 module.exports = {
+  base,
   tokenTools,
   tokenFields,
   editGuidance,

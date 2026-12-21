@@ -1054,6 +1054,11 @@ async function openSettings(
   memoryProvider = null;
   loadMemory(providerScope(selected(), prefs.models[selected()]));
   $("slow").checked = prefs.slow;
+  $("actionEffects").checked = prefs.actionEffects !== false;
+  $("actionText").checked = prefs.actionText === true;
+  $("quietUpload").checked = prefs.quietUpload !== false;
+  $("wakeWord").checked = prefs.wakeWord === true;
+  $("wakePhrase").value = prefs.wakePhrase || "";
   $("voiceApproval").checked = !!prefs.voiceApproval;
   $("reviewMode").value = prefs.reviewMode;
   $("autoListen").checked = prefs.autoListen;
@@ -1138,6 +1143,11 @@ async function save(listen) {
           ? $("memory").value
           : "",
       slow: $("slow").checked,
+      actionEffects: $("actionEffects").checked,
+      actionText: $("actionText").checked,
+      quietUpload: $("quietUpload").checked,
+      wakeWord: $("wakeWord").checked,
+      wakePhrase: $("wakePhrase").value,
       autoBrowser: $("autoBrowser").checked,
       reviewMode: requestedReview,
       voiceApproval: $("voiceApproval").checked,
@@ -1153,6 +1163,8 @@ async function save(listen) {
     showApprovalReset(requestedReview, prefs.reviewMode);
     if (start) await beginVoice();
     else if (id === "chatgpt") dive.send("warm");
+    if (prefs.wakeWord) startStandby();
+    else stopStandby();
   } catch (e) {
     tabs("Connection");
     warning(tr(message(e)));
@@ -1191,6 +1203,7 @@ dive
     if (saved.startedAtLogin) return;
     if (saved.autoListen) await beginVoice(true);
     else if (saved.provider === "chatgpt") dive.send("warm");
+    if (!saved.autoListen) startStandby();
   })
   .catch(fail);
 

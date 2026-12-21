@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer: ipc } = require("electron");
 contextBridge.exposeInMainWorld("dive", {
   on: (name, fn) => {
-    if (["ui", "mark", "clear"].includes(name))
+    if (["ui", "mark", "clear", "action"].includes(name))
       ipc.on(name, (_, ...args) => fn(...args));
   },
   send: (name, ...args) => {
@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld("dive", {
         "quit",
         "result",
         "audio",
+        "wakeAudio",
         "silenceReader",
         "command",
         "insertReply",

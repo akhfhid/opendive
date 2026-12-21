@@ -162,6 +162,7 @@ class ChatCompletions {
           ? []
           : (await (this.nativeCatalog?.current?.() ?? this.nativeCatalog)) || [
               tool,
+              ...require("./local-tools").definitions,
             ];
         if (turn.signal.aborted) return;
         this.status("Thinking…");

@@ -1,6 +1,6 @@
 # Plan: membuat OpenDive terasa seperti OpenAI Skydive
 
-Status: kumpulan rencana. Belum ada kode yang diubah. Tiap fitur punya file plan sendiri.
+Status: semua plan sudah dikerjakan pada 21 Des 2026, kecuali sambung ulang terencana di plan sesi live dan keterangan langkah di plan tampilan aksi. Lihat status di tiap file.
 
 ## Urutan yang disarankan
 1. [Wake word lokal](plan-wake-word.md): mic siaga terus, sesi baru dibuka setelah kata pemicu. Paling dekat dengan kebutuhan mic yang aktif terus.

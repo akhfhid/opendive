@@ -1,6 +1,6 @@
 # Plan: tool baca tambahan (clipboard dan aplikasi aktif)
 
-Status: belum dikerjakan. Menunggu persetujuan untuk implementasi. Sebaiknya setelah `get_time` selesai, karena memakai jalur read-only yang sama.
+Status: sudah dikerjakan (21 Des 2026). `read_clipboard` selalu minta persetujuan, termasuk di mode review otomatis. `active_app` hanya membaca nama aplikasi (macOS dan Windows), tanpa judul jendela. Kode: `app/local-tools.js`.
 
 ## Tujuan
 Model bisa menjawab pertanyaan sederhana tanpa screenshot, misalnya "apa isi clipboard?" atau "aplikasi apa yang aktif?". Jawaban jadi lebih cepat dan lebih sedikit gambar yang dikirim.

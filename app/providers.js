@@ -206,6 +206,11 @@ function saveConfig(config, prefs, storage, env = process.env) {
     provider: id,
     models: { ...config.models, [id]: model },
     slow: !!prefs.slow,
+    actionEffects: prefs.actionEffects !== false,
+    actionText: prefs.actionText === true,
+    quietUpload: prefs.quietUpload !== false,
+    wakeWord: prefs.wakeWord === true,
+    wakePhrase: require("./wake-word").phrase(prefs.wakePhrase),
     autoBrowser: !connectionChanged && prefs.autoBrowser === true,
     reviewMode: reviewModes.includes(prefs.reviewMode)
       ? prefs.reviewMode

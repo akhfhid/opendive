@@ -1,6 +1,6 @@
 # Plan: sesi live tahan lama dan hemat saat diam
 
-Status: belum dikerjakan. Menunggu persetujuan untuk implementasi.
+Status: sebagian dikerjakan (21 Des 2026). Sudah: audio berhenti dikirim setelah 3 detik sepi saat tidak ada giliran berjalan, lanjut dengan pre-roll 300 ms saat bicara lagi, dan Gemini menerima `audioStreamEnd`. Setelan **Pause live upload when quiet** (default nyala). Belum: sambung ulang terencana sebelum batas durasi sesi, karena batasnya belum dicek di dokumentasi provider. Kode: `app/audio-gate.js`.
 
 ## Tujuan
 Sesi Gemini Live, OpenRouter Live dan OpenAI Realtime bisa dipakai lama tanpa putus, dan tidak mengirim audio atau frame terus-menerus saat tidak ada yang bicara, supaya biaya API tidak membengkak.

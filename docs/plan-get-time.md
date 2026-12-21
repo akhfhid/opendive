@@ -1,6 +1,6 @@
 # Plan: tool `get_time` untuk OpenDive (semua provider live)
 
-Status: belum dikerjakan. Menunggu persetujuan untuk implementasi.
+Status: sudah dikerjakan (21 Des 2026). Tool `get_time` ada di `app/local-tools.js` dan berlaku untuk semua provider, bukan hanya provider live. Test: `test/local-tools.test.js`.
 
 ## Tujuan
 Model bisa menjawab pertanyaan jam/tanggal dengan benar lewat tool call, bukan menebak dari screenshot.

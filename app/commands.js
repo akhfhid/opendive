@@ -333,6 +333,10 @@ function validate(steps) {
   if (!Array.isArray(steps) || !steps.length || steps.length > maxSteps)
     throw Error(`Expected 1–${maxSteps} actions`);
   for (const s of steps) {
+    if (s && require("./local-tools").isLocal(s.action)) {
+      if (!require("./local-tools").valid(s)) throw Error("Invalid arguments");
+      continue;
+    }
     if (!s || !actions.includes(s.action)) throw Error("Unsupported action");
     const { action: a, x, y, w, h } = s;
     if (

@@ -185,6 +185,7 @@ class Speech {
   }
 }
 module.exports = {
+  NoiseFloor,
   Speech,
   wave,
   noTranscript,

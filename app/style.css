@@ -136,6 +136,10 @@ textarea:focus {
 #sun.listening {
   background: radial-gradient(circle, #ff853322, transparent 71%);
 }
+/* Wake word standby: the microphone is on but stays on this computer. */
+#sun[data-standby] {
+  box-shadow: 0 0 0 2px #ffbc8866;
+}
 #sun.working::after,
 #sun.speaking::after {
   opacity: 1;

@@ -89,3 +89,32 @@ dive.on("mark", (s) => {
       (b.top < 0 ? 8 - b.top : Math.min(0, innerHeight - b.bottom - 8)) + "px";
   }
 });
+// Short-lived marks for an input the agent just sent. They never take focus
+// and the main process clears them with the other overlay marks.
+dive.on("action", (a) => {
+  const el = document.createElement("div");
+  el.className = "effect " + a.kind + (a.variant ? " " + a.variant : "");
+  const place = (x, y) =>
+    Object.assign(el.style, { left: x / 10 + "vw", top: y / 10 + "vh" });
+  if (a.x != null) place(a.x, a.y);
+  else Object.assign(el.style, { left: "50vw", bottom: "12vh" });
+  if (a.kind === "drag") {
+    const dx = ((a.toX - a.x) * innerWidth) / 1000;
+    const dy = ((a.toY - a.y) * innerHeight) / 1000;
+    const path = document.createElement("i");
+    path.style.width = Math.hypot(dx, dy) + "px";
+    path.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)";
+    el.append(path);
+  }
+  if (a.kind === "scroll") el.textContent = a.down ? "↓" : "↑";
+  if (a.text) {
+    const label = document.createElement("span");
+    label.dir = "auto";
+    label.textContent = a.text;
+    el.append(label);
+  }
+  document.body.append(el);
+  for (const old of [...document.querySelectorAll(".effect")].slice(0, -4))
+    old.remove();
+  setTimeout(() => el.remove(), a.kind === "click" ? 900 : 2200);
+});
