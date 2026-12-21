@@ -22,11 +22,13 @@ class NoiseFloor {
   samples = new Uint16Array(50);
   index = 0;
   threshold = 380;
+  // Low mic sensitivity counts only clearly louder speech as loud.
+  boost = 1;
   loud(data) {
     let power = 0;
     for (let i = 0; i < data.length; i += 2) power += data.readInt16LE(i) ** 2;
     const rms = Math.sqrt(power / (data.length / 2));
-    const loud = rms > this.threshold;
+    const loud = rms > this.threshold * this.boost;
     if (!loud) {
       this.samples[this.index++ % this.samples.length] = rms;
       if (this.index % 10 === 0)
@@ -43,10 +45,16 @@ class NoiseFloor {
 class SpeechOnset {
   floor = new NoiseFloor();
   blocks = 0;
+  // Normal: 80 ms of speech interrupts. Low: 300 ms of clearly louder speech,
+  // so a nearby conversation is less likely to cut the assistant off.
+  constructor(sensitivity = "normal") {
+    this.needed = sensitivity === "low" ? 15 : 4;
+    if (sensitivity === "low") this.floor.boost = 2;
+  }
   push(data, rate) {
     this.blocks =
       data.length === rate / 25 && this.floor.loud(data) ? this.blocks + 1 : 0;
-    return this.blocks === 4;
+    return this.blocks === this.needed;
   }
 }
 function beginUtterance(client) {

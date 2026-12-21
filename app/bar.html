@@ -527,6 +527,17 @@
                 id="autoListen"
             /></label>
             <p id="voiceNote"></p>
+            <label class="row" for="micSensitivity"
+              >Microphone sensitivity<select id="micSensitivity">
+                <option value="normal">Normal</option>
+                <option value="low">Low · Ignore nearby voices</option>
+              </select></label
+            >
+            <p>
+              Low needs about 0.3 seconds of clearly louder speech before it
+              interrupts the assistant, and asks live services to ignore quieter
+              voices. A headset helps most.
+            </p>
             <label class="row"
               >Pause live upload when quiet<input
                 type="checkbox"

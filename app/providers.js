@@ -209,6 +209,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
     actionEffects: prefs.actionEffects !== false,
     actionText: prefs.actionText === true,
     quietUpload: prefs.quietUpload !== false,
+    micSensitivity: prefs.micSensitivity === "low" ? "low" : "normal",
     wakeWord: prefs.wakeWord === true,
     wakePhrase: require("./wake-word").phrase(prefs.wakePhrase),
     autoBrowser: !connectionChanged && prefs.autoBrowser === true,

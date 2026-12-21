@@ -11,7 +11,7 @@ function prompt(preferences) {
   );
 }
 
-function google(key, model, preferences, voiceName) {
+function google(key, model, preferences, voiceName, sensitivity = "normal") {
   return {
     url:
       "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" +
@@ -35,7 +35,14 @@ function google(key, model, preferences, voiceName) {
         inputAudioTranscription: {},
         outputAudioTranscription: {},
         realtimeInputConfig: {
-          automaticActivityDetection: { silenceDurationMs: 260 },
+          automaticActivityDetection: {
+            silenceDurationMs: 260,
+            // Low: ignore quieter or distant voices at the start of speech.
+            ...(sensitivity === "low" && {
+              startOfSpeechSensitivity: "START_SENSITIVITY_LOW",
+              prefixPaddingMs: 300,
+            }),
+          },
         },
         contextWindowCompression: { slidingWindow: {} },
         sessionResumption: handle ? { handle } : {},
@@ -127,7 +134,7 @@ function google(key, model, preferences, voiceName) {
   };
 }
 
-function router(key, model, preferences, speak = true) {
+function router(key, model, preferences, speak = true, sensitivity = "normal") {
   const openaiRealtime = model === "openai/gpt-realtime-2.1";
   const item = (item) => ({ type: "conversation.item.create", item });
   const message = (part) =>
@@ -152,7 +159,11 @@ function router(key, model, preferences, speak = true) {
         audio: {
           input: {
             format: { type: "audio/pcm", rate: 24000 },
-            turn_detection: { type: "server_vad", silence_duration_ms: 260 },
+            turn_detection: {
+              type: "server_vad",
+              silence_duration_ms: 260,
+              ...(sensitivity === "low" && { threshold: 0.7 }),
+            },
           },
         },
       },

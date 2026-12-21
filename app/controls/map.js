@@ -124,4 +124,28 @@ function findLabel(items, { label, button }) {
   });
   return matches.length === 1 ? matches[0] : null;
 }
-module.exports = { controlMap, hints, hit, pointTarget, findLabel, cleanName };
+// A model's click can land just outside a small control. Snap only to one
+// unambiguous control whose box, grown by the tolerance, holds the point.
+function near(items, x, y, tolerance = 15) {
+  if (!Array.isArray(items) || !Number.isFinite(x) || !Number.isFinite(y))
+    return null;
+  const inside = hit(items, x, y);
+  if (inside) return inside;
+  const matches = items.filter(
+    (c) =>
+      x >= c.left - tolerance &&
+      y >= c.top - tolerance &&
+      x < c.left + c.w + tolerance &&
+      y < c.top + c.h + tolerance,
+  );
+  return matches.length === 1 ? matches[0] : null;
+}
+module.exports = {
+  controlMap,
+  hints,
+  hit,
+  near,
+  pointTarget,
+  findLabel,
+  cleanName,
+};

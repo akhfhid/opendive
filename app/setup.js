@@ -1057,6 +1057,7 @@ async function openSettings(
   $("actionEffects").checked = prefs.actionEffects !== false;
   $("actionText").checked = prefs.actionText === true;
   $("quietUpload").checked = prefs.quietUpload !== false;
+  $("micSensitivity").value = prefs.micSensitivity === "low" ? "low" : "normal";
   $("wakeWord").checked = prefs.wakeWord === true;
   $("wakePhrase").value = prefs.wakePhrase || "";
   $("voiceApproval").checked = !!prefs.voiceApproval;
@@ -1146,6 +1147,7 @@ async function save(listen) {
       actionEffects: $("actionEffects").checked,
       actionText: $("actionText").checked,
       quietUpload: $("quietUpload").checked,
+      micSensitivity: $("micSensitivity").value,
       wakeWord: $("wakeWord").checked,
       wakePhrase: $("wakePhrase").value,
       autoBrowser: $("autoBrowser").checked,

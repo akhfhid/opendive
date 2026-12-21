@@ -1,7 +1,14 @@
 const { cost } = require("./cost");
 const { frontApp } = require("./front");
 const { setTimeout: wait } = require("node:timers/promises");
-const { controlMap, hints, hit, pointTarget, findLabel } = require("./map");
+const {
+  controlMap,
+  hints,
+  hit,
+  near,
+  pointTarget,
+  findLabel,
+} = require("./map");
 
 function sameField(expected, field) {
   return (
@@ -447,10 +454,23 @@ class Guard {
       repeats({ x: step.x, y: step.y }, this.focusClick)
     )
       stale("Paused · Click already sent. Check the new window.");
-    const item =
+    const map =
       click && step.x != null && observation
-        ? hit(await (observation.map ??= this.map()), step.x, step.y)
+        ? await (observation.map ??= this.map())
         : null;
+    let item = map ? hit(map, step.x, step.y) : null;
+    // A model's estimate can miss a small button by a few pixels. Move the
+    // click to the centre of the one control it was clearly aimed at, before
+    // review, so the approval shows the corrected target.
+    if (map && model) {
+      const target = item ?? near(map, step.x, step.y);
+      if (target && (target.x !== step.x || target.y !== step.y)) {
+        step.x = target.x;
+        step.y = target.y;
+        item = target;
+        this.diagnostic?.("click-snapped");
+      }
+    }
     signal.throwIfAborted();
     if (mutates(step)) {
       this.attempt = signature(step, item);

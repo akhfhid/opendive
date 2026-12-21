@@ -70,6 +70,7 @@ class Live {
   onset = new SpeechOnset();
   constructor(key, callbacks, Socket = WebSocket) {
     Object.assign(this, callbacks);
+    if (this.micSensitivity === "low") this.onset = new SpeechOnset("low");
     this.generation = 0;
     this.queue = [];
     this.connect = () => this.open(Socket, key);
@@ -129,6 +130,8 @@ class Live {
                 type: "server_vad",
                 silence_duration_ms: 270,
                 prefix_padding_ms: 300,
+                // Low: require clearer speech before a turn starts.
+                ...(this.micSensitivity === "low" && { threshold: 0.7 }),
                 create_response: false,
                 interrupt_response: false,
               },

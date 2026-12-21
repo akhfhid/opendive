@@ -966,6 +966,7 @@ function settings() {
     actionEffects: config.actionEffects !== false,
     actionText: config.actionText === true,
     quietUpload: config.quietUpload !== false,
+    micSensitivity: config.micSensitivity === "low" ? "low" : "normal",
     wakeWord: config.wakeWord === true,
     wakePhrase: config.wakePhrase || "",
     barInTaskbar: config.barInTaskbar === true,
@@ -2521,6 +2522,7 @@ function connect() {
     selected: (model) => ui("model", model),
     audioEnabled: !!config.routerAudio,
     quietUpload: config.quietUpload !== false,
+    micSensitivity: config.micSensitivity === "low" ? "low" : "normal",
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
     replyVoice:

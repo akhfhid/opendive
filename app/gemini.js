@@ -183,7 +183,9 @@ class Gemini {
           ? this.replyVoice
           : undefined
         : Boolean(this.speaker),
+      this.micSensitivity,
     );
+    if (this.micSensitivity === "low") this.onset = new SpeechOnset("low");
     this.rate = this.wire.rate;
     this.seen = new Set();
   }
